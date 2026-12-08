@@ -254,11 +254,6 @@ service SmartRoutersService {
       scope: AUTHZ_SCOPE_WORKSPACE
     };
   }
-
-  // PreviewSystemRouterPool is Connect-only and intentionally has no HTTP annotation, keeping this form helper out of the public REST and OpenAPI surface.
-  rpc PreviewSystemRouterPool(PreviewSystemRouterPoolRequest) returns (PreviewSystemRouterPoolResponse) {
-    option (orq.authz.v1.authz) = { verb: "smart-router.view" scope: AUTHZ_SCOPE_WORKSPACE };
-  }
 }
 
 enum SmartRouterProfile {
@@ -507,51 +502,4 @@ message SmartRouterBand {
 
 message PreviewSmartRouterBandsResponse {
   repeated SmartRouterBand bands = 1;
-}
-
-message PreviewSystemRouterPoolRequest {
-  string model_id = 1 [(buf.validate.field).string = {
-    min_len: 5
-    max_len: 64
-    pattern: "^orq/[a-z][a-z0-9-]*$"
-  }];
-}
-
-enum SystemRouterPolicy {
-  SYSTEM_ROUTER_POLICY_UNSPECIFIED = 0;
-  SYSTEM_ROUTER_POLICY_COMPLEXITY = 1;
-  SYSTEM_ROUTER_POLICY_FRONTIER = 2;
-}
-
-enum SystemRouterPoolStatus {
-  SYSTEM_ROUTER_POOL_STATUS_UNSPECIFIED = 0;
-  SYSTEM_ROUTER_POOL_STATUS_FULL = 1;
-  SYSTEM_ROUTER_POOL_STATUS_TWO_BAND = 2;
-  SYSTEM_ROUTER_POOL_STATUS_SINGLE = 3;
-  SYSTEM_ROUTER_POOL_STATUS_EMPTY = 4;
-}
-
-enum SystemRouterSourceSet {
-  SYSTEM_ROUTER_SOURCE_SET_UNSPECIFIED = 0;
-  SYSTEM_ROUTER_SOURCE_SET_ENABLED = 1;
-  SYSTEM_ROUTER_SOURCE_SET_ALL_CALLABLE = 2;
-}
-
-message PreviewSystemRouterPoolResponse {
-  string preset = 1;
-  SystemRouterPolicy policy = 2;
-  SmartRouterProfile profile = 3; // complexity only
-  repeated SmartRouterBand bands = 4; // complexity only, reuse existing message, hard → medium → easy, empty bands dropped
-  string selected_model = 5; // frontier only
-  repeated SmartRouterBandModel fallbacks = 6; // frontier only: next two frontier models at or above the bar
-  SystemRouterPoolStatus pool_status = 7;
-  bool relaxed_tier_rule = 8;
-  SystemRouterSourceSet source_set = 9;
-  int32 seatable_count = 10;
-  int32 dominated_count = 11;
-  int32 below_floor_count = 12;
-  int32 missing_for_full = 13; // max(0, 3 - distinct frontier identities), complexity only
-  repeated SmartRouterBandModel frontier = 14; // index desc
-  double resolved_bar = 15; // frontier only
-  bool bar_unmet = 16; // frontier only: nothing callable reached resolved_bar, so selected_model is the strongest callable
 }

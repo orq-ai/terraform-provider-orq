@@ -400,10 +400,6 @@ service McpGatewayService {
     };
   }
 
-  rpc RunMcpServerTool(RunMcpServerToolRequest) returns (stream RunMcpServerToolResponse) {
-    option (orq.authz.v1.authz) = { verb: "mcp-server.create" scope: AUTHZ_SCOPE_PROJECT };
-  }
-
   rpc ReadMcpServerSkill(ReadMcpServerSkillRequest) returns (ReadMcpServerSkillResponse) {
     option (orq.authz.v1.authz) = {
       verb: "mcp-server.view"
@@ -743,10 +739,6 @@ service McpGatewayService {
   }
 
   rpc GetMcpServerPrompt(GetMcpServerPromptRequest) returns (GetMcpServerPromptResponse) {
-    option (orq.authz.v1.authz) = { verb: "mcp-server.view" scope: AUTHZ_SCOPE_PROJECT };
-  }
-
-  rpc CompleteMcpServerArgument(CompleteMcpServerArgumentRequest) returns (CompleteMcpServerArgumentResponse) {
     option (orq.authz.v1.authz) = { verb: "mcp-server.view" scope: AUTHZ_SCOPE_PROJECT };
   }
 
@@ -1717,26 +1709,6 @@ message TestMcpServerToolResponse {
   McpGatewayToolTestResult result = 1;
 }
 
-message RunMcpServerToolRequest {
-  string id = 1 [(buf.validate.field).string.min_len = 1];
-  string tool_name = 2 [(buf.validate.field).string.min_len = 1];
-  google.protobuf.Struct arguments = 3;
-  map<string, string> discovery_variables = 4;
-}
-
-message RunMcpServerToolResponse {
-  oneof event {
-    McpServerToolProgress progress = 1;
-    McpGatewayToolTestResult result = 2;
-  }
-}
-
-message McpServerToolProgress {
-  double progress = 1;
-  optional double total = 2;
-  string message = 3;
-}
-
 message ReadMcpServerSkillRequest {
   option (openapi.v3.schema) = {
     required: [
@@ -2238,24 +2210,6 @@ message McpPromptMessage {
 message GetMcpServerPromptResponse {
   string description = 1;
   repeated McpPromptMessage messages = 2;
-}
-
-message CompleteMcpServerArgumentRequest {
-  string id = 1 [(buf.validate.field).string.min_len = 1];
-  oneof ref {
-    option (buf.validate.oneof).required = true;
-    string prompt_name = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 4096}];
-    string uri_template = 3 [(buf.validate.field).string = {min_len: 1, max_bytes: 16384}];
-  }
-  string argument_name = 4 [(buf.validate.field).string = {min_len: 1, max_bytes: 4096}];
-  string argument_value = 5 [(buf.validate.field).string.max_bytes = 16384];
-  map<string, string> context_arguments = 6;
-  map<string, string> discovery_variables = 7;
-}
-
-message CompleteMcpServerArgumentResponse {
-  repeated string values = 1;
-  bool has_more = 2;
 }
 
 message PreviewMcpGatewayPromptsRequest {

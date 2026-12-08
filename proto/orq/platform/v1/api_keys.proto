@@ -444,14 +444,6 @@ message ListApiKeysRequest {
   ApiKeySortField sort_by = 10 [(buf.validate.field).enum = {
     defined_only: true
   }];
-
-  // Optional filter: only return keys whose expiration state is one of the
-  // listed states. Empty means no expiration filter.
-  repeated ApiKeyExpirationState expiration_state = 11;
-
-  // Optional filter: true returns only keys that were never used, false only
-  // keys used at least once. Unset means no usage filter.
-  optional bool never_used = 12;
 }
 
 // Keys without a value for the field sort last.
@@ -459,15 +451,6 @@ enum ApiKeySortField {
   API_KEY_SORT_FIELD_UNSPECIFIED = 0;
   API_KEY_SORT_FIELD_CREATED_AT = 1;
   API_KEY_SORT_FIELD_LAST_USED_AT = 2;
-}
-
-// ApiKeyExpirationState buckets `expires_at` relative to now. Expiring soon
-// means the key expires within the next 7 days.
-enum ApiKeyExpirationState {
-  API_KEY_EXPIRATION_STATE_UNSPECIFIED = 0;
-  API_KEY_EXPIRATION_STATE_NONE = 1;
-  API_KEY_EXPIRATION_STATE_EXPIRING_SOON = 2;
-  API_KEY_EXPIRATION_STATE_EXPIRED = 3;
 }
 
 // OwnerType is the filter-side discriminator for ApiKeyOwner. The

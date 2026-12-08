@@ -315,16 +315,6 @@ message IdentityMetrics {
 message IdentityFilter {
   // Return only identities that have all of these tags.
   repeated string tags = 1;
-  IdentitySource source = 2 [
-    (buf.validate.field).enum.defined_only = true,
-    (openapi.v3.property) = {description: "Filter by identity source. ORQ matches the ORQ source marker, and External includes identities with another source or without a source marker."}
-  ];
-}
-
-enum IdentitySource {
-  IDENTITY_SOURCE_UNSPECIFIED = 0;
-  IDENTITY_SOURCE_ORQ = 1;
-  IDENTITY_SOURCE_EXTERNAL = 2;
 }
 
 enum IdentitySortField {
