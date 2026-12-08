@@ -88,7 +88,10 @@ func (r *guardrailRuleResource) Schema(_ context.Context, _ resource.SchemaReque
 			"project_id": schema.StringAttribute{
 				Optional: true,
 				MarkdownDescription: "Owning project. Omit for a workspace-global rule. Changing this " +
-					"forces replacement (the update API does not accept `project_id`).",
+					"forces replacement (the update API does not accept `project_id`). Current orq " +
+					"versions create every guardrail rule workspace-wide and ignore this value: the create " +
+					"then fails and the provider deletes the rule again, so that it is not left " +
+					"applying to the whole workspace.",
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 				Validators: []validator.String{
 					nonEmptyStringValidator{remedy: "Omit project_id for a workspace-global rule."},
@@ -292,6 +295,19 @@ func (r *guardrailRuleResource) Create(ctx context.Context, req resource.CreateR
 	})
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to create guardrail rule", errDetail(err))
+		return
+	}
+	if projectScopeIgnored(plan.ProjectID, g.ProjectID) {
+		cleanupErr := r.rules.Delete(ctx, g.ID)
+		if isNotFound(cleanupErr) {
+			cleanupErr = nil
+		}
+		if cleanupErr != nil {
+			r.apply(g, &plan)
+			resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+		}
+		summary, detail := unscopedRuleError("guardrail", g.ID, cleanupErr)
+		resp.Diagnostics.AddAttributeError(path.Root("project_id"), summary, detail)
 		return
 	}
 

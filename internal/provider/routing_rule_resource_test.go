@@ -20,10 +20,16 @@ import (
 // modelsConfigFromProto substitutes weight 0.5 for an absent or zero weight and
 // stores the remaining leaves verbatim, and the response marshaler emits proto
 // zero values, so unset leaf strings come back as "".
+// fakeRoutingRules ignores a create's project_id unless echoProjectID is set,
+// the way orq versions with workspace-wide rules only do.
 type fakeRoutingRules struct {
 	rule    client.RoutingRule
 	created *client.RoutingRuleCreateInput
 	updated *client.RoutingRuleUpdateInput
+
+	echoProjectID bool
+	deleted       []string
+	deleteErr     error
 }
 
 func storedModelsConfig(c *client.RoutingRuleModelsConfig) *client.RoutingRuleModelsConfig {
@@ -73,6 +79,9 @@ func (f *fakeRoutingRules) Create(_ context.Context, in client.RoutingRuleCreate
 	if in.ExpressionCEL != nil {
 		f.rule.ExpressionCEL = *in.ExpressionCEL
 	}
+	if f.echoProjectID && in.ProjectID != nil {
+		f.rule.ProjectID = *in.ProjectID
+	}
 	rule := f.rule
 	return &rule, nil
 }
@@ -93,7 +102,10 @@ func (f *fakeRoutingRules) Update(_ context.Context, in client.RoutingRuleUpdate
 	return &rule, nil
 }
 
-func (f *fakeRoutingRules) Delete(context.Context, string) error { return nil }
+func (f *fakeRoutingRules) Delete(_ context.Context, id string) error {
+	f.deleted = append(f.deleted, id)
+	return f.deleteErr
+}
 
 // --- plan / state plumbing --------------------------------------------------
 
@@ -376,6 +388,74 @@ func TestRoutingRuleReadIsAFixedPoint(t *testing.T) {
 	}
 	if !state.Equal(resp.State.Raw) {
 		t.Errorf("refresh changed state:\n apply:   %s\n refresh: %s", state, resp.State.Raw)
+	}
+}
+
+// --- project scope -----------------------------------------------------------
+
+func routingRuleCreateResponse(t *testing.T, api client.RoutingRulesAPI, projectID string) resource.CreateResponse {
+	t.Helper()
+	s := routingRuleSchema(t)
+	ctx := context.Background()
+	plan := routingRulePlan(nil)
+	plan.ProjectID = types.StringValue(projectID)
+	resp := resource.CreateResponse{State: tfsdk.State{Schema: s, Raw: tftypes.NewValue(s.Type().TerraformType(ctx), nil)}}
+	(&routingRuleResource{rules: api}).Create(ctx, resource.CreateRequest{Plan: tfsdk.Plan{Schema: s, Raw: routingRuleRaw(t, s, plan)}}, &resp)
+	return resp
+}
+
+// A server that ignores project_id creates the rule workspace-wide. Recording
+// the requested project in state would hide that, and keeping the rule would
+// leave it applying to every project, so the create must fail and clean up.
+func TestRoutingRuleCreateRejectsIgnoredProjectID(t *testing.T) {
+	api := &fakeRoutingRules{}
+	resp := routingRuleCreateResponse(t, api, "proj_1")
+
+	if !resp.Diagnostics.HasError() {
+		t.Fatal("create succeeded although the server ignored project_id")
+	}
+	if len(api.deleted) != 1 || api.deleted[0] != "rrl_1" {
+		t.Errorf("the workspace-wide rule must be deleted again, deleted = %v", api.deleted)
+	}
+	if !resp.State.Raw.IsNull() {
+		t.Errorf("a deleted rule must not be saved to state: %v", resp.State.Raw)
+	}
+}
+
+// When the rule cannot be deleted again it stays in state, with the project_id
+// the server reports, so that the next apply or destroy removes it.
+func TestRoutingRuleCreateKeepsUndeletableUnscopedRuleInState(t *testing.T) {
+	api := &fakeRoutingRules{deleteErr: &client.Error{Code: client.CodeInternal, Message: "boom"}}
+	resp := routingRuleCreateResponse(t, api, "proj_1")
+
+	if !resp.Diagnostics.HasError() {
+		t.Fatal("create succeeded although the server ignored project_id")
+	}
+	var got routingRuleResourceModel
+	if diags := resp.State.Get(context.Background(), &got); diags.HasError() {
+		t.Fatalf("reading state: %v", diags)
+	}
+	if got.ID.ValueString() != "rrl_1" || !got.ProjectID.IsNull() {
+		t.Errorf("state = id %q project_id %v, want id rrl_1 and a null project_id", got.ID.ValueString(), got.ProjectID)
+	}
+}
+
+func TestRoutingRuleCreateKeepsHonoredProjectID(t *testing.T) {
+	api := &fakeRoutingRules{echoProjectID: true}
+	resp := routingRuleCreateResponse(t, api, "proj_1")
+
+	if resp.Diagnostics.HasError() {
+		t.Fatalf("Create: %v", resp.Diagnostics)
+	}
+	if len(api.deleted) != 0 {
+		t.Errorf("a correctly scoped rule must not be deleted, deleted = %v", api.deleted)
+	}
+	var got routingRuleResourceModel
+	if diags := resp.State.Get(context.Background(), &got); diags.HasError() {
+		t.Fatalf("reading state: %v", diags)
+	}
+	if got.ProjectID.ValueString() != "proj_1" {
+		t.Errorf("project_id = %q, want proj_1", got.ProjectID.ValueString())
 	}
 }
 
