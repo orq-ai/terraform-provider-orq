@@ -370,26 +370,20 @@ func optFloat64Ptr(v *float64) types.Float64 {
 	return types.Float64Value(*v)
 }
 
-// projectScopeIgnored reports whether a create dropped the requested project
-// scope: the plan named a project and the rule came back without it. orq
-// versions that only have workspace-wide rules accept project_id and ignore it.
-func projectScopeIgnored(planned types.String, got string) bool {
-	want := planned.ValueString()
-	return want != "" && got != want
-}
-
-// unscopedRuleError words the failure of a create whose project_id the server
-// ignored. kind is "guardrail" or "routing". cleanupErr is the outcome of
-// deleting the rule again; when it is non-nil the rule still exists.
-func unscopedRuleError(kind, id string, cleanupErr error) (summary, detail string) {
-	summary = "project_id is not supported by this orq version"
-	detail = "orq created the " + kind + " rule without the requested project_id: this orq version " +
-		"creates every " + kind + " rule workspace-wide and ignores project_id. "
-	if cleanupErr == nil {
-		return summary, detail + "The provider deleted the rule again so that it does not apply to the " +
-			"whole workspace. Remove project_id to manage a workspace-wide rule."
+// rejectRuleProjectID fails a guardrail or routing rule configuration that sets
+// project_id. orq creates these rules workspace-wide and ignores a requested
+// project, so the rule would apply to every project while the configuration
+// says otherwise. kind is "guardrail" or "routing".
+//
+// An unknown value is rejected as well: it means the attribute is set, and
+// waiting for apply to see the value would mean creating the rule first.
+func rejectRuleProjectID(kind string, configured types.String) diag.Diagnostics {
+	var diags diag.Diagnostics
+	if configured.IsNull() {
+		return diags
 	}
-	return summary, detail + "The provider could not delete it again (" + errDetail(cleanupErr) + "), so " +
-		kind + " rule " + id + " now applies to the whole workspace. It stays in state so that the next " +
-		"apply or destroy removes it. Remove project_id to manage a workspace-wide rule."
+	diags.AddAttributeError(path.Root("project_id"), "project_id is not supported",
+		"orq creates every "+kind+" rule workspace-wide and ignores project_id, so this rule would apply "+
+			"to every project in the workspace. Remove project_id.")
+	return diags
 }

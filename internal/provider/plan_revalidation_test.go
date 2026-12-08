@@ -346,22 +346,12 @@ func TestRevalidatePlanRejectsResolvedValues(t *testing.T) {
 			wantPath: "access",
 		},
 		{
-			name: "routing_rule project_id resolved empty", resource: NewRoutingRuleResource(),
-			model:    &routingRuleResourceModel{DisplayName: types.StringValue("route"), ProjectID: types.StringValue("")},
-			wantPath: "project_id",
-		},
-		{
 			name: "routing_rule expression cel resolved empty", resource: NewRoutingRuleResource(),
 			model: &routingRuleResourceModel{
 				DisplayName: types.StringValue("route"),
 				Expression:  &routingExpressionModel{Cel: types.StringValue("")},
 			},
 			wantPath: "expression.cel",
-		},
-		{
-			name: "guardrail_rule project_id resolved empty", resource: NewGuardrailRuleResource(),
-			model:    &guardrailRuleResourceModel{DisplayName: types.StringValue("pii"), ProjectID: types.StringValue("")},
-			wantPath: "project_id",
 		},
 		{
 			name: "bedrock_model model_family resolved empty", resource: NewBedrockModelResource(),

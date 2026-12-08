@@ -19,9 +19,10 @@ import (
 )
 
 var (
-	_ resource.Resource                = &routingRuleResource{}
-	_ resource.ResourceWithConfigure   = &routingRuleResource{}
-	_ resource.ResourceWithImportState = &routingRuleResource{}
+	_ resource.Resource                   = &routingRuleResource{}
+	_ resource.ResourceWithConfigure      = &routingRuleResource{}
+	_ resource.ResourceWithImportState    = &routingRuleResource{}
+	_ resource.ResourceWithValidateConfig = &routingRuleResource{}
 )
 
 // NewRoutingRuleResource is the factory registered on the provider.
@@ -91,15 +92,11 @@ func (r *routingRuleResource) Schema(_ context.Context, _ resource.SchemaRequest
 			},
 			"project_id": schema.StringAttribute{
 				Optional: true,
-				MarkdownDescription: "Owning project. Omit for a workspace-global rule. Changing this " +
-					"forces replacement (the update API does not accept `project_id`). Current orq " +
-					"versions create every routing rule workspace-wide and ignore this value: the create " +
-					"then fails and the provider deletes the rule again, so that it is not left " +
-					"applying to the whole workspace.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-				Validators: []validator.String{
-					nonEmptyStringValidator{remedy: "Omit project_id for a workspace-global rule."},
-				},
+				Computed: true,
+				MarkdownDescription: "Not supported: orq creates every routing rule workspace-wide and ignores " +
+					"a requested project, so setting this is an error. Read back from orq, and empty for a " +
+					"workspace-wide rule.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"priority": schema.Int64Attribute{
 				Optional:            true,
@@ -280,6 +277,15 @@ func (m *routingRuleResourceModel) expressionCELForUpdate() *string {
 	return &empty
 }
 
+func (r *routingRuleResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var projectID types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("project_id"), &projectID)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	resp.Diagnostics.Append(rejectRuleProjectID("routing", projectID)...)
+}
+
 func (r *routingRuleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan routingRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -291,26 +297,12 @@ func (r *routingRuleResource) Create(ctx context.Context, req resource.CreateReq
 		DisplayName:   plan.DisplayName.ValueString(),
 		Description:   strPtr(plan.Description),
 		Enabled:       boolPtr(plan.Enabled),
-		ProjectID:     strPtr(plan.ProjectID),
 		Priority:      int64Ptr(plan.Priority),
 		ExpressionCEL: plan.expressionCEL(),
 		ModelsConfig:  plan.ModelsConfig.modelsConfigInput(),
 	})
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to create routing rule", errDetail(err))
-		return
-	}
-	if projectScopeIgnored(plan.ProjectID, g.ProjectID) {
-		cleanupErr := r.rules.Delete(ctx, g.ID)
-		if isNotFound(cleanupErr) {
-			cleanupErr = nil
-		}
-		if cleanupErr != nil {
-			r.apply(g, &plan)
-			resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
-		}
-		summary, detail := unscopedRuleError("routing", g.ID, cleanupErr)
-		resp.Diagnostics.AddAttributeError(path.Root("project_id"), summary, detail)
 		return
 	}
 	r.apply(g, &plan)

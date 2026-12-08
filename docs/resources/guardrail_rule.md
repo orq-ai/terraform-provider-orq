@@ -48,7 +48,7 @@ resource "orq_guardrail_rule" "pii" {
 - `description` (String) Optional description.
 - `enabled` (Boolean) Whether the rule is enabled. Defaults server-side when omitted. An enabled rule with no `project_id` applies to EVERY inference request in the workspace, and a failing guardrail blocks the request (HTTP 400 `guardrail_error`), so enable deliberately.
 - `guardrails` (Block List) Referenced guardrail evaluators. (see [below for nested schema](#nestedblock--guardrails))
-- `project_id` (String) Owning project. Omit for a workspace-global rule. Changing this forces replacement (the update API does not accept `project_id`). Current orq versions create every guardrail rule workspace-wide and ignore this value: the create then fails and the provider deletes the rule again, so that it is not left applying to the whole workspace.
+- `project_id` (String) Not supported: orq creates every guardrail rule workspace-wide and ignores a requested project, so setting this is an error. Read back from orq, and empty for a workspace-wide rule.
 
 ### Read-Only
 

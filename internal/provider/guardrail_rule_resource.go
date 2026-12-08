@@ -21,9 +21,10 @@ import (
 )
 
 var (
-	_ resource.Resource                = &guardrailRuleResource{}
-	_ resource.ResourceWithConfigure   = &guardrailRuleResource{}
-	_ resource.ResourceWithImportState = &guardrailRuleResource{}
+	_ resource.Resource                   = &guardrailRuleResource{}
+	_ resource.ResourceWithConfigure      = &guardrailRuleResource{}
+	_ resource.ResourceWithImportState    = &guardrailRuleResource{}
+	_ resource.ResourceWithValidateConfig = &guardrailRuleResource{}
 )
 
 // NewGuardrailRuleResource is the factory registered on the provider.
@@ -87,15 +88,11 @@ func (r *guardrailRuleResource) Schema(_ context.Context, _ resource.SchemaReque
 			},
 			"project_id": schema.StringAttribute{
 				Optional: true,
-				MarkdownDescription: "Owning project. Omit for a workspace-global rule. Changing this " +
-					"forces replacement (the update API does not accept `project_id`). Current orq " +
-					"versions create every guardrail rule workspace-wide and ignore this value: the create " +
-					"then fails and the provider deletes the rule again, so that it is not left " +
-					"applying to the whole workspace.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-				Validators: []validator.String{
-					nonEmptyStringValidator{remedy: "Omit project_id for a workspace-global rule."},
-				},
+				Computed: true,
+				MarkdownDescription: "Not supported: orq creates every guardrail rule workspace-wide and ignores " +
+					"a requested project, so setting this is an error. Read back from orq, and empty for a " +
+					"workspace-wide rule.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"created_at": schema.StringAttribute{
 				Computed:            true,
@@ -273,6 +270,15 @@ func guardrailRefModels(planned []guardrailRefModel, guardrails []client.Guardra
 	return refs
 }
 
+func (r *guardrailRuleResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var projectID types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("project_id"), &projectID)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	resp.Diagnostics.Append(rejectRuleProjectID("guardrail", projectID)...)
+}
+
 func (r *guardrailRuleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan guardrailRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -290,24 +296,10 @@ func (r *guardrailRuleResource) Create(ctx context.Context, req resource.CreateR
 		DisplayName: plan.DisplayName.ValueString(),
 		Description: strPtr(plan.Description),
 		Enabled:     boolPtr(plan.Enabled),
-		ProjectID:   strPtr(plan.ProjectID),
 		Guardrails:  refs,
 	})
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to create guardrail rule", errDetail(err))
-		return
-	}
-	if projectScopeIgnored(plan.ProjectID, g.ProjectID) {
-		cleanupErr := r.rules.Delete(ctx, g.ID)
-		if isNotFound(cleanupErr) {
-			cleanupErr = nil
-		}
-		if cleanupErr != nil {
-			r.apply(g, &plan)
-			resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
-		}
-		summary, detail := unscopedRuleError("guardrail", g.ID, cleanupErr)
-		resp.Diagnostics.AddAttributeError(path.Root("project_id"), summary, detail)
 		return
 	}
 
