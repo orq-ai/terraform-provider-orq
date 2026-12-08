@@ -80,6 +80,30 @@ func TestGuardrailApplyPreservesPlannedEmptyOptions(t *testing.T) {
 	}
 }
 
+// The create/get response does not carry project_id back, so apply must keep
+// the planned (Create/Update) or prior-state (Read) value instead of nulling it.
+func TestGuardrailApplyPreservesProjectID(t *testing.T) {
+	r := &guardrailRuleResource{}
+
+	scoped := guardrailRuleResourceModel{ProjectID: types.StringValue("proj_1")}
+	r.apply(&client.GuardrailRule{ID: "g1", DisplayName: "pii"}, &scoped)
+	if got := scoped.ProjectID.ValueString(); got != "proj_1" {
+		t.Errorf("project_id dropped by an empty response: got %q, want %q", got, "proj_1")
+	}
+
+	global := guardrailRuleResourceModel{ProjectID: types.StringNull()}
+	r.apply(&client.GuardrailRule{ID: "g1", DisplayName: "pii"}, &global)
+	if !global.ProjectID.IsNull() {
+		t.Errorf("a workspace-global rule must keep a null project_id, got %v", global.ProjectID)
+	}
+
+	echoed := guardrailRuleResourceModel{ProjectID: types.StringNull()}
+	r.apply(&client.GuardrailRule{ID: "g1", DisplayName: "pii", ProjectID: "proj_2"}, &echoed)
+	if got := echoed.ProjectID.ValueString(); got != "proj_2" {
+		t.Errorf("a project_id returned by the server must be adopted: got %q, want %q", got, "proj_2")
+	}
+}
+
 // Same empty-vs-absent hazard as project.description and evaluator.description.
 func TestGuardrailApplyPreservesEmptyDescription(t *testing.T) {
 	r := &guardrailRuleResource{}

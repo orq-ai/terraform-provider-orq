@@ -203,7 +203,13 @@ func (r *guardrailRuleResource) apply(g *client.GuardrailRule, m *guardrailRuleR
 	m.DisplayName = types.StringValue(g.DisplayName)
 	m.Description = preserveEmptyString(m.Description, g.Description)
 	m.Enabled = types.BoolValue(g.Enabled)
-	m.ProjectID = optString(g.ProjectID)
+	// The guardrail-rules API does not echo project_id back on create/get, so
+	// trusting the empty response nulls an attribute that is not Computed and
+	// every create fails with "Provider produced inconsistent result after
+	// apply". Keep the plan/prior-state value unless the server returns one.
+	if g.ProjectID != "" {
+		m.ProjectID = types.StringValue(g.ProjectID)
+	}
 	m.CreatedAt = types.StringValue(g.CreatedAt)
 	m.UpdatedAt = types.StringValue(g.UpdatedAt)
 
