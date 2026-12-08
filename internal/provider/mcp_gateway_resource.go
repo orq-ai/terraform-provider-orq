@@ -435,20 +435,27 @@ func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequ
 		return
 	}
 
+	websiteURL := mcpGatewayWebsiteURLPatch(plan.WebsiteURL, priorWebsiteURL)
 	g, err := r.gateways.Update(ctx, client.McpGatewayUpdateInput{
 		ID:                plan.ID.ValueString(),
 		DisplayName:       plan.DisplayName.ValueString(),
 		Description:       plan.Description.ValueString(),
 		Mode:              plan.Mode.ValueString(),
 		ToolNaming:        plan.ToolNaming.ValueString(),
-		WebsiteURL:        mcpGatewayWebsiteURLPatch(plan.WebsiteURL, priorWebsiteURL),
+		WebsiteURL:        websiteURL,
 		ServerLinks:       write.links,
 		Guardrails:        write.guardrails,
 		Sharing:           write.sharing,
 		ExpectedUpdatedAt: observedUpdatedAt.ValueString(),
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("Unable to update MCP gateway", errDetail(err))
+		detail := errDetail(err)
+		if websiteURL != nil && *websiteURL == "" && client.CodeOf(err) == client.CodeInvalid {
+			detail += "\n\nThis update removes website_url. An orq version that validates the field as a " +
+				"URI rejects that request, so a website that was set cannot be removed there. Keep a " +
+				"website_url in the configuration."
+		}
+		resp.Diagnostics.AddError("Unable to update MCP gateway", detail)
 		return
 	}
 
@@ -460,9 +467,13 @@ func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequ
 // update patch. A configured value is sent as-is. Removing a value that was set
 // sends "" so the server restores its default. A gateway that never had one
 // sends nothing: the server rejects an explicit empty string as an invalid URI,
-// which used to fail every update of a gateway without website_url.
+// which used to fail every update of a gateway without website_url. An unknown
+// plan value is not a removal, so it sends nothing either.
 func mcpGatewayWebsiteURLPatch(planned, prior types.String) *string {
-	if !planned.IsNull() && !planned.IsUnknown() {
+	if planned.IsUnknown() {
+		return nil
+	}
+	if !planned.IsNull() {
 		v := planned.ValueString()
 		return &v
 	}

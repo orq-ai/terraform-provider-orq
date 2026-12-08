@@ -97,6 +97,7 @@ func TestMcpGatewayWebsiteURLPatch(t *testing.T) {
 		{"set", types.StringValue("https://example.com"), types.StringNull(), want("https://example.com")},
 		{"changed", types.StringValue("https://b.example.com"), types.StringValue("https://a.example.com"), want("https://b.example.com")},
 		{"removed", types.StringNull(), types.StringValue("https://a.example.com"), want("")},
+		{"unknown is not a removal", types.StringUnknown(), types.StringValue("https://a.example.com"), nil},
 	}
 	for _, tc := range cases {
 		got := mcpGatewayWebsiteURLPatch(tc.planned, tc.prior)
