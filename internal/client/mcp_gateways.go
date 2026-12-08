@@ -62,13 +62,18 @@ type McpGatewayCreateInput struct {
 // McpGatewayUpdateInput replaces every list it carries; an empty one clears it.
 // ExpectedUpdatedAt is the last observed UpdatedAt, which the server requires
 // before it re-enables a link that exposes resources.
+//
+// WebsiteURL is a patch: nil leaves the stored website untouched, a pointer to
+// "" restores the default and any other value replaces it. It must stay nil for
+// a gateway that never had one, because the server validates a present value as
+// a URI and rejects an explicit empty string.
 type McpGatewayUpdateInput struct {
 	ID                string
 	DisplayName       string
 	Description       string
 	Mode              string
 	ToolNaming        string
-	WebsiteURL        string
+	WebsiteURL        *string
 	ServerLinks       []McpGatewayServerLink
 	Guardrails        []GuardrailRef
 	Sharing           *McpSharing
@@ -208,6 +213,18 @@ func (c *connectMcpGateways) Create(ctx context.Context, in McpGatewayCreateInpu
 }
 
 func (c *connectMcpGateways) Update(ctx context.Context, in McpGatewayUpdateInput) (*McpGateway, error) {
+	req, err := mcpGatewayUpdateRequest(in)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := c.c.UpdateMcpGateway(ctx, req)
+	if err != nil {
+		return nil, mapConnectError("MCP gateway", err)
+	}
+	return mcpGatewayFromProto(resp.GetMcpGateway()), nil
+}
+
+func mcpGatewayUpdateRequest(in McpGatewayUpdateInput) (*platformv1.UpdateMcpGatewayRequest, error) {
 	mode, err := mcpGatewayModeToProto(in.Mode)
 	if err != nil {
 		return nil, err
@@ -234,18 +251,14 @@ func (c *connectMcpGateways) Update(ctx context.Context, in McpGatewayUpdateInpu
 		ToolNaming:        &toolNaming,
 		Mode:              &mode,
 		Sharing:           mcpSharingToProto(in.Sharing),
-		WebsiteUrl:        &in.WebsiteURL,
+		WebsiteUrl:        in.WebsiteURL,
 		Guardrails:        guardrails,
 		ReplaceGuardrails: &replaceGuardrails,
 	}
 	if in.ExpectedUpdatedAt != "" {
 		req.ExpectedUpdated = &in.ExpectedUpdatedAt
 	}
-	resp, err := c.c.UpdateMcpGateway(ctx, req)
-	if err != nil {
-		return nil, mapConnectError("MCP gateway", err)
-	}
-	return mcpGatewayFromProto(resp.GetMcpGateway()), nil
+	return req, nil
 }
 
 func (c *connectMcpGateways) Delete(ctx context.Context, id string) error {

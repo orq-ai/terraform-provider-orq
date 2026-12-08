@@ -82,3 +82,31 @@ func TestMcpGatewayValidateConfig(t *testing.T) {
 		t.Error("tool_ids with mode=ALL should fail")
 	}
 }
+
+// A gateway that never had a website_url must not send one on update: the
+// server rejects an explicit empty string as an invalid URI.
+func TestMcpGatewayWebsiteURLPatch(t *testing.T) {
+	want := func(v string) *string { return &v }
+	cases := []struct {
+		name           string
+		planned, prior types.String
+		want           *string
+	}{
+		{"never set", types.StringNull(), types.StringNull(), nil},
+		{"never set, prior empty", types.StringNull(), types.StringValue(""), nil},
+		{"set", types.StringValue("https://example.com"), types.StringNull(), want("https://example.com")},
+		{"changed", types.StringValue("https://b.example.com"), types.StringValue("https://a.example.com"), want("https://b.example.com")},
+		{"removed", types.StringNull(), types.StringValue("https://a.example.com"), want("")},
+	}
+	for _, tc := range cases {
+		got := mcpGatewayWebsiteURLPatch(tc.planned, tc.prior)
+		switch {
+		case tc.want == nil && got != nil:
+			t.Errorf("%s: got %q, want the field omitted", tc.name, *got)
+		case tc.want != nil && got == nil:
+			t.Errorf("%s: field omitted, want %q", tc.name, *tc.want)
+		case tc.want != nil && *got != *tc.want:
+			t.Errorf("%s: got %q, want %q", tc.name, *got, *tc.want)
+		}
+	}
+}

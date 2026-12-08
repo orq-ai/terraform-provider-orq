@@ -420,9 +420,10 @@ func (r *mcpGatewayResource) Read(ctx context.Context, req resource.ReadRequest,
 
 func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	var plan mcpGatewayResourceModel
-	var observedUpdatedAt types.String
+	var observedUpdatedAt, priorWebsiteURL types.String
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("updated_at"), &observedUpdatedAt)...)
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("website_url"), &priorWebsiteURL)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
 	resp.Diagnostics.Append(validateMcpGatewayConfig(plan)...)
 	if resp.Diagnostics.HasError() {
@@ -440,7 +441,7 @@ func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequ
 		Description:       plan.Description.ValueString(),
 		Mode:              plan.Mode.ValueString(),
 		ToolNaming:        plan.ToolNaming.ValueString(),
-		WebsiteURL:        plan.WebsiteURL.ValueString(),
+		WebsiteURL:        mcpGatewayWebsiteURLPatch(plan.WebsiteURL, priorWebsiteURL),
 		ServerLinks:       write.links,
 		Guardrails:        write.guardrails,
 		Sharing:           write.sharing,
@@ -453,6 +454,23 @@ func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequ
 
 	r.apply(g, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+}
+
+// mcpGatewayWebsiteURLPatch turns the planned and prior website_url into the
+// update patch. A configured value is sent as-is. Removing a value that was set
+// sends "" so the server restores its default. A gateway that never had one
+// sends nothing: the server rejects an explicit empty string as an invalid URI,
+// which used to fail every update of a gateway without website_url.
+func mcpGatewayWebsiteURLPatch(planned, prior types.String) *string {
+	if !planned.IsNull() && !planned.IsUnknown() {
+		v := planned.ValueString()
+		return &v
+	}
+	if prior.ValueString() != "" {
+		empty := ""
+		return &empty
+	}
+	return nil
 }
 
 func (r *mcpGatewayResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
