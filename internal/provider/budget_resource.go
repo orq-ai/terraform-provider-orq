@@ -359,20 +359,23 @@ func (r *budgetResource) ModifyPlan(ctx context.Context, req resource.ModifyPlan
 	if req.Plan.Raw.IsNull() || req.State.Raw.IsNull() {
 		return
 	}
-	var plan, state, config budgetResourceModel
-	planKnown, diags := decodeKnown(ctx, req.Plan.Get, req.Plan.Raw, &plan)
-	resp.Diagnostics.Append(diags...)
-	configKnown, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &config)
-	resp.Diagnostics.Append(diags...)
-	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
-	if !planKnown || !configKnown || resp.Diagnostics.HasError() {
+	// Only the alerts are read. Decoding the whole plan would fail on an unknown
+	// value elsewhere, such as limits, and leave the ids merged by position.
+	alerts := path.Root("alerts")
+	var planned types.List
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, alerts, &planned)...)
+	if resp.Diagnostics.HasError() || planned.IsUnknown() || len(planned.Elements()) == 0 {
 		return
 	}
-	if len(plan.Alerts) == 0 {
+	var plan, config, state []budgetAlertModel
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, alerts, &plan)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, alerts, &config)...)
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, alerts, &state)...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
-	correlateAlertIDs(plan.Alerts, config.Alerts, state.Alerts)
-	resp.Diagnostics.Append(resp.Plan.Set(ctx, &plan)...)
+	correlateAlertIDs(plan, config, state)
+	resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, alerts, plan)...)
 }
 
 // correlateAlertIDs carries each matched alert's OWN prior server-issued id into

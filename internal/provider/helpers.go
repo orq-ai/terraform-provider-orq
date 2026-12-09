@@ -392,19 +392,29 @@ func rejectRuleProjectID(kind string, configured types.String) diag.Diagnostics 
 // decodeKnown decodes a configuration or plan into target for resource-level
 // checks. The models hold nested attributes as Go slices and structs, which
 // cannot represent an unknown value, so a list, map or object that is still
-// unknown (fed from a variable, a module input or another resource) would fail
-// the decode itself. In that case it reports false with no diagnostics: the
-// checks wait for the apply, where every value is known and they run again.
+// unknown (fed from a variable, a module input or another resource) fails the
+// decode itself. In that case it reports false with no diagnostics: the checks
+// wait until the value is known, and Terraform validates again then. Any other
+// decode failure is reported.
 func decodeKnown(ctx context.Context, get func(context.Context, any) diag.Diagnostics, raw tftypes.Value, target any) (bool, diag.Diagnostics) {
 	diags := get(ctx, target)
 	if !diags.HasError() {
 		return true, diags
 	}
-	if hasUnknownComposite(raw) {
-		return false, nil
+	if !hasUnknownComposite(raw) {
+		return false, diags
 	}
-	return false, diags
+	for _, d := range diags.Errors() {
+		if !strings.Contains(d.Detail(), unknownValueDecodeDetail) {
+			return false, diags
+		}
+	}
+	return false, nil
 }
+
+// unknownValueDecodeDetail is how the framework reports an unknown value it was
+// asked to decode into a Go type that cannot hold one.
+const unknownValueDecodeDetail = "Received unknown value, however the target type cannot handle unknown values"
 
 func hasUnknownComposite(v tftypes.Value) bool {
 	found := false

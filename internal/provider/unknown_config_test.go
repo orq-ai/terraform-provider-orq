@@ -5,9 +5,11 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
@@ -121,4 +123,66 @@ func TestDecodeKnownKeepsRealErrors(t *testing.T) {
 	if ok, diags = decodeKnown(ctx, unknown.Get, unknown.Raw, &model); ok || diags.HasError() {
 		t.Errorf("an unknown nested value must defer the check without an error: ok=%v diags=%v", ok, diags)
 	}
+
+	// An unknown value somewhere does not excuse a failure that has another cause.
+	if ok, diags = decodeKnown(ctx, unknown.Get, unknown.Raw, &wrongShape); ok || !diags.HasError() {
+		t.Errorf("a decode failure unrelated to the unknown value must be reported: ok=%v diags=%v", ok, diags)
+	}
+}
+
+// withUnknownAttribute returns raw with one top-level attribute made unknown.
+func withUnknownAttribute(t *testing.T, raw tftypes.Value, name string) tftypes.Value {
+	t.Helper()
+	attrs := map[string]tftypes.Value{}
+	if err := raw.As(&attrs); err != nil {
+		t.Fatalf("reading value: %v", err)
+	}
+	attrs[name] = unknownOf(attrs[name].Type())
+	return tftypes.NewValue(raw.Type(), attrs)
+}
+
+// An unknown `limits` must not stop the budget's plan from matching alert ids to
+// their thresholds. Terraform merges the computed ids by position, so after a
+// reorder the plan would hold each id against the wrong alert; once `limits`
+// resolved, the corrected ids would contradict that plan.
+func TestBudgetPlanCorrelatesAlertIDsNextToAnUnknownValue(t *testing.T) {
+	ctx := context.Background()
+	r := &budgetResource{}
+	var sch resource.SchemaResponse
+	r.Schema(ctx, resource.SchemaRequest{}, &sch)
+	s := sch.Schema
+
+	budget := func(alerts ...budgetAlertModel) budgetResourceModel {
+		for i := range alerts {
+			alerts[i].NotifierIDs = stringList("nf_1")
+		}
+		return budgetResourceModel{
+			ID:        types.StringValue("bud_1"),
+			Scope:     &budgetScopeModel{Kind: types.StringValue("WORKSPACE"), Target: types.StringNull()},
+			MatchCEL:  types.StringNull(),
+			Limits:    &budgetLimitsModel{Period: types.StringValue("MONTHLY"), Amount: types.Float64Value(100), TokenLimit: types.Float64Null()},
+			IsActive:  types.BoolValue(true),
+			Alerts:    alerts,
+			CreatedAt: types.StringValue("2026-01-01T00:00:00Z"),
+			UpdatedAt: types.StringValue("2026-01-01T00:00:00Z"),
+		}
+	}
+	state := tfsdk.State{Schema: s, Raw: budgetRaw(t, s, budget(budgetAlert("A", 80, "COST"), budgetAlert("B", 90, "COST")))}
+	// The alerts are swapped, and Terraform has merged the prior ids by position.
+	plan := tfsdk.Plan{Schema: s, Raw: withUnknownAttribute(t,
+		budgetRaw(t, s, budget(budgetAlert("A", 90, "COST"), budgetAlert("B", 80, "COST"))), "limits")}
+	config := tfsdk.Config{Schema: s, Raw: withUnknownAttribute(t,
+		budgetRaw(t, s, budget(budgetAlert("", 90, ""), budgetAlert("", 80, ""))), "limits")}
+
+	resp := resource.ModifyPlanResponse{Plan: plan}
+	r.ModifyPlan(ctx, resource.ModifyPlanRequest{Plan: plan, State: state, Config: config}, &resp)
+	if resp.Diagnostics.HasError() {
+		t.Fatalf("ModifyPlan: %v", resp.Diagnostics)
+	}
+	var alerts []budgetAlertModel
+	if diags := resp.Plan.GetAttribute(ctx, path.Root("alerts"), &alerts); diags.HasError() {
+		t.Fatalf("reading planned alerts: %v", diags)
+	}
+	wantAlertID(t, alerts, 0, "B")
+	wantAlertID(t, alerts, 1, "A")
 }
