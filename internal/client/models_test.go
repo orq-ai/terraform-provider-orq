@@ -78,6 +78,15 @@ func TestModels_CreateSendsAPIKey(t *testing.T) {
 	if gotMethod != http.MethodPost || gotPath != "/v2/models/openai-like" {
 		t.Errorf("wrong request: %s %s", gotMethod, gotPath)
 	}
+	// The create sends the identifier at the top level and no configuration:
+	// orq then takes it as the upstream id and derives the slug from the
+	// display name, which is what model_id and ref_id rely on.
+	if gotBody["model_id"] != "liquid/lfm2.5-1.2b" {
+		t.Errorf("model_id = %v, want the configured identifier at the top level", gotBody["model_id"])
+	}
+	if _, sent := gotBody["configuration"]; sent {
+		t.Errorf("the create must not send configuration, got %v", gotBody["configuration"])
+	}
 	if gotBody["api_key"] != "sk-secret-123" {
 		t.Errorf("api_key must be sent on create, got %v", gotBody["api_key"])
 	}
