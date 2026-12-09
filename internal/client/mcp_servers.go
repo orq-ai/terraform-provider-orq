@@ -314,6 +314,16 @@ func mcpToolsFromProto(tools []*platformv1.McpTool) []McpTool {
 	return out
 }
 
+// sanitizeMessages cleans server-supplied text that ends up in a diagnostic,
+// the way an error message is cleaned.
+func sanitizeMessages(messages []string) []string {
+	out := make([]string, 0, len(messages))
+	for _, m := range messages {
+		out = append(out, sanitizeMessage(m))
+	}
+	return out
+}
+
 func mcpSyncStateFromProto(s *platformv1.McpSyncState) McpSyncState {
 	if s == nil {
 		return McpSyncState{}
@@ -321,7 +331,7 @@ func mcpSyncStateFromProto(s *platformv1.McpSyncState) McpSyncState {
 	return McpSyncState{
 		Status:       mcpEnumFromProto(s.GetStatus().String(), mcpSyncStatusPrefix),
 		LastSyncedAt: s.GetLastSyncedAt(),
-		Errors:       s.GetErrors(),
+		Errors:       sanitizeMessages(s.GetErrors()),
 	}
 }
 

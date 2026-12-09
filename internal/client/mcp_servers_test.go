@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 
 	platformv1 "github.com/orq-ai/terraform-provider-orq/internal/gen/orq/platform/v1"
@@ -108,5 +109,24 @@ func TestMcpServersSyncRejectsAnAnswerWithoutTheServer(t *testing.T) {
 	}}).McpServers().Sync(ctx, "mcp_1")
 	if err != nil || s.ID != "mcp_1" || s.Sync.Status != McpSyncStatusSynced {
 		t.Fatalf("a proper answer must be returned: %+v, %v", s, err)
+	}
+}
+
+// A sync reason ends up in a Terraform diagnostic, so it gets the same cleaning
+// as an error message: no control characters, and a bounded length.
+func TestMcpSyncErrorsAreSanitized(t *testing.T) {
+	long := strings.Repeat("x", 5000)
+	s := mcpServerFromProto(&platformv1.McpServer{SyncState: &platformv1.McpSyncState{
+		Status: platformv1.McpSyncState_SYNC_STATUS_FAILED,
+		Errors: []string{"refused\x1b[31m\r\nby upstream", long},
+	}})
+	if len(s.Sync.Errors) != 2 {
+		t.Fatalf("Errors = %q, want both reasons", s.Sync.Errors)
+	}
+	if s.Sync.Errors[0] != "refused[31m by upstream" {
+		t.Errorf("control characters must be dropped, got %q", s.Sync.Errors[0])
+	}
+	if n := len([]rune(s.Sync.Errors[1])); n > 520 {
+		t.Errorf("a reason must be bounded, got %d runes", n)
 	}
 }
