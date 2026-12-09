@@ -211,8 +211,9 @@ func (r *budgetResource) Configure(_ context.Context, req resource.ConfigureRequ
 // enforces it, but a plan-time error is clearer).
 func (r *budgetResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg budgetResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateBudgetScopeXOR(cfg.Scope, cfg.MatchCEL)...)
@@ -359,10 +360,12 @@ func (r *budgetResource) ModifyPlan(ctx context.Context, req resource.ModifyPlan
 		return
 	}
 	var plan, state, config budgetResourceModel
-	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	planKnown, diags := decodeKnown(ctx, req.Plan.Get, req.Plan.Raw, &plan)
+	resp.Diagnostics.Append(diags...)
+	configKnown, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &config)
+	resp.Diagnostics.Append(diags...)
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
-	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
-	if resp.Diagnostics.HasError() {
+	if !planKnown || !configKnown || resp.Diagnostics.HasError() {
 		return
 	}
 	if len(plan.Alerts) == 0 {

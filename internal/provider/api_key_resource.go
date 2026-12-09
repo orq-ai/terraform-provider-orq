@@ -148,8 +148,9 @@ func (r *apiKeyResource) Configure(_ context.Context, req resource.ConfigureRequ
 
 func (r *apiKeyResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg apiKeyResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateAccessForMode(cfg.PermissionMode, cfg.Access, client.PermissionModeRestricted)...)

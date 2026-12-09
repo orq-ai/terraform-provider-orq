@@ -242,8 +242,9 @@ func (displayNameWhitespaceValidator) ValidateString(_ context.Context, req vali
 
 func (r *workspaceSettingsResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg workspaceSettingsResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() || cfg.PiiRedaction == nil || cfg.PiiRedaction.Config == nil {
+	known, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !known || cfg.PiiRedaction == nil || cfg.PiiRedaction.Config == nil {
 		return
 	}
 	piiCfg := cfg.PiiRedaction.Config

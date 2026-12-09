@@ -320,8 +320,9 @@ func validateMcpServerConfig(m mcpServerResourceModel) diag.Diagnostics {
 
 func (r *mcpServerResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg mcpServerResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateMcpServerConfig(cfg)...)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"slices"
 	"strings"
 
@@ -386,4 +387,34 @@ func rejectRuleProjectID(kind string, configured types.String) diag.Diagnostics 
 		"orq creates every "+kind+" rule workspace-wide and ignores project_id, so this rule would apply "+
 			"to every project in the workspace. Remove project_id.")
 	return diags
+}
+
+// decodeKnown decodes a configuration or plan into target for resource-level
+// checks. The models hold nested attributes as Go slices and structs, which
+// cannot represent an unknown value, so a list, map or object that is still
+// unknown (fed from a variable, a module input or another resource) would fail
+// the decode itself. In that case it reports false with no diagnostics: the
+// checks wait for the apply, where every value is known and they run again.
+func decodeKnown(ctx context.Context, get func(context.Context, any) diag.Diagnostics, raw tftypes.Value, target any) (bool, diag.Diagnostics) {
+	diags := get(ctx, target)
+	if !diags.HasError() {
+		return true, diags
+	}
+	if hasUnknownComposite(raw) {
+		return false, nil
+	}
+	return false, diags
+}
+
+func hasUnknownComposite(v tftypes.Value) bool {
+	found := false
+	_ = tftypes.Walk(v, func(_ *tftypes.AttributePath, v tftypes.Value) (bool, error) {
+		t := v.Type()
+		if !v.IsKnown() && !t.Is(tftypes.String) && !t.Is(tftypes.Number) && !t.Is(tftypes.Bool) {
+			found = true
+			return false, nil
+		}
+		return true, nil
+	})
+	return found
 }

@@ -200,8 +200,9 @@ func (m *modelFusionResourceModel) crossFieldDiagnostics() diag.Diagnostics {
 
 func (r *modelFusionResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var config modelFusionResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &config)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(config.crossFieldDiagnostics()...)
@@ -212,9 +213,11 @@ func (r *modelFusionResource) ModifyPlan(ctx context.Context, req resource.Modif
 		return
 	}
 	var plan, config modelFusionResourceModel
-	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
-	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
-	if resp.Diagnostics.HasError() {
+	planKnown, diags := decodeKnown(ctx, req.Plan.Get, req.Plan.Raw, &plan)
+	resp.Diagnostics.Append(diags...)
+	configKnown, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &config)
+	resp.Diagnostics.Append(diags...)
+	if !planKnown || !configKnown || resp.Diagnostics.HasError() {
 		return
 	}
 	if !config.WebTools.IsNull() || plan.Preset.IsUnknown() || plan.MaxToolCalls.IsUnknown() {

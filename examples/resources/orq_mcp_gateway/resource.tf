@@ -35,3 +35,35 @@ resource "orq_mcp_gateway" "support" {
 output "support_gateway_url" {
   value = orq_mcp_gateway.support.public_url
 }
+
+# Nested values can come from variables or module inputs: `sharing` and
+# `server_links` accept whole values, and `dynamic` generates one `guardrails`
+# block per element.
+variable "gateway_sharing" {
+  type = object({
+    all_projects = bool
+  })
+  default = {
+    all_projects = true
+  }
+}
+
+variable "gateway_guardrails" {
+  type    = list(string)
+  default = ["orq_secret_detection", "orq_pii_detection"]
+}
+
+resource "orq_mcp_gateway" "internal" {
+  key          = "internal"
+  display_name = "Internal tools"
+  sharing      = var.gateway_sharing
+
+  dynamic "guardrails" {
+    for_each = var.gateway_guardrails
+    content {
+      id           = guardrails.value
+      execute_on   = "both"
+      is_guardrail = true
+    }
+  }
+}

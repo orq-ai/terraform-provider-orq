@@ -55,6 +55,21 @@ resource "orq_workspace_model" "gpt4o" {
 #   }
 # }
 
+# `sharing` accepts a whole object, so it can come from a variable or a module
+# input:
+#
+# variable "model_sharing" {
+#   type = object({
+#     all_projects            = bool
+#     auto_grant_new_projects = bool
+#   })
+# }
+#
+# resource "orq_workspace_model" "from_variable" {
+#   model_id = "anthropic/claude-3-5-sonnet"
+#   sharing  = var.model_sharing
+# }
+
 # Enable a workspace-CUSTOM model (one managed by orq_model). Its reference is
 # `workspaceKey@openailike/slug`, where orq derives the slug when the model is
 # created, so take it from the orq_model resource's `ref_id` instead of building

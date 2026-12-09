@@ -163,8 +163,9 @@ func (r *workspaceModelResource) Configure(_ context.Context, req resource.Confi
 // diff, so it is rejected at plan time.
 func (r *workspaceModelResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg workspaceModelResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateSharingAutoGrant(cfg.Sharing)...)

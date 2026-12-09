@@ -51,3 +51,41 @@ resource "orq_budget" "project_monthly" {
     dimension = "COST"
   }
 }
+
+# Nested values can come from variables or module inputs: `limits` and `scope`
+# accept a whole object, and `dynamic` generates one `alerts` block per element.
+variable "staging_limits" {
+  type = object({
+    period = string
+    amount = number
+  })
+  default = {
+    period = "MONTHLY"
+    amount = 100
+  }
+}
+
+variable "alert_thresholds" {
+  type    = list(number)
+  default = [50, 80, 95]
+}
+
+resource "orq_project" "staging" {
+  name = "Staging"
+}
+
+resource "orq_budget" "staging_monthly" {
+  scope = {
+    kind   = "PROJECT"
+    target = orq_project.staging.id
+  }
+  limits = var.staging_limits
+
+  dynamic "alerts" {
+    for_each = var.alert_thresholds
+    content {
+      threshold_percent = alerts.value
+      notifier_ids      = [orq_notifier.budget_alerts.id]
+    }
+  }
+}
