@@ -115,8 +115,8 @@ func mcpToolExposureAttributes() map[string]schema.Attribute {
 		"tool_ids": schema.ListAttribute{
 			Optional:    true,
 			ElementType: types.StringType,
-			MarkdownDescription: "Tool ids to expose when `mode` is `SELECTED`. orq assigns them when the " +
-				"server's tools are synced; read them from the server, e.g. `orq_mcp_server.docs.tools[\"search\"].id`.",
+			MarkdownDescription: "Tool ids to expose when `mode` is `SELECTED`. Ids are assigned by orq when the " +
+				"server's tools are synced.",
 		},
 		"excluded_tool_ids": schema.ListAttribute{
 			Optional:            true,

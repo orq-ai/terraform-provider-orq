@@ -2,7 +2,9 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -33,9 +35,18 @@ type fakeMcpServers struct {
 	updates []client.McpServerUpdateInput
 }
 
+// snapshot is the server as orq returns it: header values and an inline OpenAPI
+// document are write-only, so only the header names and the rest come back.
 func (f *fakeMcpServers) snapshot() *client.McpServer {
 	out := *f.server
 	out.Tools = slices.Clone(f.server.Tools)
+	out.Auth.StaticHeaderNames = slices.Sorted(maps.Keys(f.server.Auth.StaticHeaders))
+	out.Auth.StaticHeaders = nil
+	if f.server.OpenAPI != nil {
+		returned := *f.server.OpenAPI
+		returned.Document = ""
+		out.OpenAPI = &returned
+	}
 	return &out
 }
 
@@ -151,8 +162,8 @@ func mcpServerConfigured(connectionType, authType string) mcpServerResourceModel
 	}
 	if connectionType == client.McpConnectionTypeOpenAPI {
 		m.OpenAPI = &mcpOpenAPIModel{
-			DocumentURL: types.StringValue("https://api.example.com/openapi.json"),
-			Document:    types.StringNull(),
+			DocumentURL: types.StringNull(),
+			Document:    types.StringValue(inlineOpenAPIDocument),
 			Operations:  types.ListNull(types.StringType),
 		}
 	}
@@ -190,9 +201,11 @@ func mcpServerCreate(t *testing.T, api *fakeMcpServers, m mcpServerResourceModel
 }
 
 // mcpServerUpdate plans and applies a change the way Terraform does: the
-// framework marks what orq computes as unknown, ModifyPlan settles the plan, and
-// Update receives the result.
-func mcpServerUpdate(t *testing.T, api *fakeMcpServers, prior, planned mcpServerResourceModel) (tfsdk.Plan, mcpServerResourceModel, diag.Diagnostics) {
+// framework marks what orq computes as unknown when the configuration differs
+// from the state, ModifyPlan settles the plan, and Update receives the result.
+// syncPending is the marker a failed sync leaves in private state; the returned
+// bool is that marker after the apply.
+func mcpServerUpdate(t *testing.T, api *fakeMcpServers, prior, planned mcpServerResourceModel, syncPending bool) (tfsdk.Plan, mcpServerResourceModel, bool, diag.Diagnostics) {
 	t.Helper()
 	ctx := context.Background()
 	s := mcpServerSchema(t)
@@ -200,21 +213,24 @@ func mcpServerUpdate(t *testing.T, api *fakeMcpServers, prior, planned mcpServer
 	state := tfsdk.State{Schema: s, Raw: mcpServerRaw(t, s, prior)}
 
 	planned.ID, planned.CreatedAt = prior.ID, prior.CreatedAt
-	planned.Tools, planned.LastSyncedAt, planned.UpdatedAt = types.MapUnknown(mcpToolObjectType), types.StringUnknown(), types.StringUnknown()
+	planned.Tools, planned.LastSyncedAt, planned.UpdatedAt = prior.Tools, prior.LastSyncedAt, prior.UpdatedAt
+	if !mcpServerRaw(t, s, planned).Equal(state.Raw) {
+		planned.Tools, planned.LastSyncedAt, planned.UpdatedAt = types.MapUnknown(mcpToolObjectType), types.StringUnknown(), types.StringUnknown()
+	}
 	plan := tfsdk.Plan{Schema: s, Raw: mcpServerRaw(t, s, planned)}
 	modify := resource.ModifyPlanResponse{Plan: plan}
-	r.ModifyPlan(ctx, resource.ModifyPlanRequest{Plan: plan, State: state}, &modify)
+	r.modifyPlan(ctx, resource.ModifyPlanRequest{Plan: plan, State: state}, &modify, syncPending)
 	if modify.Diagnostics.HasError() {
 		t.Fatalf("ModifyPlan: %v", modify.Diagnostics)
 	}
 
 	resp := resource.UpdateResponse{State: state}
-	r.Update(ctx, resource.UpdateRequest{Plan: modify.Plan, State: state}, &resp)
+	stillPending := r.update(ctx, resource.UpdateRequest{Plan: modify.Plan, State: state}, &resp, syncPending)
 	var updated mcpServerResourceModel
 	if diags := resp.State.Get(ctx, &updated); diags.HasError() {
 		t.Fatalf("reading state: %v", diags)
 	}
-	return modify.Plan, updated, resp.Diagnostics
+	return modify.Plan, updated, stillPending, resp.Diagnostics
 }
 
 func plannedTools(t *testing.T, plan tfsdk.Plan) types.Map {
@@ -225,6 +241,8 @@ func plannedTools(t *testing.T, plan tfsdk.Plan) types.Map {
 	}
 	return m.Tools
 }
+
+const inlineOpenAPIDocument = `{"openapi":"3.0.3","info":{"title":"docs","version":"1"},"paths":{}}`
 
 var docsTools = []client.McpTool{
 	{ID: "tool_search", Name: "search", Status: client.McpToolStatusActive, ReadOnly: true},
@@ -353,7 +371,7 @@ func TestMcpServerUpdateWithoutResyncKeepsTools(t *testing.T) {
 
 	planned := prior
 	planned.DisplayName = types.StringValue("Documentation")
-	plan, updated, diags := mcpServerUpdate(t, api, prior, planned)
+	plan, updated, _, diags := mcpServerUpdate(t, api, prior, planned, false)
 	if diags.HasError() {
 		t.Fatalf("Update: %v", diags)
 	}
@@ -399,9 +417,12 @@ func TestMcpServerUpdateResyncsOnChange(t *testing.T) {
 
 			planned := prior
 			tc.change(&planned)
-			plan, updated, diags := mcpServerUpdate(t, api, prior, planned)
-			if diags.HasError() {
-				t.Fatalf("Update: %v", diags)
+			plan, updated, stillPending, diags := mcpServerUpdate(t, api, prior, planned, false)
+			if diags.HasError() || stillPending {
+				t.Fatalf("Update: pending=%v diags=%v", stillPending, diags)
+			}
+			if !updated.Auth.StaticHeaders.Equal(planned.Auth.StaticHeaders) || !updated.SyncTriggers.Equal(planned.SyncTriggers) {
+				t.Errorf("the apply must match its plan: static_headers %v, sync_triggers %v", updated.Auth.StaticHeaders, updated.SyncTriggers)
 			}
 			if !plannedTools(t, plan).IsUnknown() {
 				t.Errorf("planned tools = %v, want unknown: the apply syncs", plannedTools(t, plan))
@@ -425,45 +446,134 @@ func TestMcpServerUpdateResyncsOpenAPIByResendingTheDocument(t *testing.T) {
 
 	planned := prior
 	planned.SyncTriggers = types.MapValueMust(types.StringType, map[string]attr.Value{"spec": types.StringValue("v2")})
-	_, updated, diags := mcpServerUpdate(t, api, prior, planned)
+	_, updated, _, diags := mcpServerUpdate(t, api, prior, planned, false)
 	if diags.HasError() {
 		t.Fatalf("Update: %v", diags)
 	}
 	if !slices.Equal(api.calls, []string{"update"}) {
 		t.Errorf("calls = %v, want only update", api.calls)
 	}
-	if len(api.updates) != 1 || api.updates[0].OpenAPI == nil {
-		t.Fatalf("the update must send openapi so orq compiles the tools again: %+v", api.updates)
+	if len(api.updates) != 1 || api.updates[0].OpenAPI == nil || api.updates[0].OpenAPI.Document != inlineOpenAPIDocument {
+		t.Fatalf("the update must send the document so orq compiles the tools again: %+v", api.updates)
 	}
 	if ids := toolIDs(t, updated.Tools); len(ids) != 1 || ids["search"] != "tool_search" {
 		t.Errorf("tools = %v, want the recompiled catalog", ids)
 	}
+	if updated.OpenAPI.Document.ValueString() != inlineOpenAPIDocument {
+		t.Errorf("the write-only document must stay in state, got %v", updated.OpenAPI.Document)
+	}
 }
 
-// After a failed sync the triggers in state stay those of the last sync that
-// worked, so the next apply plans the sync again instead of reporting no changes
-// for a server whose tools orq is keeping out of every gateway.
-func TestMcpServerUpdateFailedSyncIsRetried(t *testing.T) {
+// A sync that failed leaves a server whose tools orq keeps out of every gateway.
+// The next plan must sync again even though the configuration now matches the
+// state, whichever change set off the sync that failed.
+func TestMcpServerFailedSyncIsRetriedByTheNextApply(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		change func(*mcpServerResourceModel)
+	}{
+		{"sync_triggers", func(m *mcpServerResourceModel) {
+			m.SyncTriggers = types.MapValueMust(types.StringType, map[string]attr.Value{"version": types.StringValue("2")})
+		}},
+		{"upstream only", func(m *mcpServerResourceModel) {
+			m.Upstream = &mcpUpstreamModel{Type: m.Upstream.Type, URL: types.StringValue("https://mcp.example.com/v2")}
+		}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			api := &fakeMcpServers{upstreamTools: docsTools}
+			prior := syncedMcpServer(t, api, client.McpConnectionTypeHTTP)
+			api.syncFailure = []string{"Could not connect: connection refused."}
+
+			planned := prior
+			tc.change(&planned)
+			_, failed, pending, diags := mcpServerUpdate(t, api, prior, planned, false)
+			if !diags.HasError() || !strings.Contains(diags.Errors()[0].Detail(), "connection refused") {
+				t.Fatalf("want an error carrying orq's reason, got %v", diags)
+			}
+			if !pending {
+				t.Fatal("a failed sync must be marked as pending")
+			}
+			if !failed.SyncTriggers.Equal(planned.SyncTriggers) || !failed.Upstream.URL.Equal(planned.Upstream.URL) {
+				t.Errorf("state must hold what orq saved: %v, %v", failed.SyncTriggers, failed.Upstream.URL)
+			}
+
+			// The upstream recovers. Nothing in the configuration changes.
+			api.syncFailure, api.calls = nil, nil
+			api.upstreamTools = append(slices.Clone(docsTools), client.McpTool{ID: "tool_new", Name: "new", Status: client.McpToolStatusActive})
+			plan, retried, pending, diags := mcpServerUpdate(t, api, failed, failed, true)
+			if diags.HasError() {
+				t.Fatalf("retry: %v", diags)
+			}
+			if !plannedTools(t, plan).IsUnknown() {
+				t.Errorf("planned tools = %v, want unknown: the apply syncs", plannedTools(t, plan))
+			}
+			if !slices.Equal(api.calls, []string{"update", "sync"}) {
+				t.Errorf("calls = %v, want update then sync", api.calls)
+			}
+			if pending {
+				t.Error("a sync that worked must clear the marker")
+			}
+			if toolIDs(t, retried.Tools)["new"] != "tool_new" {
+				t.Errorf("tools = %v, want the synced catalog", retried.Tools)
+			}
+
+			// And with the marker cleared, an unchanged configuration plans nothing.
+			plan, _, _, _ = mcpServerUpdate(t, api, retried, retried, false)
+			if !plan.Raw.Equal(mcpServerRaw(t, mcpServerSchema(t), retried)) {
+				t.Error("an unchanged configuration with no sync owed must plan no change")
+			}
+		})
+	}
+}
+
+type fakePrivateState map[string][]byte
+
+func (f fakePrivateState) GetKey(_ context.Context, key string) ([]byte, diag.Diagnostics) {
+	return f[key], nil
+}
+
+func (f fakePrivateState) SetKey(_ context.Context, key string, value []byte) diag.Diagnostics {
+	if len(value) == 0 {
+		delete(f, key)
+		return nil
+	}
+	f[key] = value
+	return nil
+}
+
+func TestMcpSyncPendingMarker(t *testing.T) {
+	ctx := context.Background()
+	private := fakePrivateState{}
+	if pending, _ := mcpSyncPending(ctx, private); pending {
+		t.Error("no marker means no sync is owed")
+	}
+	setMcpSyncPending(ctx, private, true)
+	if pending, _ := mcpSyncPending(ctx, private); !pending {
+		t.Error("a set marker must read back")
+	}
+	if !json.Valid(private[mcpSyncPendingKey]) {
+		t.Errorf("private state values must be JSON, got %q", private[mcpSyncPendingKey])
+	}
+	setMcpSyncPending(ctx, private, false)
+	if _, held := private[mcpSyncPendingKey]; held {
+		t.Error("clearing must remove the key")
+	}
+}
+
+// The resource methods are handed private state by the framework. Without any,
+// as for a state written by an earlier version, no sync is owed.
+func TestMcpServerPlansNoRetryWithoutPrivateState(t *testing.T) {
+	ctx := context.Background()
 	api := &fakeMcpServers{upstreamTools: docsTools}
 	prior := syncedMcpServer(t, api, client.McpConnectionTypeHTTP)
-	api.syncFailure = []string{"upstream returned 401"}
-
-	planned := prior
-	planned.SyncTriggers = types.MapValueMust(types.StringType, map[string]attr.Value{"version": types.StringValue("2")})
-	_, updated, diags := mcpServerUpdate(t, api, prior, planned)
-	if !diags.HasError() || !strings.Contains(diags.Errors()[0].Detail(), "upstream returned 401") {
-		t.Fatalf("want an error carrying orq's reason, got %v", diags)
-	}
-	if !updated.SyncTriggers.Equal(prior.SyncTriggers) {
-		t.Errorf("sync_triggers = %v, want the prior %v so the sync is planned again", updated.SyncTriggers, prior.SyncTriggers)
-	}
-
 	s := mcpServerSchema(t)
-	resync, planDiags := mcpServerResyncPlanned(context.Background(),
-		tfsdk.Plan{Schema: s, Raw: mcpServerRaw(t, s, planned)},
-		tfsdk.State{Schema: s, Raw: mcpServerRaw(t, s, updated)})
-	if planDiags.HasError() || !resync {
-		t.Errorf("the next plan must sync again: resync=%v diags=%v", resync, planDiags)
+	raw := mcpServerRaw(t, s, prior)
+	resp := resource.ModifyPlanResponse{Plan: tfsdk.Plan{Schema: s, Raw: raw}}
+	(&mcpServerResource{servers: api}).ModifyPlan(ctx, resource.ModifyPlanRequest{
+		Plan: tfsdk.Plan{Schema: s, Raw: raw}, State: tfsdk.State{Schema: s, Raw: raw},
+	}, &resp)
+	if resp.Diagnostics.HasError() || !resp.Plan.Raw.Equal(raw) {
+		t.Errorf("want an unchanged plan, got diags=%v", resp.Diagnostics)
 	}
 }
 

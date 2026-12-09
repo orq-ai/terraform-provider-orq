@@ -62,6 +62,7 @@ output "support_gateway_url" {
 #   server_links = [
 #     {
 #       mcp_server_id = orq_mcp_server.docs.id
+#       alias         = "docs"
 #       tool_exposure = {
 #         mode     = "SELECTED"
 #         tool_ids = [orq_mcp_server.docs.tools["search"].id]
@@ -157,7 +158,7 @@ Required:
 
 - `alias` (String) Prefix used instead of the server key when namespacing this server's tool names. Unique within the gateway.
 - `mcp_server_id` (String) ID of the upstream MCP server, e.g. `orq_mcp_server.docs.id`.
-- `tool_exposure` (Attributes) Which of the server's tools this gateway exposes. `tool_ids` and `excluded_tool_ids` are only accepted when `mode` is `SELECTED`. (see [below for nested schema](#nestedatt--server_links--tool_exposure))
+- `tool_exposure` (Attributes) Which of the server's tools this gateway exposes. `tool_ids` and `excluded_tool_ids` are only accepted when `mode` is `SELECTED`; take the ids from the server, e.g. `orq_mcp_server.docs.tools["search"].id`. (see [below for nested schema](#nestedatt--server_links--tool_exposure))
 
 Optional:
 
@@ -175,7 +176,7 @@ Optional:
 
 - `excluded_tool_ids` (List of String) Tool ids deliberately left unexposed when `mode` is `SELECTED`.
 - `read_only` (Boolean) Keep only the tools the upstream annotates as read-only. Defaults to `false`.
-- `tool_ids` (List of String) Tool ids to expose when `mode` is `SELECTED`. orq assigns them when the server's tools are synced; read them from the server, e.g. `orq_mcp_server.docs.tools["search"].id`.
+- `tool_ids` (List of String) Tool ids to expose when `mode` is `SELECTED`. Ids are assigned by orq when the server's tools are synced.
 
 
 <a id="nestedatt--server_links--skill_exposure"></a>

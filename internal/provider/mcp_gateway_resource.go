@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
@@ -146,7 +147,8 @@ func (r *mcpGatewayResource) Schema(_ context.Context, _ resource.SchemaRequest,
 						"tool_exposure": schema.SingleNestedAttribute{
 							Required: true,
 							MarkdownDescription: "Which of the server's tools this gateway exposes. `tool_ids` and " +
-								"`excluded_tool_ids` are only accepted when `mode` is `SELECTED`.",
+								"`excluded_tool_ids` are only accepted when `mode` is `SELECTED`; take the ids from " +
+								"the server, e.g. `orq_mcp_server.docs.tools[\"search\"].id`.",
 							Attributes: mcpToolExposureAttributes(),
 						},
 						"skill_exposure": schema.SingleNestedAttribute{
@@ -450,18 +452,26 @@ func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequ
 		ExpectedUpdatedAt: observedUpdatedAt.ValueString(),
 	})
 	if err != nil {
-		detail := errDetail(err)
-		if websiteURL != nil && *websiteURL == "" && client.CodeOf(err) == client.CodeInvalid {
-			detail += "\n\nThis update removes website_url. An orq version that validates the field as a " +
-				"URI rejects that request, so a website that was set cannot be removed there. Keep a " +
-				"website_url in the configuration."
-		}
-		resp.Diagnostics.AddError("Unable to update MCP gateway", detail)
+		resp.Diagnostics.AddError("Unable to update MCP gateway", mcpGatewayUpdateErrorDetail(err, websiteURL))
 		return
 	}
 
 	r.apply(g, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+}
+
+// mcpGatewayUpdateErrorDetail explains a rejected removal of website_url. The
+// hint is added only when orq names that field: an update that removes the
+// website can be rejected for an unrelated reason, such as its sharing.
+func mcpGatewayUpdateErrorDetail(err error, websiteURL *string) string {
+	detail := errDetail(err)
+	removing := websiteURL != nil && *websiteURL == ""
+	if removing && client.CodeOf(err) == client.CodeInvalid && strings.Contains(err.Error(), "website_url") {
+		detail += "\n\nThis update removes website_url. An orq version that validates the field as a " +
+			"URI rejects that request, so a website that was set cannot be removed there. Keep a " +
+			"website_url in the configuration."
+	}
+	return detail
 }
 
 // mcpGatewayWebsiteURLPatch turns the planned and prior website_url into the

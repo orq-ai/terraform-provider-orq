@@ -419,6 +419,9 @@ func (c *connectMcpServers) Sync(ctx context.Context, id string) (*McpServer, er
 	if err != nil {
 		return nil, mapConnectError("MCP server", err)
 	}
+	if resp.GetMcpServer().GetId() != id {
+		return nil, &Error{Code: CodeInternal, Message: "orq answered the sync of MCP server " + id + " without that server"}
+	}
 	return mcpServerFromProto(resp.GetMcpServer()), nil
 }
 

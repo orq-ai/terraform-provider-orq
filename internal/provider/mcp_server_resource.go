@@ -101,10 +101,12 @@ func (r *mcpServerResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 			"The provider syncs the server's tools when it creates the server and again whenever `upstream`, " +
 			"`auth`, `openapi` or `sync_triggers` changes, so a gateway can link the server in the same apply. " +
 			"The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed " +
-			"out of every gateway. The synced tools are in `tools`.\n\n" +
-			"The provider cannot sync a server whose `auth.type` is `PER_USER_OAUTH` or `ENTERPRISE_MANAGED`, or " +
-			"one that uses `{{variable}}` placeholders: those need a user's connection or values the provider " +
-			"does not have. It warns and leaves the tools as they are; sync such a server in orq.\n\n" +
+			"out of every gateway, and the next apply syncs again. The synced tools are in `tools`.\n\n" +
+			"The provider cannot sync an `HTTP` or `SSE` server whose `auth.type` is `PER_USER_OAUTH` or " +
+			"`ENTERPRISE_MANAGED`, or one that uses `{{variable}}` placeholders: the sync needs a user's " +
+			"connection or values the provider does not have. It warns and leaves the tools as they are; sync " +
+			"such a server in orq. An `OPENAPI` server is not affected, because orq compiles its tools from the " +
+			"document.\n\n" +
 			"Changing `upstream` or `auth` makes orq dial the upstream and rejects the update when it is unreachable.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
@@ -590,7 +592,11 @@ func (r *mcpServerResource) syncTools(ctx context.Context, s *client.McpServer, 
 	switch {
 	case synced.Sync.Status != client.McpSyncStatusSynced:
 		reasons := strings.Join(synced.Sync.Errors, "; ")
-		if reasons == "" {
+		switch {
+		case reasons != "":
+		case synced.Sync.Status == "":
+			reasons = "orq did not report the outcome of the sync"
+		default:
 			reasons = fmt.Sprintf("orq reported sync status %q without a reason", synced.Sync.Status)
 		}
 		diags.AddError("Unable to sync MCP server tools", fmt.Sprintf(
@@ -607,9 +613,32 @@ func (r *mcpServerResource) syncTools(ctx context.Context, s *client.McpServer, 
 const (
 	mcpSyncRetryAfterCreate = "Fix the upstream or its credentials and apply again: Terraform replaces the " +
 		"server and syncs the new one."
-	mcpSyncRetryAfterUpdate = "Fix the upstream or its credentials and apply again. If the next plan shows no " +
-		"changes for this server, change sync_triggers to sync it."
+	mcpSyncRetryAfterUpdate = "Fix the upstream or its credentials and apply again: the next apply syncs the " +
+		"server again."
+
+	// mcpSyncPendingKey marks, in the resource's private state, a sync that the
+	// provider attempted on an existing server and that failed. The next plan
+	// syncs again even when the configuration no longer differs from the state.
+	mcpSyncPendingKey = "sync_pending"
 )
+
+// privateState is the part of a resource's private state the provider uses.
+type privateState interface {
+	GetKey(ctx context.Context, key string) ([]byte, diag.Diagnostics)
+	SetKey(ctx context.Context, key string, value []byte) diag.Diagnostics
+}
+
+func mcpSyncPending(ctx context.Context, private privateState) (bool, diag.Diagnostics) {
+	value, diags := private.GetKey(ctx, mcpSyncPendingKey)
+	return string(value) == "true", diags
+}
+
+func setMcpSyncPending(ctx context.Context, private privateState, pending bool) diag.Diagnostics {
+	if pending {
+		return private.SetKey(ctx, mcpSyncPendingKey, []byte("true"))
+	}
+	return private.SetKey(ctx, mcpSyncPendingKey, nil)
+}
 
 // mcpServerResyncPlanned reports whether applying the plan syncs the tools
 // again: any change to what decides the tool catalog, or to sync_triggers.
@@ -631,14 +660,28 @@ func mcpServerResyncPlanned(ctx context.Context, plan tfsdk.Plan, state tfsdk.St
 
 // ModifyPlan keeps the synced tools known across an update that does not sync
 // again, so that renaming a server does not show every gateway link that reads
-// its tool ids as changing.
+// its tool ids as changing. A sync that failed last time is planned again.
 func (r *mcpServerResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	pending, diags := mcpSyncPending(ctx, req.Private)
+	resp.Diagnostics.Append(diags...)
+	r.modifyPlan(ctx, req, resp, pending)
+}
+
+func (r *mcpServerResource) modifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse, syncPending bool) {
 	if req.Plan.Raw.IsNull() || req.State.Raw.IsNull() {
 		return
 	}
-	resync, diags := mcpServerResyncPlanned(ctx, req.Plan, req.State)
+	changed, diags := mcpServerResyncPlanned(ctx, req.Plan, req.State)
 	resp.Diagnostics.Append(diags...)
-	if resync || resp.Diagnostics.HasError() {
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if changed || syncPending {
+		// A retry has no other difference to plan, so what the sync changes is
+		// marked here.
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("tools"), types.MapUnknown(mcpToolObjectType))...)
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("last_synced_at"), types.StringUnknown())...)
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("updated_at"), types.StringUnknown())...)
 		return
 	}
 	var tools types.Map
@@ -718,23 +761,33 @@ func (r *mcpServerResource) Read(ctx context.Context, req resource.ReadRequest, 
 }
 
 func (r *mcpServerResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	pending, diags := mcpSyncPending(ctx, req.Private)
+	resp.Diagnostics.Append(diags...)
+	if stillPending := r.update(ctx, req, resp, pending); stillPending != pending {
+		resp.Diagnostics.Append(setMcpSyncPending(ctx, resp.Private, stillPending)...)
+	}
+}
+
+// update applies the plan and reports whether a sync is still owed afterwards.
+func (r *mcpServerResource) update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse, syncPending bool) bool {
 	var plan, state mcpServerResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
 	resp.Diagnostics.Append(validateMcpServerConfig(plan)...)
 	if resp.Diagnostics.HasError() {
-		return
+		return syncPending
 	}
 	write, diags := plan.toWrite(ctx)
 	resp.Diagnostics.Append(diags...)
 	current, diags := state.toWrite(ctx)
 	resp.Diagnostics.Append(diags...)
-	resync, diags := mcpServerResyncPlanned(ctx, req.Plan, req.State)
+	changed, diags := mcpServerResyncPlanned(ctx, req.Plan, req.State)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
-		return
+		return syncPending
 	}
+	resync := changed || syncPending
 	// orq compiles the tools of an OPENAPI server from its document whenever
 	// openapi is sent, which is how such a server is synced again.
 	isOpenAPI := write.connection.Type == client.McpConnectionTypeOpenAPI
@@ -758,7 +811,7 @@ func (r *mcpServerResource) Update(ctx context.Context, req resource.UpdateReque
 	s, err := r.servers.Update(ctx, in)
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to update MCP server", errDetail(err))
-		return
+		return syncPending
 	}
 
 	var syncDiags diag.Diagnostics
@@ -768,13 +821,9 @@ func (r *mcpServerResource) Update(ctx context.Context, req resource.UpdateReque
 
 	r.apply(s, &plan)
 	r.applySync(s, &plan)
-	if syncDiags.HasError() {
-		// The triggers in state are those of the last sync that worked, so the
-		// next apply plans this one again.
-		plan.SyncTriggers = state.SyncTriggers
-	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 	resp.Diagnostics.Append(syncDiags...)
+	return syncDiags.HasError()
 }
 
 func (r *mcpServerResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {

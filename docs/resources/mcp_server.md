@@ -4,8 +4,8 @@ page_title: "orq_mcp_server Resource - terraform-provider-orq"
 subcategory: ""
 description: |-
   An upstream MCP server registered in the workspace.
-  The provider syncs the server's tools when it creates the server and again whenever upstream, auth, openapi or sync_triggers changes, so a gateway can link the server in the same apply. The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed out of every gateway. The synced tools are in tools.
-  The provider cannot sync a server whose auth.type is PER_USER_OAUTH or ENTERPRISE_MANAGED, or one that uses {{variable}} placeholders: those need a user's connection or values the provider does not have. It warns and leaves the tools as they are; sync such a server in orq.
+  The provider syncs the server's tools when it creates the server and again whenever upstream, auth, openapi or sync_triggers changes, so a gateway can link the server in the same apply. The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed out of every gateway, and the next apply syncs again. The synced tools are in tools.
+  The provider cannot sync an HTTP or SSE server whose auth.type is PER_USER_OAUTH or ENTERPRISE_MANAGED, or one that uses {{variable}} placeholders: the sync needs a user's connection or values the provider does not have. It warns and leaves the tools as they are; sync such a server in orq. An OPENAPI server is not affected, because orq compiles its tools from the document.
   Changing upstream or auth makes orq dial the upstream and rejects the update when it is unreachable.
 ---
 
@@ -13,9 +13,9 @@ description: |-
 
 An upstream MCP server registered in the workspace.
 
-The provider syncs the server's tools when it creates the server and again whenever `upstream`, `auth`, `openapi` or `sync_triggers` changes, so a gateway can link the server in the same apply. The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed out of every gateway. The synced tools are in `tools`.
+The provider syncs the server's tools when it creates the server and again whenever `upstream`, `auth`, `openapi` or `sync_triggers` changes, so a gateway can link the server in the same apply. The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed out of every gateway, and the next apply syncs again. The synced tools are in `tools`.
 
-The provider cannot sync a server whose `auth.type` is `PER_USER_OAUTH` or `ENTERPRISE_MANAGED`, or one that uses `{{variable}}` placeholders: those need a user's connection or values the provider does not have. It warns and leaves the tools as they are; sync such a server in orq.
+The provider cannot sync an `HTTP` or `SSE` server whose `auth.type` is `PER_USER_OAUTH` or `ENTERPRISE_MANAGED`, or one that uses `{{variable}}` placeholders: the sync needs a user's connection or values the provider does not have. It warns and leaves the tools as they are; sync such a server in orq. An `OPENAPI` server is not affected, because orq compiles its tools from the document.
 
 Changing `upstream` or `auth` makes orq dial the upstream and rejects the update when it is unreachable.
 
@@ -189,7 +189,7 @@ Optional:
 
 - `excluded_tool_ids` (List of String) Tool ids deliberately left unexposed when `mode` is `SELECTED`.
 - `read_only` (Boolean) Keep only the tools the upstream annotates as read-only. Defaults to `false`.
-- `tool_ids` (List of String) Tool ids to expose when `mode` is `SELECTED`. orq assigns them when the server's tools are synced; read them from the server, e.g. `orq_mcp_server.docs.tools["search"].id`.
+- `tool_ids` (List of String) Tool ids to expose when `mode` is `SELECTED`. Ids are assigned by orq when the server's tools are synced.
 
 
 <a id="nestedatt--upstream"></a>

@@ -47,6 +47,7 @@ output "support_gateway_url" {
 #   server_links = [
 #     {
 #       mcp_server_id = orq_mcp_server.docs.id
+#       alias         = "docs"
 #       tool_exposure = {
 #         mode     = "SELECTED"
 #         tool_ids = [orq_mcp_server.docs.tools["search"].id]
