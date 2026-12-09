@@ -137,7 +137,7 @@ func (r *routingRuleResource) Schema(_ context.Context, _ resource.SchemaRequest
 							Attributes: map[string]schema.Attribute{
 								"model": schema.StringAttribute{
 									Required:            true,
-									MarkdownDescription: "Model reference, e.g. `openai/gpt-4o`.",
+									MarkdownDescription: "Model reference, e.g. `openai/gpt-5.4`.",
 									Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
 								},
 								"display_name": schema.StringAttribute{

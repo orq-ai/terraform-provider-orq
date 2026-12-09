@@ -14,14 +14,14 @@ A routing rule (router entity). Carries a nullable `project_id`; because the upd
 
 ```terraform
 resource "orq_routing_rule" "fallback" {
-  display_name = "GPT-4 weighted fallback"
+  display_name = "Weighted split"
   description  = "Split traffic across two models, weighted"
   enabled      = true
   priority     = 10 # >= 0; lower numbers evaluate first
 
   # Optional CEL match expression; the rule applies only when it evaluates true.
   expression = {
-    cel = "model == \"gpt-4\""
+    cel = "model == \"openai/gpt-5.4\""
   }
 
   # Optional. Omit the whole block for a rule that only matches; removing it
@@ -29,8 +29,8 @@ resource "orq_routing_rule" "fallback" {
   models_config = {
     mode = "weighted" # fallback | latency_based | weighted | round_robin
     models = [
-      { model = "openai/gpt-4o", weight = 0.7 },
-      { model = "openai/gpt-4o-mini", weight = 0.3 },
+      { model = "openai/gpt-5.4", weight = 0.7 },
+      { model = "openai/gpt-5.4-mini", weight = 0.3 },
     ]
   }
 }
@@ -42,7 +42,7 @@ resource "orq_routing_rule" "minimal" {
 
   models_config = {
     mode   = "fallback"
-    models = [{ model = "openai/gpt-4o" }]
+    models = [{ model = "openai/gpt-5.4" }]
   }
 }
 ```
@@ -90,7 +90,7 @@ Required:
 
 Required:
 
-- `model` (String) Model reference, e.g. `openai/gpt-4o`.
+- `model` (String) Model reference, e.g. `openai/gpt-5.4`.
 
 Optional:
 

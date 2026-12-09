@@ -56,7 +56,7 @@ type Evaluator struct {
 	ModelID    string // `model.id`: a MODEL DOCUMENT ID, never a provider/model string
 
 	// EXTERNAL only.
-	Model string // provider-qualified model ref, e.g. "openai/gpt-4o"
+	Model string // provider-qualified model ref, e.g. "openai/gpt-5.4"
 
 	// Type-specific, both shapes.
 	Code              string // python_eval

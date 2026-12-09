@@ -91,7 +91,7 @@ func judgeAttributes(what string) map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"model": schema.StringAttribute{
 			Required:            true,
-			MarkdownDescription: "Provider-qualified model ref for this " + what + ", e.g. `openai/gpt-4o`. It must support tool calling — the server rejects a model that does not.",
+			MarkdownDescription: "Provider-qualified model ref for this " + what + ", e.g. `openai/gpt-5.4`. It must support tool calling — the server rejects a model that does not.",
 		},
 		"retry": schema.SingleNestedAttribute{
 			Optional:            true,
@@ -230,7 +230,7 @@ func (r *evaluatorResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 			"model": schema.StringAttribute{
 				Optional: true,
 				MarkdownDescription: "Provider-qualified judge model for `mode = \"single\"`, e.g. " +
-					"`openai/gpt-4o`. It must support tool calling.\n\n" +
+					"`openai/gpt-5.4`. It must support tool calling.\n\n" +
 					"The stored record keeps a model DOCUMENT ID, not this string, so a refresh cannot read the " +
 					"string back directly. Resolution: the create/update response echoes the string verbatim and " +
 					"is used as-is; on refresh the stored document id is compared with `model_id` from state and " +

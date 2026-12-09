@@ -35,19 +35,19 @@ resource "orq_budget" "project_monthly" {
   }
 
   # A dynamic, CEL-matched budget instead of a structured scope:
-  # match_cel = "request.model == 'openai/gpt-4o'"
+  # match_cel = "request.model == 'openai/gpt-5.4'"
 
   # At least one of amount / token_limit (here) or rate_limit_per_minute (below)
   # must be set.
   limits = {
     period      = "MONTHLY" # DAILY | WEEKLY | MONTHLY | YEARLY | ONE_TIME
-    amount      = 500        # USD spend ceiling
-    token_limit = 10000000   # token ceiling
+    amount      = 500       # USD spend ceiling
+    token_limit = 10000000  # token ceiling
   }
 
   rate_limit_per_minute = 600
   is_active             = true
-  expires_at            = "2027-01-01T00:00:00Z"
+  expires_at            = "2030-01-01T00:00:00Z"
 
   # Alerts are nested blocks; each fires once per period when consumption crosses
   # the threshold.

@@ -318,7 +318,7 @@ func (r *restModels) Resolve(ctx context.Context, ref string) (*Model, error) {
 			Code: CodeNotFound,
 			Message: "no model in the workspace catalog matches the reference " + ref + ": it was tried " +
 				"both as a model document id and as a model ref_id, and neither matched. Look the model up " +
-				"in GET /v2/models and use its `ref_id` (for example openai/gpt-4o, or " +
+				"in GET /v2/models and use its `ref_id` (for example openai/gpt-5.4, or " +
 				"workspaceKey@openailike/my-model for a workspace-custom model) or its document id.",
 		}
 	default:

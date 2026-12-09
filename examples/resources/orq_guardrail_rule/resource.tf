@@ -10,7 +10,7 @@ resource "orq_guardrail_rule" "pii" {
     id           = "orq_pii_detection"
     execute_on   = "both" # input | output | both
     sample_rate  = 1      # 0..1
-    is_guardrail = true    # enforce (block) rather than just observe
+    is_guardrail = true   # enforce (block) rather than just observe
 
     options = jsonencode({
       language  = "en"

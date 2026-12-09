@@ -25,7 +25,7 @@ resource "orq_project" "example" {
 
 resource "orq_workspace_model" "gpt4o" {
   # Human-readable ref (provider/model_id) -- the recommended form.
-  model_id = "openai/gpt-4o"
+  model_id = "openai/gpt-5.4"
 
   # A model DOCUMENT id (UUID) from the `id` field of GET /v2/models is also
   # accepted, and takes precedence when it exactly matches a document. Prefer the
@@ -46,7 +46,7 @@ resource "orq_workspace_model" "gpt4o" {
 # Share with every project in the workspace, and auto-grant future ones:
 #
 # resource "orq_workspace_model" "shared_everywhere" {
-#   model_id = "anthropic/claude-3-5-sonnet"
+#   model_id = "anthropic/claude-sonnet-4-6"
 #   sharing = {
 #     all_projects            = true
 #     auto_grant_new_projects = true
@@ -66,7 +66,7 @@ resource "orq_workspace_model" "gpt4o" {
 # }
 #
 # resource "orq_workspace_model" "from_variable" {
-#   model_id = "anthropic/claude-3-5-sonnet"
+#   model_id = "anthropic/claude-sonnet-4-6"
 #   sharing  = var.model_sharing
 # }
 
@@ -91,7 +91,7 @@ resource "orq_workspace_model" "gpt4o" {
 
 ### Required
 
-- `model_id` (String) The model to enable. The recommended form is the human-readable reference `provider/model_id` (e.g. `openai/gpt-4o`); a workspace-custom model uses `workspaceKey@provider/model_id` (e.g. `acme@openailike/my-model`). This is the `ref_id` field of an entry in `GET /v2/models`. A model DOCUMENT id (the `id` field, a UUID) is also accepted for compatibility and takes precedence when it exactly matches a document. If a ref matches more than one document (the same model_id under multiple providers), resolution fails as ambiguous — use the document id to select exactly one. Changing this forces replacement, so an import by document id stores the canonical ref here instead (unless that ref is ambiguous), keeping a ref-based config from planning a destroy/recreate.
+- `model_id` (String) The model to enable. The recommended form is the human-readable reference `provider/model_id` (e.g. `openai/gpt-5.4`); a workspace-custom model uses `workspaceKey@provider/model_id` (e.g. `acme@openailike/my-model`). This is the `ref_id` field of an entry in `GET /v2/models`. A model DOCUMENT id (the `id` field, a UUID) is also accepted for compatibility and takes precedence when it exactly matches a document. If a ref matches more than one document (the same model_id under multiple providers), resolution fails as ambiguous — use the document id to select exactly one. Changing this forces replacement, so an import by document id stores the canonical ref here instead (unless that ref is ambiguous), keeping a ref-based config from planning a destroy/recreate.
 - `sharing` (Attributes) Project sharing config. Exactly one of `all_projects` or `project_ids` must be set. (see [below for nested schema](#nestedatt--sharing))
 
 ### Read-Only
@@ -122,5 +122,5 @@ The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/c
 # document id — the same forms `model_id` accepts. An import by document id
 # stores the canonical reference in `model_id`, so a config written with the
 # reference plans clean (`model_id` forces replacement).
-terraform import orq_workspace_model.example openai/gpt-4o
+terraform import orq_workspace_model.example openai/gpt-5.4
 ```

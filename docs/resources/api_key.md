@@ -37,7 +37,7 @@ resource "orq_api_key" "restricted" {
     chat_completions = "ACCESS_LEVEL_WRITE"
   }
 
-  expires_at = "2027-01-01T00:00:00Z"
+  expires_at = "2030-01-01T00:00:00Z"
 }
 
 # The raw secret is returned only once, on create, and stored in state as a

@@ -10,7 +10,7 @@ resource "orq_project" "example" {
 
 resource "orq_workspace_model" "gpt4o" {
   # Human-readable ref (provider/model_id) -- the recommended form.
-  model_id = "openai/gpt-4o"
+  model_id = "openai/gpt-5.4"
 
   # A model DOCUMENT id (UUID) from the `id` field of GET /v2/models is also
   # accepted, and takes precedence when it exactly matches a document. Prefer the
@@ -31,7 +31,7 @@ resource "orq_workspace_model" "gpt4o" {
 # Share with every project in the workspace, and auto-grant future ones:
 #
 # resource "orq_workspace_model" "shared_everywhere" {
-#   model_id = "anthropic/claude-3-5-sonnet"
+#   model_id = "anthropic/claude-sonnet-4-6"
 #   sharing = {
 #     all_projects            = true
 #     auto_grant_new_projects = true
@@ -51,7 +51,7 @@ resource "orq_workspace_model" "gpt4o" {
 # }
 #
 # resource "orq_workspace_model" "from_variable" {
-#   model_id = "anthropic/claude-3-5-sonnet"
+#   model_id = "anthropic/claude-sonnet-4-6"
 #   sharing  = var.model_sharing
 # }
 

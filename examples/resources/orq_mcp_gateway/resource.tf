@@ -1,3 +1,36 @@
+# The gateway below links an upstream server and is shared with two projects,
+# so a small server and the projects are included to keep the example
+# self-contained. See orq_mcp_server for the server's own options.
+resource "orq_project" "support" {
+  name = "Support"
+}
+
+resource "orq_project" "sales" {
+  name = "Sales"
+}
+
+resource "orq_mcp_server" "docs" {
+  key          = "docs"
+  display_name = "Docs MCP"
+
+  upstream = {
+    type = "HTTP"
+    url  = "https://mcp.example.com/mcp"
+  }
+
+  auth = {
+    type = "NONE"
+  }
+
+  default_tool_exposure = {
+    mode = "ALL"
+  }
+
+  sharing = {
+    all_projects = true
+  }
+}
+
 # A gateway that exposes the read-only tools of one upstream server to two
 # projects. A server can only be linked after its tools were synced, which
 # orq_mcp_server does when it creates the server, so both apply together.
