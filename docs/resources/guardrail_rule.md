@@ -3,12 +3,12 @@
 page_title: "orq_guardrail_rule Resource - terraform-provider-orq"
 subcategory: ""
 description: |-
-  A guardrail rule (router entity). Carries a nullable project_id; because the update API omits project_id, changing it forces resource replacement.
+  A guardrail rule (router entity). orq applies every guardrail rule to the whole workspace; project_id is not supported.
 ---
 
 # orq_guardrail_rule (Resource)
 
-A guardrail rule (router entity). Carries a nullable `project_id`; because the update API omits `project_id`, changing it forces resource replacement.
+A guardrail rule (router entity). orq applies every guardrail rule to the whole workspace; `project_id` is not supported.
 
 ## Example Usage
 
@@ -46,7 +46,7 @@ resource "orq_guardrail_rule" "pii" {
 ### Optional
 
 - `description` (String) Optional description.
-- `enabled` (Boolean) Whether the rule is enabled. Defaults server-side when omitted. An enabled rule with no `project_id` applies to EVERY inference request in the workspace, and a failing guardrail blocks the request (HTTP 400 `guardrail_error`), so enable deliberately.
+- `enabled` (Boolean) Whether the rule is enabled. Defaults server-side when omitted. An enabled rule applies to EVERY inference request in the workspace, and a failing guardrail blocks the request (HTTP 400 `guardrail_error`), so enable deliberately.
 - `guardrails` (Block List) Referenced guardrail evaluators. (see [below for nested schema](#nestedblock--guardrails))
 - `project_id` (String) Not supported: orq creates every guardrail rule workspace-wide and ignores a requested project, so setting this is an error. Read back from orq, and empty for a workspace-wide rule.
 

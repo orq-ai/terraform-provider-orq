@@ -67,8 +67,8 @@ func (r *routingRuleResource) Metadata(_ context.Context, req resource.MetadataR
 
 func (r *routingRuleResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "A routing rule (router entity). Carries a nullable `project_id`; because the " +
-			"update API omits `project_id`, changing it forces resource replacement.",
+		MarkdownDescription: "A routing rule (router entity). orq applies every routing rule to the whole " +
+			"workspace; `project_id` is not supported.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -278,18 +278,14 @@ func (m *routingRuleResourceModel) expressionCELForUpdate() *string {
 }
 
 func (r *routingRuleResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
-	var projectID types.String
-	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("project_id"), &projectID)...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-	resp.Diagnostics.Append(rejectRuleProjectID("routing", projectID)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "routing", req.Config)...)
 }
 
 func (r *routingRuleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan routingRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "routing", req.Config)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -332,6 +328,7 @@ func (r *routingRuleResource) Update(ctx context.Context, req resource.UpdateReq
 	var plan routingRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "routing", req.Config)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}

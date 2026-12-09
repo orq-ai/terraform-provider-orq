@@ -18,6 +18,7 @@ import (
 // workspace-wide, as orq does.
 type fakeGuardrailRules struct {
 	created *client.GuardrailRuleCreateInput
+	updated bool
 }
 
 func (f *fakeGuardrailRules) List(context.Context, client.ListParams) (*client.GuardrailRulePage, error) {
@@ -44,6 +45,7 @@ func (f *fakeGuardrailRules) Create(_ context.Context, in client.GuardrailRuleCr
 }
 
 func (f *fakeGuardrailRules) Update(context.Context, client.GuardrailRuleUpdateInput) (*client.GuardrailRule, error) {
+	f.updated = true
 	return nil, &client.Error{Code: client.CodeInternal}
 }
 
@@ -87,8 +89,9 @@ func guardrailRuleRaw(t *testing.T, s schema.Schema, projectID, computed types.S
 
 // orq creates every guardrail rule workspace-wide and ignores project_id. An
 // enabled rule would then run on every project's traffic, so a configured
-// project must fail before any write. An unknown value counts as configured:
-// resolving it at apply would mean creating the rule first.
+// project must fail. A value that is not known yet is let through: it may
+// resolve to null, as a module input left unset does, and Terraform validates
+// again once it is known.
 func TestGuardrailRuleConfigRejectsProjectID(t *testing.T) {
 	s := guardrailRuleSchema(t)
 	validate := func(projectID types.String) resource.ValidateConfigResponse {
@@ -98,16 +101,38 @@ func TestGuardrailRuleConfigRejectsProjectID(t *testing.T) {
 		}, &resp)
 		return resp
 	}
-	for name, v := range map[string]types.String{
-		"known":   types.StringValue("proj_1"),
-		"unknown": types.StringUnknown(),
-	} {
-		if resp := validate(v); !resp.Diagnostics.HasError() {
-			t.Errorf("%s project_id was accepted", name)
+	if resp := validate(types.StringValue("proj_1")); !resp.Diagnostics.HasError() {
+		t.Error("a configured project_id was accepted")
+	}
+	for name, v := range map[string]types.String{"null": types.StringNull(), "unknown": types.StringUnknown()} {
+		if resp := validate(v); resp.Diagnostics.HasError() {
+			t.Errorf("a rule with a %s project_id must validate: %v", name, resp.Diagnostics)
 		}
 	}
-	if resp := validate(types.StringNull()); resp.Diagnostics.HasError() {
-		t.Errorf("a rule without project_id must validate: %v", resp.Diagnostics)
+}
+
+// A project_id that only resolves during the apply was not rejected at plan
+// time. It must still stop the write: nothing may reach orq.
+func TestGuardrailRuleApplyRejectsAResolvedProjectID(t *testing.T) {
+	s := guardrailRuleSchema(t)
+	ctx := context.Background()
+	config := tfsdk.Config{Schema: s, Raw: guardrailRuleRaw(t, s, types.StringValue("proj_1"), types.StringNull())}
+	plan := tfsdk.Plan{Schema: s, Raw: guardrailRuleRaw(t, s, types.StringValue("proj_1"), types.StringUnknown())}
+	empty := tfsdk.State{Schema: s, Raw: tftypes.NewValue(s.Type().TerraformType(ctx), nil)}
+
+	api := &fakeGuardrailRules{}
+	created := resource.CreateResponse{State: empty}
+	(&guardrailRuleResource{rules: api}).Create(ctx, resource.CreateRequest{Plan: plan, Config: config}, &created)
+	if !created.Diagnostics.HasError() || api.created != nil {
+		t.Errorf("Create must fail before the write: diags=%v created=%+v", created.Diagnostics, api.created)
+	}
+
+	api = &fakeGuardrailRules{}
+	prior := tfsdk.State{Schema: s, Raw: guardrailRuleRaw(t, s, types.StringNull(), types.StringValue("grl_1"))}
+	updated := resource.UpdateResponse{State: prior}
+	(&guardrailRuleResource{rules: api}).Update(ctx, resource.UpdateRequest{Plan: plan, Config: config, State: prior}, &updated)
+	if !updated.Diagnostics.HasError() || api.updated {
+		t.Errorf("Update must fail before the write: diags=%v wrote=%v", updated.Diagnostics, api.updated)
 	}
 }
 

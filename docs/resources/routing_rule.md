@@ -3,12 +3,12 @@
 page_title: "orq_routing_rule Resource - terraform-provider-orq"
 subcategory: ""
 description: |-
-  A routing rule (router entity). Carries a nullable project_id; because the update API omits project_id, changing it forces resource replacement.
+  A routing rule (router entity). orq applies every routing rule to the whole workspace; project_id is not supported.
 ---
 
 # orq_routing_rule (Resource)
 
-A routing rule (router entity). Carries a nullable `project_id`; because the update API omits `project_id`, changing it forces resource replacement.
+A routing rule (router entity). orq applies every routing rule to the whole workspace; `project_id` is not supported.
 
 ## Example Usage
 

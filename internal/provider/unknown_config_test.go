@@ -27,27 +27,6 @@ func everyAttribute(ctx context.Context, s schema.Schema, fill func(tftypes.Type
 func unknownOf(t tftypes.Type) tftypes.Value { return tftypes.NewValue(t, tftypes.UnknownValue) }
 func nullOf(t tftypes.Type) tftypes.Value    { return tftypes.NewValue(t, nil) }
 
-// refusedWhenSet lists attributes a resource rejects as soon as they are
-// configured, unknown or not. They stay null in the all-unknown configuration.
-var refusedWhenSet = map[string]string{
-	"guardrailRuleResource": "project_id",
-	"routingRuleResource":   "project_id",
-}
-
-func unknownConfig(ctx context.Context, s schema.Schema, resourceName string) tftypes.Value {
-	v := everyAttribute(ctx, s, unknownOf)
-	refused, ok := refusedWhenSet[resourceName]
-	if !ok {
-		return v
-	}
-	attrs := map[string]tftypes.Value{}
-	if err := v.As(&attrs); err != nil {
-		panic(err)
-	}
-	attrs[refused] = nullOf(attrs[refused].Type())
-	return tftypes.NewValue(v.Type(), attrs)
-}
-
 // A nested attribute or block fed from a variable, a module input or another
 // resource is unknown while Terraform validates and plans. The models hold
 // those as Go slices and structs, which cannot represent an unknown, so
@@ -68,7 +47,7 @@ func TestEveryResourceAcceptsAnUnknownConfig(t *testing.T) {
 		if sch.Diagnostics.HasError() {
 			t.Fatalf("%s: schema errors: %v", name, sch.Diagnostics)
 		}
-		unknown := unknownConfig(ctx, sch.Schema, name)
+		unknown := everyAttribute(ctx, sch.Schema, unknownOf)
 
 		if v, ok := r.(resource.ResourceWithValidateConfig); ok {
 			t.Run(name+".ValidateConfig", func(t *testing.T) {

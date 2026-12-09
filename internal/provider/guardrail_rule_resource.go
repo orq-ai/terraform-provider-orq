@@ -59,8 +59,8 @@ func (r *guardrailRuleResource) Metadata(_ context.Context, req resource.Metadat
 
 func (r *guardrailRuleResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "A guardrail rule (router entity). Carries a nullable `project_id`; because the " +
-			"update API omits `project_id`, changing it forces resource replacement.",
+		MarkdownDescription: "A guardrail rule (router entity). orq applies every guardrail rule to the whole " +
+			"workspace; `project_id` is not supported.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -81,7 +81,7 @@ func (r *guardrailRuleResource) Schema(_ context.Context, _ resource.SchemaReque
 				Optional: true,
 				Computed: true,
 				MarkdownDescription: "Whether the rule is enabled. Defaults server-side when omitted. " +
-					"An enabled rule with no `project_id` applies to EVERY inference request in the " +
+					"An enabled rule applies to EVERY inference request in the " +
 					"workspace, and a failing guardrail blocks the request (HTTP 400 `guardrail_error`), " +
 					"so enable deliberately.",
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
@@ -271,18 +271,14 @@ func guardrailRefModels(planned []guardrailRefModel, guardrails []client.Guardra
 }
 
 func (r *guardrailRuleResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
-	var projectID types.String
-	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("project_id"), &projectID)...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-	resp.Diagnostics.Append(rejectRuleProjectID("guardrail", projectID)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "guardrail", req.Config)...)
 }
 
 func (r *guardrailRuleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan guardrailRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "guardrail", req.Config)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -332,6 +328,7 @@ func (r *guardrailRuleResource) Update(ctx context.Context, req resource.UpdateR
 	var plan guardrailRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "guardrail", req.Config)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}

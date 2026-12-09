@@ -13,6 +13,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/orq-ai/terraform-provider-orq/internal/client"
@@ -371,16 +372,24 @@ func optFloat64Ptr(v *float64) types.Float64 {
 	return types.Float64Value(*v)
 }
 
-// rejectRuleProjectID fails a guardrail or routing rule configuration that sets
-// project_id. orq creates these rules workspace-wide and ignores a requested
-// project, so the rule would apply to every project while the configuration
-// says otherwise. kind is "guardrail" or "routing".
+// rejectRuleProjectID fails a guardrail or routing rule whose configuration
+// sets project_id. orq creates these rules workspace-wide and ignores a
+// requested project, so the rule would apply to every project while the
+// configuration says otherwise. kind is "guardrail" or "routing".
 //
-// An unknown value is rejected as well: it means the attribute is set, and
-// waiting for apply to see the value would mean creating the rule first.
-func rejectRuleProjectID(kind string, configured types.String) diag.Diagnostics {
+// It reads the configuration, not the plan: project_id is also computed, so a
+// planned value says nothing about whether it was set. A value that is not
+// known yet is let through, because it may still resolve to null, as a module
+// input left unset does. The check runs at validate and plan, and again in
+// Create and Update on the resolved configuration, before any call to orq.
+func rejectRuleProjectID(ctx context.Context, kind string, config tfsdk.Config) diag.Diagnostics {
 	var diags diag.Diagnostics
-	if configured.IsNull() {
+	if config.Raw.IsNull() {
+		return diags
+	}
+	var projectID types.String
+	diags.Append(config.GetAttribute(ctx, path.Root("project_id"), &projectID)...)
+	if diags.HasError() || projectID.IsNull() || projectID.IsUnknown() {
 		return diags
 	}
 	diags.AddAttributeError(path.Root("project_id"), "project_id is not supported",
