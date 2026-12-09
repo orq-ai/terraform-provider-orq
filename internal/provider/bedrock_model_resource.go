@@ -56,6 +56,7 @@ type bedrockModelResourceModel struct {
 	ID             types.String `tfsdk:"id"`
 	DisplayName    types.String `tfsdk:"display_name"`
 	ModelID        types.String `tfsdk:"model_id"`
+	RefID          types.String `tfsdk:"ref_id"`
 	Region         types.String `tfsdk:"region"`
 	ModelType      types.String `tfsdk:"model_type"`
 	ModelDeveloper types.String `tfsdk:"model_developer"`
@@ -135,6 +136,13 @@ func (r *bedrockModelResource) Schema(_ context.Context, _ resource.SchemaReques
 					"foundation-model id is rejected — the endpoint registers an inference profile. Mutable " +
 					"in place (the update endpoint re-validates the ARN).",
 				Validators: []validator.String{bedrockARNValidator{}},
+			},
+			"ref_id": schema.StringAttribute{
+				Computed: true,
+				MarkdownDescription: "Reference the gateway accepts for this model in requests " +
+					"(`workspace@aws/slug`). orq derives the slug from the display name when the model is created " +
+					"and never changes it. Use this as the `model_id` of `orq_workspace_model`.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
 			},
 			"region": schema.StringAttribute{
 				Required:            true,
@@ -334,6 +342,7 @@ func (r *bedrockModelResource) apply(m *client.BedrockModel, data *bedrockModelR
 	data.ID = types.StringValue(m.ID)
 	data.DisplayName = types.StringValue(m.DisplayName)
 	data.ModelID = types.StringValue(m.ModelID)
+	data.RefID = types.StringValue(m.RefID)
 	data.ModelType = types.StringValue(m.ModelType)
 	data.Description = types.StringValue(m.Description)
 	data.Created = types.StringValue(m.Created)

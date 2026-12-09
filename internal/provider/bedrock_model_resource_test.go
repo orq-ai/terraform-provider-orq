@@ -32,6 +32,7 @@ func TestBedrockApplyKeepsWriteOnlyAssumeRole(t *testing.T) {
 	}
 	r.apply(&client.BedrockModel{
 		ID:                  "mdl_1",
+		RefID:               "acme@aws/tf bedrock",
 		DisplayName:         "tf bedrock",
 		ModelID:             testProfileARN,
 		ModelType:           "chat",
@@ -53,6 +54,9 @@ func TestBedrockApplyKeepsWriteOnlyAssumeRole(t *testing.T) {
 	}
 	if m.ID.ValueString() != "mdl_1" || m.ModelID.ValueString() != testProfileARN {
 		t.Errorf("identity not refreshed: %+v", m)
+	}
+	if m.RefID.ValueString() != "acme@aws/tf bedrock" {
+		t.Errorf("ref_id = %q, want the gateway reference", m.RefID.ValueString())
 	}
 	if m.ModelFamily.ValueString() != "claude" || m.AuthMode.ValueString() != client.BedrockAuthModePodIdentity {
 		t.Errorf("model_family/auth_mode not refreshed: %+v", m)

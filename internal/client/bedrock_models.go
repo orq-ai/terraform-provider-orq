@@ -37,10 +37,16 @@ const (
 // (ModelConfigurationResponse omits them), so those two are absent here and stay
 // config-authoritative in the resource.
 type BedrockModel struct {
-	ID          string
+	ID string
+	// RefID is the reference the gateway accepts for this model in requests
+	// (`workspace@aws/slug`). orq derives the slug from the display name when the
+	// model is created and never changes it.
 	RefID       string
 	DisplayName string
-	ModelID     string // the inference-profile ARN
+	// ModelID is the inference-profile ARN: configuration.model_id, or the
+	// document's top-level model_id for a document that has none. Since orq 4.17
+	// the top-level value is that slug, not the ARN.
+	ModelID     string
 	ModelType   string
 	Description string
 	Provider    string // configuration/provider discriminator ("aws" for Bedrock)
@@ -171,7 +177,7 @@ func bedrockModelFromDocument(d *restgen.ModelDocument) BedrockModel {
 		ID:           d.Id,
 		RefID:        d.RefId,
 		DisplayName:  d.DisplayName,
-		ModelID:      d.ModelId,
+		ModelID:      firstNonEmpty(d.Configuration.ModelId, d.Configuration.InferenceProfileArn, &d.ModelId),
 		ModelType:    d.ModelType,
 		Provider:     d.Provider,
 		Owner:        d.Owner,
@@ -297,12 +303,13 @@ func (r *restBedrockModels) Create(ctx context.Context, in BedrockModelCreateInp
 
 func (r *restBedrockModels) Update(ctx context.Context, in BedrockModelUpdateInput) (*BedrockModel, error) {
 	displayName := in.DisplayName
-	modelID := in.ModelID
 	region := in.Region
 	modelDeveloper := in.ModelDeveloper
 	body := restgen.ModelUpdateAwsBedrockJSONRequestBody{
-		DisplayName:    &displayName,
-		ModelId:        &modelID,
+		DisplayName: &displayName,
+		// The top-level model_id is the immutable slug, and orq rejects an update
+		// that sends anything else there. The ARN goes in configuration.model_id.
+		Configuration:  &restgen.PrivateModelConfiguration{ModelId: in.ModelID},
 		Region:         &region,
 		ModelDeveloper: &modelDeveloper,
 

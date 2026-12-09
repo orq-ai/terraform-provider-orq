@@ -119,6 +119,7 @@ resource "orq_bedrock_model" "titan_embeddings" {
 
 - `created` (String) Creation time (RFC 3339).
 - `id` (String) Model ID (UUID) assigned by orq.
+- `ref_id` (String) Reference the gateway accepts for this model in requests (`workspace@aws/slug`). orq derives the slug from the display name when the model is created and never changes it. Use this as the `model_id` of `orq_workspace_model`.
 - `updated` (String) Last update time (RFC 3339).
 
 ## Import
