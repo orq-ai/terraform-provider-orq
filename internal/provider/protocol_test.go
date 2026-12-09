@@ -41,6 +41,7 @@ type fakeOrq struct {
 	syncFailure      string // when set, a sync answers FAILED with this reason
 	gateway          *platformv1.McpGateway
 	gatewayUpdateErr error
+	gatewayUpdates   []*platformv1.UpdateMcpGatewayRequest
 	calls            []string
 }
 
@@ -117,12 +118,20 @@ func (o *fakeOrq) GetMcpGateway(context.Context, *platformv1.GetMcpGatewayReques
 	return &platformv1.GetMcpGatewayResponse{McpGateway: o.gateway}, nil
 }
 
-func (o *fakeOrq) UpdateMcpGateway(context.Context, *platformv1.UpdateMcpGatewayRequest) (*platformv1.UpdateMcpGatewayResponse, error) {
+func (o *fakeOrq) UpdateMcpGateway(_ context.Context, req *platformv1.UpdateMcpGatewayRequest) (*platformv1.UpdateMcpGatewayResponse, error) {
 	o.mu.Lock()
 	defer o.mu.Unlock()
+	o.gatewayUpdates = append(o.gatewayUpdates, req)
 	if o.gatewayUpdateErr != nil {
 		return nil, o.gatewayUpdateErr
 	}
+	if req.DisplayName != nil {
+		o.gateway.DisplayName = req.GetDisplayName()
+	}
+	if req.WebsiteUrl != nil {
+		o.gateway.WebsiteUrl = req.GetWebsiteUrl()
+	}
+	o.gateway.Updated = o.now()
 	return &platformv1.UpdateMcpGatewayResponse{McpGateway: o.gateway}, nil
 }
 
@@ -354,18 +363,61 @@ func TestMcpServerFailedSyncAfterAnUpstreamChangeIsPlannedAgain(t *testing.T) {
 	}
 }
 
+func mcpGatewayConfigOf(displayName string, website types.String) mcpGatewayResourceModel {
+	return mcpGatewayResourceModel{
+		ID: types.StringNull(), Key: types.StringValue("support"), DisplayName: types.StringValue(displayName),
+		Description: types.StringNull(), Mode: types.StringValue("DIRECT"), ToolNaming: types.StringValue("PREFIX_ON_COLLISION"),
+		WebsiteURL: website,
+		Sharing:    &mcpSharingModel{AllProjects: types.BoolValue(true), ProjectIDs: types.ListNull(types.StringType)},
+		PublicURL:  types.StringNull(), CreatedAt: types.StringNull(), UpdatedAt: types.StringNull(),
+	}
+}
+
+// orq rejects an explicit empty website_url as an invalid URI. Sending one on
+// every update failed each update of a gateway that never had a website, so the
+// field must be left out there, and sent empty only to remove one that was set.
+func TestMcpGatewayUpdateSendsWebsiteURLOnlyWhenItChanges(t *testing.T) {
+	lastUpdate := func(orq *fakeOrq) *platformv1.UpdateMcpGatewayRequest {
+		if len(orq.gatewayUpdates) == 0 {
+			t.Fatal("no update reached orq")
+		}
+		return orq.gatewayUpdates[len(orq.gatewayUpdates)-1]
+	}
+
+	t.Run("never set", func(t *testing.T) {
+		orq := &fakeOrq{}
+		tf := newTerraformDriver(t, orq, "orq_mcp_gateway", NewMcpGatewayResource())
+		state, private, errs := tf.apply(tf.null(), tf.value(mcpGatewayConfigOf("Support", types.StringNull())), nil)
+		if errs != "" {
+			t.Fatalf("create: %s", errs)
+		}
+		if _, _, errs = tf.apply(state, tf.value(mcpGatewayConfigOf("Support tools", types.StringNull())), private); errs != "" {
+			t.Fatalf("rename: %s", errs)
+		}
+		if got := lastUpdate(orq); got.WebsiteUrl != nil {
+			t.Errorf("website_url must be left out of the update, got %q", got.GetWebsiteUrl())
+		}
+	})
+
+	t.Run("removed", func(t *testing.T) {
+		orq := &fakeOrq{}
+		tf := newTerraformDriver(t, orq, "orq_mcp_gateway", NewMcpGatewayResource())
+		state, private, errs := tf.apply(tf.null(), tf.value(mcpGatewayConfigOf("Support", types.StringValue("https://example.com/docs"))), nil)
+		if errs != "" {
+			t.Fatalf("create: %s", errs)
+		}
+		if _, _, errs = tf.apply(state, tf.value(mcpGatewayConfigOf("Support", types.StringNull())), private); errs != "" {
+			t.Fatalf("removal: %s", errs)
+		}
+		if got := lastUpdate(orq); got.WebsiteUrl == nil || got.GetWebsiteUrl() != "" {
+			t.Errorf("removing the website must send an empty website_url, got %v", got.WebsiteUrl)
+		}
+	})
+}
+
 // Removing website_url can be rejected for a reason that has nothing to do with
 // it, and the advice to keep a website must then stay out of the error.
 func TestMcpGatewayWebsiteURLHintOnlyWhenOrqNamesTheField(t *testing.T) {
-	gateway := func(website types.String) mcpGatewayResourceModel {
-		return mcpGatewayResourceModel{
-			ID: types.StringNull(), Key: types.StringValue("support"), DisplayName: types.StringValue("Support"),
-			Description: types.StringNull(), Mode: types.StringValue("DIRECT"), ToolNaming: types.StringValue("PREFIX_ON_COLLISION"),
-			WebsiteURL: website,
-			Sharing:    &mcpSharingModel{AllProjects: types.BoolValue(true), ProjectIDs: types.ListNull(types.StringType)},
-			PublicURL:  types.StringNull(), CreatedAt: types.StringNull(), UpdatedAt: types.StringNull(),
-		}
-	}
 	const hint = "Keep a website_url"
 	for _, tc := range []struct {
 		name, orqError string
@@ -377,12 +429,12 @@ func TestMcpGatewayWebsiteURLHintOnlyWhenOrqNamesTheField(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			orq := &fakeOrq{}
 			tf := newTerraformDriver(t, orq, "orq_mcp_gateway", NewMcpGatewayResource())
-			state, private, errs := tf.apply(tf.null(), tf.value(gateway(types.StringValue("https://example.com/docs"))), nil)
+			state, private, errs := tf.apply(tf.null(), tf.value(mcpGatewayConfigOf("Support", types.StringValue("https://example.com/docs"))), nil)
 			if errs != "" {
 				t.Fatalf("create: %s", errs)
 			}
 			orq.gatewayUpdateErr = connect.NewError(connect.CodeInvalidArgument, errors.New(tc.orqError))
-			_, _, errs = tf.apply(state, tf.value(gateway(types.StringNull())), private)
+			_, _, errs = tf.apply(state, tf.value(mcpGatewayConfigOf("Support", types.StringNull())), private)
 			if !strings.Contains(errs, tc.orqError) {
 				t.Fatalf("the error must carry orq's message, got %q", errs)
 			}
