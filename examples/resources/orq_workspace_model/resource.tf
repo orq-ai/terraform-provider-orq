@@ -40,14 +40,13 @@ resource "orq_workspace_model" "gpt4o" {
 #   }
 # }
 
-# Enable a workspace-CUSTOM model (one managed by orq_model). A custom model's ref
-# is `workspaceKey@provider/model_id`. The provider does not expose your workspace
-# key, so set it as a literal (replace `acme` with your workspace key); the
-# model_id part is interpolated from the orq_model resource, which also orders the
-# apply so the custom model exists before it is enabled.
+# Enable a workspace-CUSTOM model (one managed by orq_model). Its reference is
+# `workspaceKey@openailike/slug`, where orq derives the slug when the model is
+# created, so take it from the orq_model resource's `ref_id` instead of building
+# it by hand. That also orders the apply so the custom model exists first.
 #
 # resource "orq_workspace_model" "custom" {
-#   model_id = "acme@openailike/${orq_model.self_hosted.model_id}"
+#   model_id = orq_model.self_hosted.ref_id
 #   sharing = {
 #     all_projects            = true
 #     auto_grant_new_projects = true
