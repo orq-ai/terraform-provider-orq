@@ -79,6 +79,8 @@ func TestMcpServerValidateConfig(t *testing.T) {
 			ToolIDs:         types.ListNull(types.StringType),
 			ExcludedToolIDs: types.ListNull(types.StringType),
 		},
+		SyncTriggers: types.MapNull(types.StringType),
+		Tools:        types.MapNull(mcpToolObjectType),
 	}
 	if validate(base) {
 		t.Error("valid HTTP server should pass")

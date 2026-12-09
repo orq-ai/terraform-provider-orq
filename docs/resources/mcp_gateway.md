@@ -14,7 +14,8 @@ An MCP gateway that exposes a curated tool surface of upstream MCP servers to MC
 
 ```terraform
 # A gateway that exposes the read-only tools of one upstream server to two
-# projects. A server can only be linked after its tools were synced once.
+# projects. A server can only be linked after its tools were synced, which
+# orq_mcp_server does when it creates the server, so both apply together.
 resource "orq_mcp_gateway" "support" {
   key          = "support"
   display_name = "Support tools"
@@ -50,6 +51,31 @@ resource "orq_mcp_gateway" "support" {
 output "support_gateway_url" {
   value = orq_mcp_gateway.support.public_url
 }
+
+# Expose selected tools only. `tools` on the server maps each tool name to the
+# id orq assigned it, so a selection is written by name:
+#
+# resource "orq_mcp_gateway" "search_only" {
+#   key          = "search-only"
+#   display_name = "Search only"
+#
+#   server_links = [
+#     {
+#       mcp_server_id = orq_mcp_server.docs.id
+#       tool_exposure = {
+#         mode     = "SELECTED"
+#         tool_ids = [orq_mcp_server.docs.tools["search"].id]
+#
+#         # Or every tool the upstream marks read-only:
+#         # tool_ids = [for name, tool in orq_mcp_server.docs.tools : tool.id if tool.read_only]
+#       }
+#     },
+#   ]
+#
+#   sharing = {
+#     all_projects = true
+#   }
+# }
 
 # Nested values can come from variables or module inputs: `sharing` and
 # `server_links` accept whole values, and `dynamic` generates one `guardrails`
@@ -97,7 +123,7 @@ resource "orq_mcp_gateway" "internal" {
 - `description` (String) Free-form note about what this gateway is for.
 - `guardrails` (Block List) Guardrails run on the arguments and result of every tool call this gateway serves. Omitting every block removes the gateway's guardrails. (see [below for nested schema](#nestedblock--guardrails))
 - `mode` (String) Shape of the tool surface: `CODE` (compact discovery-and-execution surface) or `DIRECT` (each upstream tool exposed directly). Defaults to `CODE`.
-- `server_links` (Attributes List) Upstream servers this gateway aggregates; omitted removes every link. A server can only be linked once its tools were synced, and the gateway's `sharing` must stay within each linked server's `sharing`. (see [below for nested schema](#nestedatt--server_links))
+- `server_links` (Attributes List) Upstream servers this gateway aggregates; omitted removes every link. A server can only be linked once its tools were synced, which `orq_mcp_server` does when it creates the server, and the gateway's `sharing` must stay within each linked server's `sharing`. (see [below for nested schema](#nestedatt--server_links))
 - `sharing` (Attributes) Which projects may use this gateway. Exactly one of `all_projects` or `project_ids` must be set. Omitted shares with every project. (see [below for nested schema](#nestedatt--sharing))
 - `tool_naming` (String) How upstream tool names are namespaced: `PREFIX_WITH_SERVER_KEY` or `PREFIX_ON_COLLISION`. Defaults to `PREFIX_ON_COLLISION`.
 - `website_url` (String) Website advertised to MCP clients. Omitted advertises the orq documentation.
@@ -149,7 +175,7 @@ Optional:
 
 - `excluded_tool_ids` (List of String) Tool ids deliberately left unexposed when `mode` is `SELECTED`.
 - `read_only` (Boolean) Keep only the tools the upstream annotates as read-only. Defaults to `false`.
-- `tool_ids` (List of String) Tool ids to expose when `mode` is `SELECTED`. Ids are assigned by orq when the server's tools are synced.
+- `tool_ids` (List of String) Tool ids to expose when `mode` is `SELECTED`. orq assigns them when the server's tools are synced; read them from the server, e.g. `orq_mcp_server.docs.tools["search"].id`.
 
 
 <a id="nestedatt--server_links--skill_exposure"></a>

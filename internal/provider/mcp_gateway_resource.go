@@ -122,8 +122,8 @@ func (r *mcpGatewayResource) Schema(_ context.Context, _ resource.SchemaRequest,
 			"server_links": schema.ListNestedAttribute{
 				Optional: true,
 				MarkdownDescription: "Upstream servers this gateway aggregates; omitted removes every link. A server " +
-					"can only be linked once its tools were synced, and the gateway's `sharing` must stay within " +
-					"each linked server's `sharing`.",
+					"can only be linked once its tools were synced, which `orq_mcp_server` does when it creates the " +
+					"server, and the gateway's `sharing` must stay within each linked server's `sharing`.",
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"mcp_server_id": schema.StringAttribute{
