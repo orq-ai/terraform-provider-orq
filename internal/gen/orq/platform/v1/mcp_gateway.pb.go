@@ -4899,216 +4899,6 @@ func (x *TestMcpServerToolResponse) GetResult() *McpGatewayToolTestResult {
 	return nil
 }
 
-type RunMcpServerToolRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ToolName           string                 `protobuf:"bytes,2,opt,name=tool_name,json=toolName,proto3" json:"tool_name,omitempty"`
-	Arguments          *structpb.Struct       `protobuf:"bytes,3,opt,name=arguments,proto3" json:"arguments,omitempty"`
-	DiscoveryVariables map[string]string      `protobuf:"bytes,4,rep,name=discovery_variables,json=discoveryVariables,proto3" json:"discovery_variables,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *RunMcpServerToolRequest) Reset() {
-	*x = RunMcpServerToolRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[58]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunMcpServerToolRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunMcpServerToolRequest) ProtoMessage() {}
-
-func (x *RunMcpServerToolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[58]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunMcpServerToolRequest.ProtoReflect.Descriptor instead.
-func (*RunMcpServerToolRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{58}
-}
-
-func (x *RunMcpServerToolRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RunMcpServerToolRequest) GetToolName() string {
-	if x != nil {
-		return x.ToolName
-	}
-	return ""
-}
-
-func (x *RunMcpServerToolRequest) GetArguments() *structpb.Struct {
-	if x != nil {
-		return x.Arguments
-	}
-	return nil
-}
-
-func (x *RunMcpServerToolRequest) GetDiscoveryVariables() map[string]string {
-	if x != nil {
-		return x.DiscoveryVariables
-	}
-	return nil
-}
-
-type RunMcpServerToolResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Event:
-	//
-	//	*RunMcpServerToolResponse_Progress
-	//	*RunMcpServerToolResponse_Result
-	Event         isRunMcpServerToolResponse_Event `protobuf_oneof:"event"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunMcpServerToolResponse) Reset() {
-	*x = RunMcpServerToolResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[59]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunMcpServerToolResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunMcpServerToolResponse) ProtoMessage() {}
-
-func (x *RunMcpServerToolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[59]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunMcpServerToolResponse.ProtoReflect.Descriptor instead.
-func (*RunMcpServerToolResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{59}
-}
-
-func (x *RunMcpServerToolResponse) GetEvent() isRunMcpServerToolResponse_Event {
-	if x != nil {
-		return x.Event
-	}
-	return nil
-}
-
-func (x *RunMcpServerToolResponse) GetProgress() *McpServerToolProgress {
-	if x != nil {
-		if x, ok := x.Event.(*RunMcpServerToolResponse_Progress); ok {
-			return x.Progress
-		}
-	}
-	return nil
-}
-
-func (x *RunMcpServerToolResponse) GetResult() *McpGatewayToolTestResult {
-	if x != nil {
-		if x, ok := x.Event.(*RunMcpServerToolResponse_Result); ok {
-			return x.Result
-		}
-	}
-	return nil
-}
-
-type isRunMcpServerToolResponse_Event interface {
-	isRunMcpServerToolResponse_Event()
-}
-
-type RunMcpServerToolResponse_Progress struct {
-	Progress *McpServerToolProgress `protobuf:"bytes,1,opt,name=progress,proto3,oneof"`
-}
-
-type RunMcpServerToolResponse_Result struct {
-	Result *McpGatewayToolTestResult `protobuf:"bytes,2,opt,name=result,proto3,oneof"`
-}
-
-func (*RunMcpServerToolResponse_Progress) isRunMcpServerToolResponse_Event() {}
-
-func (*RunMcpServerToolResponse_Result) isRunMcpServerToolResponse_Event() {}
-
-type McpServerToolProgress struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Progress      float64                `protobuf:"fixed64,1,opt,name=progress,proto3" json:"progress,omitempty"`
-	Total         *float64               `protobuf:"fixed64,2,opt,name=total,proto3,oneof" json:"total,omitempty"`
-	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *McpServerToolProgress) Reset() {
-	*x = McpServerToolProgress{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[60]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *McpServerToolProgress) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*McpServerToolProgress) ProtoMessage() {}
-
-func (x *McpServerToolProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[60]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use McpServerToolProgress.ProtoReflect.Descriptor instead.
-func (*McpServerToolProgress) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{60}
-}
-
-func (x *McpServerToolProgress) GetProgress() float64 {
-	if x != nil {
-		return x.Progress
-	}
-	return 0
-}
-
-func (x *McpServerToolProgress) GetTotal() float64 {
-	if x != nil && x.Total != nil {
-		return *x.Total
-	}
-	return 0
-}
-
-func (x *McpServerToolProgress) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
 type ReadMcpServerSkillRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Unique identifier of the MCP server.
@@ -5123,7 +4913,7 @@ type ReadMcpServerSkillRequest struct {
 
 func (x *ReadMcpServerSkillRequest) Reset() {
 	*x = ReadMcpServerSkillRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[61]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5135,7 +4925,7 @@ func (x *ReadMcpServerSkillRequest) String() string {
 func (*ReadMcpServerSkillRequest) ProtoMessage() {}
 
 func (x *ReadMcpServerSkillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[61]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5148,7 +4938,7 @@ func (x *ReadMcpServerSkillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadMcpServerSkillRequest.ProtoReflect.Descriptor instead.
 func (*ReadMcpServerSkillRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{61}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ReadMcpServerSkillRequest) GetId() string {
@@ -5190,7 +4980,7 @@ type ReadMcpServerSkillResponse struct {
 
 func (x *ReadMcpServerSkillResponse) Reset() {
 	*x = ReadMcpServerSkillResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[62]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5202,7 +4992,7 @@ func (x *ReadMcpServerSkillResponse) String() string {
 func (*ReadMcpServerSkillResponse) ProtoMessage() {}
 
 func (x *ReadMcpServerSkillResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[62]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5215,7 +5005,7 @@ func (x *ReadMcpServerSkillResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadMcpServerSkillResponse.ProtoReflect.Descriptor instead.
 func (*ReadMcpServerSkillResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{62}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ReadMcpServerSkillResponse) GetContent() string {
@@ -5267,7 +5057,7 @@ type ListMcpServerSkillFilesRequest struct {
 
 func (x *ListMcpServerSkillFilesRequest) Reset() {
 	*x = ListMcpServerSkillFilesRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[63]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5279,7 +5069,7 @@ func (x *ListMcpServerSkillFilesRequest) String() string {
 func (*ListMcpServerSkillFilesRequest) ProtoMessage() {}
 
 func (x *ListMcpServerSkillFilesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[63]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5292,7 +5082,7 @@ func (x *ListMcpServerSkillFilesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpServerSkillFilesRequest.ProtoReflect.Descriptor instead.
 func (*ListMcpServerSkillFilesRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{63}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ListMcpServerSkillFilesRequest) GetId() string {
@@ -5326,7 +5116,7 @@ type ListMcpServerSkillFilesResponse struct {
 
 func (x *ListMcpServerSkillFilesResponse) Reset() {
 	*x = ListMcpServerSkillFilesResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[64]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5338,7 +5128,7 @@ func (x *ListMcpServerSkillFilesResponse) String() string {
 func (*ListMcpServerSkillFilesResponse) ProtoMessage() {}
 
 func (x *ListMcpServerSkillFilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[64]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5351,7 +5141,7 @@ func (x *ListMcpServerSkillFilesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpServerSkillFilesResponse.ProtoReflect.Descriptor instead.
 func (*ListMcpServerSkillFilesResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{64}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListMcpServerSkillFilesResponse) GetFiles() []*McpSkillFile {
@@ -5407,7 +5197,7 @@ type McpGateway struct {
 
 func (x *McpGateway) Reset() {
 	*x = McpGateway{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[65]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5419,7 +5209,7 @@ func (x *McpGateway) String() string {
 func (*McpGateway) ProtoMessage() {}
 
 func (x *McpGateway) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[65]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5432,7 +5222,7 @@ func (x *McpGateway) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use McpGateway.ProtoReflect.Descriptor instead.
 func (*McpGateway) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{65}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *McpGateway) GetId() string {
@@ -5608,7 +5398,7 @@ type CreateMcpGatewayRequest struct {
 
 func (x *CreateMcpGatewayRequest) Reset() {
 	*x = CreateMcpGatewayRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[66]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5620,7 +5410,7 @@ func (x *CreateMcpGatewayRequest) String() string {
 func (*CreateMcpGatewayRequest) ProtoMessage() {}
 
 func (x *CreateMcpGatewayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[66]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5633,7 +5423,7 @@ func (x *CreateMcpGatewayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMcpGatewayRequest.ProtoReflect.Descriptor instead.
 func (*CreateMcpGatewayRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{66}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *CreateMcpGatewayRequest) GetKey() string {
@@ -5736,7 +5526,7 @@ type CreateMcpGatewayResponse struct {
 
 func (x *CreateMcpGatewayResponse) Reset() {
 	*x = CreateMcpGatewayResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[67]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5748,7 +5538,7 @@ func (x *CreateMcpGatewayResponse) String() string {
 func (*CreateMcpGatewayResponse) ProtoMessage() {}
 
 func (x *CreateMcpGatewayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[67]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5761,7 +5551,7 @@ func (x *CreateMcpGatewayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMcpGatewayResponse.ProtoReflect.Descriptor instead.
 func (*CreateMcpGatewayResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{67}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *CreateMcpGatewayResponse) GetMcpGateway() *McpGateway {
@@ -5789,7 +5579,7 @@ type ListMcpGatewaysRequest struct {
 
 func (x *ListMcpGatewaysRequest) Reset() {
 	*x = ListMcpGatewaysRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[68]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5801,7 +5591,7 @@ func (x *ListMcpGatewaysRequest) String() string {
 func (*ListMcpGatewaysRequest) ProtoMessage() {}
 
 func (x *ListMcpGatewaysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[68]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5814,7 +5604,7 @@ func (x *ListMcpGatewaysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpGatewaysRequest.ProtoReflect.Descriptor instead.
 func (*ListMcpGatewaysRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{68}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListMcpGatewaysRequest) GetLimit() int32 {
@@ -5866,7 +5656,7 @@ type ListMcpGatewaysResponse struct {
 
 func (x *ListMcpGatewaysResponse) Reset() {
 	*x = ListMcpGatewaysResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[69]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5878,7 +5668,7 @@ func (x *ListMcpGatewaysResponse) String() string {
 func (*ListMcpGatewaysResponse) ProtoMessage() {}
 
 func (x *ListMcpGatewaysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[69]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5891,7 +5681,7 @@ func (x *ListMcpGatewaysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpGatewaysResponse.ProtoReflect.Descriptor instead.
 func (*ListMcpGatewaysResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{69}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListMcpGatewaysResponse) GetObject() string {
@@ -5925,7 +5715,7 @@ type GetMcpGatewayRequest struct {
 
 func (x *GetMcpGatewayRequest) Reset() {
 	*x = GetMcpGatewayRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[70]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5937,7 +5727,7 @@ func (x *GetMcpGatewayRequest) String() string {
 func (*GetMcpGatewayRequest) ProtoMessage() {}
 
 func (x *GetMcpGatewayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[70]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5950,7 +5740,7 @@ func (x *GetMcpGatewayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMcpGatewayRequest.ProtoReflect.Descriptor instead.
 func (*GetMcpGatewayRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{70}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetMcpGatewayRequest) GetId() string {
@@ -5969,7 +5759,7 @@ type GetMcpGatewayResponse struct {
 
 func (x *GetMcpGatewayResponse) Reset() {
 	*x = GetMcpGatewayResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[71]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5981,7 +5771,7 @@ func (x *GetMcpGatewayResponse) String() string {
 func (*GetMcpGatewayResponse) ProtoMessage() {}
 
 func (x *GetMcpGatewayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[71]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5994,7 +5784,7 @@ func (x *GetMcpGatewayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMcpGatewayResponse.ProtoReflect.Descriptor instead.
 func (*GetMcpGatewayResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{71}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GetMcpGatewayResponse) GetMcpGateway() *McpGateway {
@@ -6013,7 +5803,7 @@ type CheckMcpGatewayExistsRequest struct {
 
 func (x *CheckMcpGatewayExistsRequest) Reset() {
 	*x = CheckMcpGatewayExistsRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[72]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6025,7 +5815,7 @@ func (x *CheckMcpGatewayExistsRequest) String() string {
 func (*CheckMcpGatewayExistsRequest) ProtoMessage() {}
 
 func (x *CheckMcpGatewayExistsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[72]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6038,7 +5828,7 @@ func (x *CheckMcpGatewayExistsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckMcpGatewayExistsRequest.ProtoReflect.Descriptor instead.
 func (*CheckMcpGatewayExistsRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{72}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *CheckMcpGatewayExistsRequest) GetId() string {
@@ -6056,7 +5846,7 @@ type CheckMcpGatewayExistsResponse struct {
 
 func (x *CheckMcpGatewayExistsResponse) Reset() {
 	*x = CheckMcpGatewayExistsResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[73]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6068,7 +5858,7 @@ func (x *CheckMcpGatewayExistsResponse) String() string {
 func (*CheckMcpGatewayExistsResponse) ProtoMessage() {}
 
 func (x *CheckMcpGatewayExistsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[73]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6081,7 +5871,7 @@ func (x *CheckMcpGatewayExistsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckMcpGatewayExistsResponse.ProtoReflect.Descriptor instead.
 func (*CheckMcpGatewayExistsResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{73}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{70}
 }
 
 type CheckMcpGatewayKeyAvailabilityRequest struct {
@@ -6094,7 +5884,7 @@ type CheckMcpGatewayKeyAvailabilityRequest struct {
 
 func (x *CheckMcpGatewayKeyAvailabilityRequest) Reset() {
 	*x = CheckMcpGatewayKeyAvailabilityRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[74]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6106,7 +5896,7 @@ func (x *CheckMcpGatewayKeyAvailabilityRequest) String() string {
 func (*CheckMcpGatewayKeyAvailabilityRequest) ProtoMessage() {}
 
 func (x *CheckMcpGatewayKeyAvailabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[74]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6119,7 +5909,7 @@ func (x *CheckMcpGatewayKeyAvailabilityRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CheckMcpGatewayKeyAvailabilityRequest.ProtoReflect.Descriptor instead.
 func (*CheckMcpGatewayKeyAvailabilityRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{74}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CheckMcpGatewayKeyAvailabilityRequest) GetKey() string {
@@ -6139,7 +5929,7 @@ type CheckMcpGatewayKeyAvailabilityResponse struct {
 
 func (x *CheckMcpGatewayKeyAvailabilityResponse) Reset() {
 	*x = CheckMcpGatewayKeyAvailabilityResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[75]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6151,7 +5941,7 @@ func (x *CheckMcpGatewayKeyAvailabilityResponse) String() string {
 func (*CheckMcpGatewayKeyAvailabilityResponse) ProtoMessage() {}
 
 func (x *CheckMcpGatewayKeyAvailabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[75]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6164,7 +5954,7 @@ func (x *CheckMcpGatewayKeyAvailabilityResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use CheckMcpGatewayKeyAvailabilityResponse.ProtoReflect.Descriptor instead.
 func (*CheckMcpGatewayKeyAvailabilityResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{75}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CheckMcpGatewayKeyAvailabilityResponse) GetAvailable() bool {
@@ -6225,7 +6015,7 @@ type UpdateMcpGatewayRequest struct {
 
 func (x *UpdateMcpGatewayRequest) Reset() {
 	*x = UpdateMcpGatewayRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[76]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6237,7 +6027,7 @@ func (x *UpdateMcpGatewayRequest) String() string {
 func (*UpdateMcpGatewayRequest) ProtoMessage() {}
 
 func (x *UpdateMcpGatewayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[76]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6250,7 +6040,7 @@ func (x *UpdateMcpGatewayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMcpGatewayRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMcpGatewayRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{76}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *UpdateMcpGatewayRequest) GetId() string {
@@ -6402,7 +6192,7 @@ type UpdateMcpGatewayResponse struct {
 
 func (x *UpdateMcpGatewayResponse) Reset() {
 	*x = UpdateMcpGatewayResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[77]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6414,7 +6204,7 @@ func (x *UpdateMcpGatewayResponse) String() string {
 func (*UpdateMcpGatewayResponse) ProtoMessage() {}
 
 func (x *UpdateMcpGatewayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[77]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6427,7 +6217,7 @@ func (x *UpdateMcpGatewayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMcpGatewayResponse.ProtoReflect.Descriptor instead.
 func (*UpdateMcpGatewayResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{77}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *UpdateMcpGatewayResponse) GetMcpGateway() *McpGateway {
@@ -6447,7 +6237,7 @@ type DeleteMcpGatewayRequest struct {
 
 func (x *DeleteMcpGatewayRequest) Reset() {
 	*x = DeleteMcpGatewayRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[78]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6459,7 +6249,7 @@ func (x *DeleteMcpGatewayRequest) String() string {
 func (*DeleteMcpGatewayRequest) ProtoMessage() {}
 
 func (x *DeleteMcpGatewayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[78]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6472,7 +6262,7 @@ func (x *DeleteMcpGatewayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteMcpGatewayRequest.ProtoReflect.Descriptor instead.
 func (*DeleteMcpGatewayRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{78}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *DeleteMcpGatewayRequest) GetId() string {
@@ -6491,7 +6281,7 @@ type DeleteMcpGatewayResponse struct {
 
 func (x *DeleteMcpGatewayResponse) Reset() {
 	*x = DeleteMcpGatewayResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[79]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6503,7 +6293,7 @@ func (x *DeleteMcpGatewayResponse) String() string {
 func (*DeleteMcpGatewayResponse) ProtoMessage() {}
 
 func (x *DeleteMcpGatewayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[79]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6516,7 +6306,7 @@ func (x *DeleteMcpGatewayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteMcpGatewayResponse.ProtoReflect.Descriptor instead.
 func (*DeleteMcpGatewayResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{79}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{76}
 }
 
 type DiscoverMcpServerResourcesRequest struct {
@@ -6529,7 +6319,7 @@ type DiscoverMcpServerResourcesRequest struct {
 
 func (x *DiscoverMcpServerResourcesRequest) Reset() {
 	*x = DiscoverMcpServerResourcesRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[80]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6541,7 +6331,7 @@ func (x *DiscoverMcpServerResourcesRequest) String() string {
 func (*DiscoverMcpServerResourcesRequest) ProtoMessage() {}
 
 func (x *DiscoverMcpServerResourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[80]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6554,7 +6344,7 @@ func (x *DiscoverMcpServerResourcesRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DiscoverMcpServerResourcesRequest.ProtoReflect.Descriptor instead.
 func (*DiscoverMcpServerResourcesRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{80}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *DiscoverMcpServerResourcesRequest) GetId() string {
@@ -6581,7 +6371,7 @@ type DiscoverMcpServerResourcesResponse struct {
 
 func (x *DiscoverMcpServerResourcesResponse) Reset() {
 	*x = DiscoverMcpServerResourcesResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[81]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6593,7 +6383,7 @@ func (x *DiscoverMcpServerResourcesResponse) String() string {
 func (*DiscoverMcpServerResourcesResponse) ProtoMessage() {}
 
 func (x *DiscoverMcpServerResourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[81]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6606,7 +6396,7 @@ func (x *DiscoverMcpServerResourcesResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DiscoverMcpServerResourcesResponse.ProtoReflect.Descriptor instead.
 func (*DiscoverMcpServerResourcesResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{81}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *DiscoverMcpServerResourcesResponse) GetCapabilities() *McpServerCapabilities {
@@ -6639,7 +6429,7 @@ type ReadMcpServerResourceRequest struct {
 
 func (x *ReadMcpServerResourceRequest) Reset() {
 	*x = ReadMcpServerResourceRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[82]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6651,7 +6441,7 @@ func (x *ReadMcpServerResourceRequest) String() string {
 func (*ReadMcpServerResourceRequest) ProtoMessage() {}
 
 func (x *ReadMcpServerResourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[82]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6664,7 +6454,7 @@ func (x *ReadMcpServerResourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadMcpServerResourceRequest.ProtoReflect.Descriptor instead.
 func (*ReadMcpServerResourceRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{82}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ReadMcpServerResourceRequest) GetId() string {
@@ -6744,7 +6534,7 @@ type McpServerResourceContent struct {
 
 func (x *McpServerResourceContent) Reset() {
 	*x = McpServerResourceContent{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[83]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6756,7 +6546,7 @@ func (x *McpServerResourceContent) String() string {
 func (*McpServerResourceContent) ProtoMessage() {}
 
 func (x *McpServerResourceContent) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[83]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6769,7 +6559,7 @@ func (x *McpServerResourceContent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use McpServerResourceContent.ProtoReflect.Descriptor instead.
 func (*McpServerResourceContent) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{83}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *McpServerResourceContent) GetUri() string {
@@ -6837,7 +6627,7 @@ type ReadMcpServerResourceResponse struct {
 
 func (x *ReadMcpServerResourceResponse) Reset() {
 	*x = ReadMcpServerResourceResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[84]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6849,7 +6639,7 @@ func (x *ReadMcpServerResourceResponse) String() string {
 func (*ReadMcpServerResourceResponse) ProtoMessage() {}
 
 func (x *ReadMcpServerResourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[84]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6862,7 +6652,7 @@ func (x *ReadMcpServerResourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadMcpServerResourceResponse.ProtoReflect.Descriptor instead.
 func (*ReadMcpServerResourceResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{84}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ReadMcpServerResourceResponse) GetUri() string {
@@ -6891,7 +6681,7 @@ type PreviewMcpGatewayResourcesRequest struct {
 
 func (x *PreviewMcpGatewayResourcesRequest) Reset() {
 	*x = PreviewMcpGatewayResourcesRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[85]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6903,7 +6693,7 @@ func (x *PreviewMcpGatewayResourcesRequest) String() string {
 func (*PreviewMcpGatewayResourcesRequest) ProtoMessage() {}
 
 func (x *PreviewMcpGatewayResourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[85]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6916,7 +6706,7 @@ func (x *PreviewMcpGatewayResourcesRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PreviewMcpGatewayResourcesRequest.ProtoReflect.Descriptor instead.
 func (*PreviewMcpGatewayResourcesRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{85}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *PreviewMcpGatewayResourcesRequest) GetGatewayId() string {
@@ -6949,7 +6739,7 @@ type PreviewMcpGatewayResourcesResponse struct {
 
 func (x *PreviewMcpGatewayResourcesResponse) Reset() {
 	*x = PreviewMcpGatewayResourcesResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[86]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6961,7 +6751,7 @@ func (x *PreviewMcpGatewayResourcesResponse) String() string {
 func (*PreviewMcpGatewayResourcesResponse) ProtoMessage() {}
 
 func (x *PreviewMcpGatewayResourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[86]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6974,7 +6764,7 @@ func (x *PreviewMcpGatewayResourcesResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PreviewMcpGatewayResourcesResponse.ProtoReflect.Descriptor instead.
 func (*PreviewMcpGatewayResourcesResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{86}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *PreviewMcpGatewayResourcesResponse) GetResourceCatalog() *McpResourceCatalog {
@@ -7002,7 +6792,7 @@ type ListMcpGatewayToolsRequest struct {
 
 func (x *ListMcpGatewayToolsRequest) Reset() {
 	*x = ListMcpGatewayToolsRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[87]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7014,7 +6804,7 @@ func (x *ListMcpGatewayToolsRequest) String() string {
 func (*ListMcpGatewayToolsRequest) ProtoMessage() {}
 
 func (x *ListMcpGatewayToolsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[87]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7027,7 +6817,7 @@ func (x *ListMcpGatewayToolsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpGatewayToolsRequest.ProtoReflect.Descriptor instead.
 func (*ListMcpGatewayToolsRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{87}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListMcpGatewayToolsRequest) GetGatewayId() string {
@@ -7079,7 +6869,7 @@ type ListMcpGatewayToolsResponse struct {
 
 func (x *ListMcpGatewayToolsResponse) Reset() {
 	*x = ListMcpGatewayToolsResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[88]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7091,7 +6881,7 @@ func (x *ListMcpGatewayToolsResponse) String() string {
 func (*ListMcpGatewayToolsResponse) ProtoMessage() {}
 
 func (x *ListMcpGatewayToolsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[88]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7104,7 +6894,7 @@ func (x *ListMcpGatewayToolsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpGatewayToolsResponse.ProtoReflect.Descriptor instead.
 func (*ListMcpGatewayToolsResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{88}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListMcpGatewayToolsResponse) GetObject() string {
@@ -7148,7 +6938,7 @@ type McpGatewayClient struct {
 
 func (x *McpGatewayClient) Reset() {
 	*x = McpGatewayClient{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[89]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7160,7 +6950,7 @@ func (x *McpGatewayClient) String() string {
 func (*McpGatewayClient) ProtoMessage() {}
 
 func (x *McpGatewayClient) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[89]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7173,7 +6963,7 @@ func (x *McpGatewayClient) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use McpGatewayClient.ProtoReflect.Descriptor instead.
 func (*McpGatewayClient) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{89}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *McpGatewayClient) GetId() string {
@@ -7252,7 +7042,7 @@ type ListMcpGatewayClientsRequest struct {
 
 func (x *ListMcpGatewayClientsRequest) Reset() {
 	*x = ListMcpGatewayClientsRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[90]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7264,7 +7054,7 @@ func (x *ListMcpGatewayClientsRequest) String() string {
 func (*ListMcpGatewayClientsRequest) ProtoMessage() {}
 
 func (x *ListMcpGatewayClientsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[90]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7277,7 +7067,7 @@ func (x *ListMcpGatewayClientsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpGatewayClientsRequest.ProtoReflect.Descriptor instead.
 func (*ListMcpGatewayClientsRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{90}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ListMcpGatewayClientsRequest) GetMcpGatewayId() string {
@@ -7326,7 +7116,7 @@ type ListMcpGatewayClientsResponse struct {
 
 func (x *ListMcpGatewayClientsResponse) Reset() {
 	*x = ListMcpGatewayClientsResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[91]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7338,7 +7128,7 @@ func (x *ListMcpGatewayClientsResponse) String() string {
 func (*ListMcpGatewayClientsResponse) ProtoMessage() {}
 
 func (x *ListMcpGatewayClientsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[91]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7351,7 +7141,7 @@ func (x *ListMcpGatewayClientsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMcpGatewayClientsResponse.ProtoReflect.Descriptor instead.
 func (*ListMcpGatewayClientsResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{91}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ListMcpGatewayClientsResponse) GetObject() string {
@@ -7385,7 +7175,7 @@ type RevokeMcpGatewayClientRequest struct {
 
 func (x *RevokeMcpGatewayClientRequest) Reset() {
 	*x = RevokeMcpGatewayClientRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[92]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7397,7 +7187,7 @@ func (x *RevokeMcpGatewayClientRequest) String() string {
 func (*RevokeMcpGatewayClientRequest) ProtoMessage() {}
 
 func (x *RevokeMcpGatewayClientRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[92]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7410,7 +7200,7 @@ func (x *RevokeMcpGatewayClientRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMcpGatewayClientRequest.ProtoReflect.Descriptor instead.
 func (*RevokeMcpGatewayClientRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{92}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *RevokeMcpGatewayClientRequest) GetMcpGatewayId() string {
@@ -7436,7 +7226,7 @@ type RevokeMcpGatewayClientResponse struct {
 
 func (x *RevokeMcpGatewayClientResponse) Reset() {
 	*x = RevokeMcpGatewayClientResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[93]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7448,7 +7238,7 @@ func (x *RevokeMcpGatewayClientResponse) String() string {
 func (*RevokeMcpGatewayClientResponse) ProtoMessage() {}
 
 func (x *RevokeMcpGatewayClientResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[93]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7461,7 +7251,7 @@ func (x *RevokeMcpGatewayClientResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMcpGatewayClientResponse.ProtoReflect.Descriptor instead.
 func (*RevokeMcpGatewayClientResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{93}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *RevokeMcpGatewayClientResponse) GetMcpGatewayClient() *McpGatewayClient {
@@ -7481,7 +7271,7 @@ type DiscoverMcpServerPromptsRequest struct {
 
 func (x *DiscoverMcpServerPromptsRequest) Reset() {
 	*x = DiscoverMcpServerPromptsRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[94]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7493,7 +7283,7 @@ func (x *DiscoverMcpServerPromptsRequest) String() string {
 func (*DiscoverMcpServerPromptsRequest) ProtoMessage() {}
 
 func (x *DiscoverMcpServerPromptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[94]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7506,7 +7296,7 @@ func (x *DiscoverMcpServerPromptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscoverMcpServerPromptsRequest.ProtoReflect.Descriptor instead.
 func (*DiscoverMcpServerPromptsRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{94}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *DiscoverMcpServerPromptsRequest) GetId() string {
@@ -7533,7 +7323,7 @@ type DiscoverMcpServerPromptsResponse struct {
 
 func (x *DiscoverMcpServerPromptsResponse) Reset() {
 	*x = DiscoverMcpServerPromptsResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[95]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7545,7 +7335,7 @@ func (x *DiscoverMcpServerPromptsResponse) String() string {
 func (*DiscoverMcpServerPromptsResponse) ProtoMessage() {}
 
 func (x *DiscoverMcpServerPromptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[95]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7558,7 +7348,7 @@ func (x *DiscoverMcpServerPromptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscoverMcpServerPromptsResponse.ProtoReflect.Descriptor instead.
 func (*DiscoverMcpServerPromptsResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{95}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *DiscoverMcpServerPromptsResponse) GetCapabilities() *McpServerCapabilities {
@@ -7587,7 +7377,7 @@ type GetMcpServerPromptRequest struct {
 
 func (x *GetMcpServerPromptRequest) Reset() {
 	*x = GetMcpServerPromptRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[96]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7599,7 +7389,7 @@ func (x *GetMcpServerPromptRequest) String() string {
 func (*GetMcpServerPromptRequest) ProtoMessage() {}
 
 func (x *GetMcpServerPromptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[96]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7612,7 +7402,7 @@ func (x *GetMcpServerPromptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMcpServerPromptRequest.ProtoReflect.Descriptor instead.
 func (*GetMcpServerPromptRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{96}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *GetMcpServerPromptRequest) GetId() string {
@@ -7653,7 +7443,7 @@ type McpPromptMessage struct {
 
 func (x *McpPromptMessage) Reset() {
 	*x = McpPromptMessage{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[97]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7665,7 +7455,7 @@ func (x *McpPromptMessage) String() string {
 func (*McpPromptMessage) ProtoMessage() {}
 
 func (x *McpPromptMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[97]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7678,7 +7468,7 @@ func (x *McpPromptMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use McpPromptMessage.ProtoReflect.Descriptor instead.
 func (*McpPromptMessage) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{97}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *McpPromptMessage) GetRole() string {
@@ -7705,7 +7495,7 @@ type GetMcpServerPromptResponse struct {
 
 func (x *GetMcpServerPromptResponse) Reset() {
 	*x = GetMcpServerPromptResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[98]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7717,7 +7507,7 @@ func (x *GetMcpServerPromptResponse) String() string {
 func (*GetMcpServerPromptResponse) ProtoMessage() {}
 
 func (x *GetMcpServerPromptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[98]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7730,7 +7520,7 @@ func (x *GetMcpServerPromptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMcpServerPromptResponse.ProtoReflect.Descriptor instead.
 func (*GetMcpServerPromptResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{98}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *GetMcpServerPromptResponse) GetDescription() string {
@@ -7747,180 +7537,6 @@ func (x *GetMcpServerPromptResponse) GetMessages() []*McpPromptMessage {
 	return nil
 }
 
-type CompleteMcpServerArgumentRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Types that are valid to be assigned to Ref:
-	//
-	//	*CompleteMcpServerArgumentRequest_PromptName
-	//	*CompleteMcpServerArgumentRequest_UriTemplate
-	Ref                isCompleteMcpServerArgumentRequest_Ref `protobuf_oneof:"ref"`
-	ArgumentName       string                                 `protobuf:"bytes,4,opt,name=argument_name,json=argumentName,proto3" json:"argument_name,omitempty"`
-	ArgumentValue      string                                 `protobuf:"bytes,5,opt,name=argument_value,json=argumentValue,proto3" json:"argument_value,omitempty"`
-	ContextArguments   map[string]string                      `protobuf:"bytes,6,rep,name=context_arguments,json=contextArguments,proto3" json:"context_arguments,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	DiscoveryVariables map[string]string                      `protobuf:"bytes,7,rep,name=discovery_variables,json=discoveryVariables,proto3" json:"discovery_variables,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *CompleteMcpServerArgumentRequest) Reset() {
-	*x = CompleteMcpServerArgumentRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[99]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CompleteMcpServerArgumentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CompleteMcpServerArgumentRequest) ProtoMessage() {}
-
-func (x *CompleteMcpServerArgumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[99]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CompleteMcpServerArgumentRequest.ProtoReflect.Descriptor instead.
-func (*CompleteMcpServerArgumentRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{99}
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetRef() isCompleteMcpServerArgumentRequest_Ref {
-	if x != nil {
-		return x.Ref
-	}
-	return nil
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetPromptName() string {
-	if x != nil {
-		if x, ok := x.Ref.(*CompleteMcpServerArgumentRequest_PromptName); ok {
-			return x.PromptName
-		}
-	}
-	return ""
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetUriTemplate() string {
-	if x != nil {
-		if x, ok := x.Ref.(*CompleteMcpServerArgumentRequest_UriTemplate); ok {
-			return x.UriTemplate
-		}
-	}
-	return ""
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetArgumentName() string {
-	if x != nil {
-		return x.ArgumentName
-	}
-	return ""
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetArgumentValue() string {
-	if x != nil {
-		return x.ArgumentValue
-	}
-	return ""
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetContextArguments() map[string]string {
-	if x != nil {
-		return x.ContextArguments
-	}
-	return nil
-}
-
-func (x *CompleteMcpServerArgumentRequest) GetDiscoveryVariables() map[string]string {
-	if x != nil {
-		return x.DiscoveryVariables
-	}
-	return nil
-}
-
-type isCompleteMcpServerArgumentRequest_Ref interface {
-	isCompleteMcpServerArgumentRequest_Ref()
-}
-
-type CompleteMcpServerArgumentRequest_PromptName struct {
-	PromptName string `protobuf:"bytes,2,opt,name=prompt_name,json=promptName,proto3,oneof"`
-}
-
-type CompleteMcpServerArgumentRequest_UriTemplate struct {
-	UriTemplate string `protobuf:"bytes,3,opt,name=uri_template,json=uriTemplate,proto3,oneof"`
-}
-
-func (*CompleteMcpServerArgumentRequest_PromptName) isCompleteMcpServerArgumentRequest_Ref() {}
-
-func (*CompleteMcpServerArgumentRequest_UriTemplate) isCompleteMcpServerArgumentRequest_Ref() {}
-
-type CompleteMcpServerArgumentResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Values        []string               `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
-	HasMore       bool                   `protobuf:"varint,2,opt,name=has_more,json=hasMore,proto3" json:"has_more,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CompleteMcpServerArgumentResponse) Reset() {
-	*x = CompleteMcpServerArgumentResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[100]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CompleteMcpServerArgumentResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CompleteMcpServerArgumentResponse) ProtoMessage() {}
-
-func (x *CompleteMcpServerArgumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[100]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CompleteMcpServerArgumentResponse.ProtoReflect.Descriptor instead.
-func (*CompleteMcpServerArgumentResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{100}
-}
-
-func (x *CompleteMcpServerArgumentResponse) GetValues() []string {
-	if x != nil {
-		return x.Values
-	}
-	return nil
-}
-
-func (x *CompleteMcpServerArgumentResponse) GetHasMore() bool {
-	if x != nil {
-		return x.HasMore
-	}
-	return false
-}
-
 type PreviewMcpGatewayPromptsRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	GatewayId          string                 `protobuf:"bytes,1,opt,name=gateway_id,json=gatewayId,proto3" json:"gateway_id,omitempty"`
@@ -7932,7 +7548,7 @@ type PreviewMcpGatewayPromptsRequest struct {
 
 func (x *PreviewMcpGatewayPromptsRequest) Reset() {
 	*x = PreviewMcpGatewayPromptsRequest{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[101]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7944,7 +7560,7 @@ func (x *PreviewMcpGatewayPromptsRequest) String() string {
 func (*PreviewMcpGatewayPromptsRequest) ProtoMessage() {}
 
 func (x *PreviewMcpGatewayPromptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[101]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7957,7 +7573,7 @@ func (x *PreviewMcpGatewayPromptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewMcpGatewayPromptsRequest.ProtoReflect.Descriptor instead.
 func (*PreviewMcpGatewayPromptsRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{101}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *PreviewMcpGatewayPromptsRequest) GetGatewayId() string {
@@ -7990,7 +7606,7 @@ type PreviewMcpGatewayPromptsResponse struct {
 
 func (x *PreviewMcpGatewayPromptsResponse) Reset() {
 	*x = PreviewMcpGatewayPromptsResponse{}
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[102]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8002,7 +7618,7 @@ func (x *PreviewMcpGatewayPromptsResponse) String() string {
 func (*PreviewMcpGatewayPromptsResponse) ProtoMessage() {}
 
 func (x *PreviewMcpGatewayPromptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[102]
+	mi := &file_orq_platform_v1_mcp_gateway_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8015,7 +7631,7 @@ func (x *PreviewMcpGatewayPromptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewMcpGatewayPromptsResponse.ProtoReflect.Descriptor instead.
 func (*PreviewMcpGatewayPromptsResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{102}
+	return file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *PreviewMcpGatewayPromptsResponse) GetPromptCatalog() *McpPromptCatalog {
@@ -8448,24 +8064,7 @@ const file_orq_platform_v1_mcp_gateway_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\x14\xbaG\x11\xba\x01\x02id\xba\x01\ttool_name\"^\n" +
 	"\x19TestMcpServerToolResponse\x12A\n" +
-	"\x06result\x18\x01 \x01(\v2).orq.platform.v1.McpGatewayToolTestResultR\x06result\"\xc9\x02\n" +
-	"\x17RunMcpServerToolRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\ttool_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btoolName\x125\n" +
-	"\targuments\x18\x03 \x01(\v2\x17.google.protobuf.StructR\targuments\x12q\n" +
-	"\x13discovery_variables\x18\x04 \x03(\v2@.orq.platform.v1.RunMcpServerToolRequest.DiscoveryVariablesEntryR\x12discoveryVariables\x1aE\n" +
-	"\x17DiscoveryVariablesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xae\x01\n" +
-	"\x18RunMcpServerToolResponse\x12D\n" +
-	"\bprogress\x18\x01 \x01(\v2&.orq.platform.v1.McpServerToolProgressH\x00R\bprogress\x12C\n" +
-	"\x06result\x18\x02 \x01(\v2).orq.platform.v1.McpGatewayToolTestResultH\x00R\x06resultB\a\n" +
-	"\x05event\"r\n" +
-	"\x15McpServerToolProgress\x12\x1a\n" +
-	"\bprogress\x18\x01 \x01(\x01R\bprogress\x12\x19\n" +
-	"\x05total\x18\x02 \x01(\x01H\x00R\x05total\x88\x01\x01\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessageB\b\n" +
-	"\x06_total\"\x9b\x02\n" +
+	"\x06result\x18\x01 \x01(\v2).orq.platform.v1.McpGatewayToolTestResultR\x06result\"\x9b\x02\n" +
 	"\x19ReadMcpServerSkillRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12\x19\n" +
 	"\x03uri\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03uri\x12s\n" +
@@ -8734,28 +8333,7 @@ const file_orq_platform_v1_mcp_gateway_proto_rawDesc = "" +
 	"\acontent\x18\x02 \x01(\v2\x17.google.protobuf.StructR\acontent\"}\n" +
 	"\x1aGetMcpServerPromptResponse\x12 \n" +
 	"\vdescription\x18\x01 \x01(\tR\vdescription\x12=\n" +
-	"\bmessages\x18\x02 \x03(\v2!.orq.platform.v1.McpPromptMessageR\bmessages\"\x8b\x05\n" +
-	" CompleteMcpServerArgumentRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12-\n" +
-	"\vprompt_name\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\x80 H\x00R\n" +
-	"promptName\x120\n" +
-	"\furi_template\x18\x03 \x01(\tB\v\xbaH\br\x06\x10\x01(\x80\x80\x01H\x00R\vuriTemplate\x12/\n" +
-	"\rargument_name\x18\x04 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\x80 R\fargumentName\x120\n" +
-	"\x0eargument_value\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x01R\rargumentValue\x12t\n" +
-	"\x11context_arguments\x18\x06 \x03(\v2G.orq.platform.v1.CompleteMcpServerArgumentRequest.ContextArgumentsEntryR\x10contextArguments\x12z\n" +
-	"\x13discovery_variables\x18\a \x03(\v2I.orq.platform.v1.CompleteMcpServerArgumentRequest.DiscoveryVariablesEntryR\x12discoveryVariables\x1aC\n" +
-	"\x15ContextArgumentsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aE\n" +
-	"\x17DiscoveryVariablesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\f\n" +
-	"\x03ref\x12\x05\xbaH\x02\b\x01\"V\n" +
-	"!CompleteMcpServerArgumentResponse\x12\x16\n" +
-	"\x06values\x18\x01 \x03(\tR\x06values\x12\x19\n" +
-	"\bhas_more\x18\x02 \x01(\bR\ahasMore\"\xb8\x02\n" +
+	"\bmessages\x18\x02 \x03(\v2!.orq.platform.v1.McpPromptMessageR\bmessages\"\xb8\x02\n" +
 	"\x1fPreviewMcpGatewayPromptsRequest\x12&\n" +
 	"\n" +
 	"gateway_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\tgatewayId\x12+\n" +
@@ -8806,7 +8384,7 @@ const file_orq_platform_v1_mcp_gateway_proto_rawDesc = "" +
 	" MCP_DISCOVERY_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bMCP_DISCOVERY_STATUS_SYNCED\x10\x01\x12$\n" +
 	" MCP_DISCOVERY_STATUS_UNSUPPORTED\x10\x02\x12\x1f\n" +
-	"\x1bMCP_DISCOVERY_STATUS_FAILED\x10\x032\xb1^\n" +
+	"\x1bMCP_DISCOVERY_STATUS_FAILED\x10\x032\x8c\\\n" +
 	"\x11McpGatewayService\x12\xb5\x03\n" +
 	"\x0fCreateMcpServer\x12'.orq.platform.v1.CreateMcpServerRequest\x1a(.orq.platform.v1.CreateMcpServerResponse\"\xce\x02\xbaG\x97\x02\n" +
 	"\vMCP Gateway\x12\x14Create an MCP server\x1a>Creates a new upstream MCP server connection in the workspace.*\x0fMcpServerCreatej!\n" +
@@ -8926,9 +8504,7 @@ const file_orq_platform_v1_mcp_gateway_proto_rawDesc = "" +
 	"\x12\btestToolj\"\n" +
 	"\x12x-cli-help-section\x12\f\x12\n" +
 	"AI Gateway\x8a\xb5\x18\x15\n" +
-	"\x11mcp-server.create\x10\x03\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/v2/mcp-servers/{id}/tools:test\x12\x84\x01\n" +
-	"\x10RunMcpServerTool\x12(.orq.platform.v1.RunMcpServerToolRequest\x1a).orq.platform.v1.RunMcpServerToolResponse\"\x19\x8a\xb5\x18\x15\n" +
-	"\x11mcp-server.create\x10\x030\x01\x12\x96\x04\n" +
+	"\x11mcp-server.create\x10\x03\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/v2/mcp-servers/{id}/tools:test\x12\x96\x04\n" +
 	"\x12ReadMcpServerSkill\x12*.orq.platform.v1.ReadMcpServerSkillRequest\x1a+.orq.platform.v1.ReadMcpServerSkillResponse\"\xa6\x03\xbaG\xe0\x02\n" +
 	"\vMCP Gateway\n" +
 	"\aprivate\x12\x1dRead an MCP server skill file\x1a\x91\x01Connects to an upstream MCP server and reads one file of a synced skill: its `SKILL.md`, a file in its manifest, or a file under a dynamic skill.*\x12McpServerReadSkillj!\n" +
@@ -9022,8 +8598,6 @@ const file_orq_platform_v1_mcp_gateway_proto_rawDesc = "" +
 	"\x18DiscoverMcpServerPrompts\x120.orq.platform.v1.DiscoverMcpServerPromptsRequest\x1a1.orq.platform.v1.DiscoverMcpServerPromptsResponse\"\x17\x8a\xb5\x18\x13\n" +
 	"\x0fmcp-server.view\x10\x03\x12\x86\x01\n" +
 	"\x12GetMcpServerPrompt\x12*.orq.platform.v1.GetMcpServerPromptRequest\x1a+.orq.platform.v1.GetMcpServerPromptResponse\"\x17\x8a\xb5\x18\x13\n" +
-	"\x0fmcp-server.view\x10\x03\x12\x9b\x01\n" +
-	"\x19CompleteMcpServerArgument\x121.orq.platform.v1.CompleteMcpServerArgumentRequest\x1a2.orq.platform.v1.CompleteMcpServerArgumentResponse\"\x17\x8a\xb5\x18\x13\n" +
 	"\x0fmcp-server.view\x10\x03\x12\x99\x01\n" +
 	"\x18PreviewMcpGatewayPrompts\x120.orq.platform.v1.PreviewMcpGatewayPromptsRequest\x1a1.orq.platform.v1.PreviewMcpGatewayPromptsResponse\"\x18\x8a\xb5\x18\x14\n" +
 	"\x10mcp-gateway.view\x10\x03\x12\xcd\x03\n" +
@@ -9059,7 +8633,7 @@ func file_orq_platform_v1_mcp_gateway_proto_rawDescGZIP() []byte {
 }
 
 var file_orq_platform_v1_mcp_gateway_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_orq_platform_v1_mcp_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 119)
+var file_orq_platform_v1_mcp_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 111)
 var file_orq_platform_v1_mcp_gateway_proto_goTypes = []any{
 	(McpConnectionType)(0),                         // 0: orq.platform.v1.McpConnectionType
 	(McpAuthType)(0),                               // 1: orq.platform.v1.McpAuthType
@@ -9128,70 +8702,62 @@ var file_orq_platform_v1_mcp_gateway_proto_goTypes = []any{
 	(*SyncMcpServerResponse)(nil),                  // 64: orq.platform.v1.SyncMcpServerResponse
 	(*TestMcpServerToolRequest)(nil),               // 65: orq.platform.v1.TestMcpServerToolRequest
 	(*TestMcpServerToolResponse)(nil),              // 66: orq.platform.v1.TestMcpServerToolResponse
-	(*RunMcpServerToolRequest)(nil),                // 67: orq.platform.v1.RunMcpServerToolRequest
-	(*RunMcpServerToolResponse)(nil),               // 68: orq.platform.v1.RunMcpServerToolResponse
-	(*McpServerToolProgress)(nil),                  // 69: orq.platform.v1.McpServerToolProgress
-	(*ReadMcpServerSkillRequest)(nil),              // 70: orq.platform.v1.ReadMcpServerSkillRequest
-	(*ReadMcpServerSkillResponse)(nil),             // 71: orq.platform.v1.ReadMcpServerSkillResponse
-	(*ListMcpServerSkillFilesRequest)(nil),         // 72: orq.platform.v1.ListMcpServerSkillFilesRequest
-	(*ListMcpServerSkillFilesResponse)(nil),        // 73: orq.platform.v1.ListMcpServerSkillFilesResponse
-	(*McpGateway)(nil),                             // 74: orq.platform.v1.McpGateway
-	(*CreateMcpGatewayRequest)(nil),                // 75: orq.platform.v1.CreateMcpGatewayRequest
-	(*CreateMcpGatewayResponse)(nil),               // 76: orq.platform.v1.CreateMcpGatewayResponse
-	(*ListMcpGatewaysRequest)(nil),                 // 77: orq.platform.v1.ListMcpGatewaysRequest
-	(*ListMcpGatewaysResponse)(nil),                // 78: orq.platform.v1.ListMcpGatewaysResponse
-	(*GetMcpGatewayRequest)(nil),                   // 79: orq.platform.v1.GetMcpGatewayRequest
-	(*GetMcpGatewayResponse)(nil),                  // 80: orq.platform.v1.GetMcpGatewayResponse
-	(*CheckMcpGatewayExistsRequest)(nil),           // 81: orq.platform.v1.CheckMcpGatewayExistsRequest
-	(*CheckMcpGatewayExistsResponse)(nil),          // 82: orq.platform.v1.CheckMcpGatewayExistsResponse
-	(*CheckMcpGatewayKeyAvailabilityRequest)(nil),  // 83: orq.platform.v1.CheckMcpGatewayKeyAvailabilityRequest
-	(*CheckMcpGatewayKeyAvailabilityResponse)(nil), // 84: orq.platform.v1.CheckMcpGatewayKeyAvailabilityResponse
-	(*UpdateMcpGatewayRequest)(nil),                // 85: orq.platform.v1.UpdateMcpGatewayRequest
-	(*UpdateMcpGatewayResponse)(nil),               // 86: orq.platform.v1.UpdateMcpGatewayResponse
-	(*DeleteMcpGatewayRequest)(nil),                // 87: orq.platform.v1.DeleteMcpGatewayRequest
-	(*DeleteMcpGatewayResponse)(nil),               // 88: orq.platform.v1.DeleteMcpGatewayResponse
-	(*DiscoverMcpServerResourcesRequest)(nil),      // 89: orq.platform.v1.DiscoverMcpServerResourcesRequest
-	(*DiscoverMcpServerResourcesResponse)(nil),     // 90: orq.platform.v1.DiscoverMcpServerResourcesResponse
-	(*ReadMcpServerResourceRequest)(nil),           // 91: orq.platform.v1.ReadMcpServerResourceRequest
-	(*McpServerResourceContent)(nil),               // 92: orq.platform.v1.McpServerResourceContent
-	(*ReadMcpServerResourceResponse)(nil),          // 93: orq.platform.v1.ReadMcpServerResourceResponse
-	(*PreviewMcpGatewayResourcesRequest)(nil),      // 94: orq.platform.v1.PreviewMcpGatewayResourcesRequest
-	(*PreviewMcpGatewayResourcesResponse)(nil),     // 95: orq.platform.v1.PreviewMcpGatewayResourcesResponse
-	(*ListMcpGatewayToolsRequest)(nil),             // 96: orq.platform.v1.ListMcpGatewayToolsRequest
-	(*ListMcpGatewayToolsResponse)(nil),            // 97: orq.platform.v1.ListMcpGatewayToolsResponse
-	(*McpGatewayClient)(nil),                       // 98: orq.platform.v1.McpGatewayClient
-	(*ListMcpGatewayClientsRequest)(nil),           // 99: orq.platform.v1.ListMcpGatewayClientsRequest
-	(*ListMcpGatewayClientsResponse)(nil),          // 100: orq.platform.v1.ListMcpGatewayClientsResponse
-	(*RevokeMcpGatewayClientRequest)(nil),          // 101: orq.platform.v1.RevokeMcpGatewayClientRequest
-	(*RevokeMcpGatewayClientResponse)(nil),         // 102: orq.platform.v1.RevokeMcpGatewayClientResponse
-	(*DiscoverMcpServerPromptsRequest)(nil),        // 103: orq.platform.v1.DiscoverMcpServerPromptsRequest
-	(*DiscoverMcpServerPromptsResponse)(nil),       // 104: orq.platform.v1.DiscoverMcpServerPromptsResponse
-	(*GetMcpServerPromptRequest)(nil),              // 105: orq.platform.v1.GetMcpServerPromptRequest
-	(*McpPromptMessage)(nil),                       // 106: orq.platform.v1.McpPromptMessage
-	(*GetMcpServerPromptResponse)(nil),             // 107: orq.platform.v1.GetMcpServerPromptResponse
-	(*CompleteMcpServerArgumentRequest)(nil),       // 108: orq.platform.v1.CompleteMcpServerArgumentRequest
-	(*CompleteMcpServerArgumentResponse)(nil),      // 109: orq.platform.v1.CompleteMcpServerArgumentResponse
-	(*PreviewMcpGatewayPromptsRequest)(nil),        // 110: orq.platform.v1.PreviewMcpGatewayPromptsRequest
-	(*PreviewMcpGatewayPromptsResponse)(nil),       // 111: orq.platform.v1.PreviewMcpGatewayPromptsResponse
-	nil,                                            // 112: orq.platform.v1.McpGatewayPlugin.EntityThresholdsEntry
-	nil,                                            // 113: orq.platform.v1.TestMcpServerRequest.DiscoveryVariablesEntry
-	nil,                                            // 114: orq.platform.v1.SyncMcpServerRequest.DiscoveryVariablesEntry
-	nil,                                            // 115: orq.platform.v1.TestMcpServerToolRequest.DiscoveryVariablesEntry
-	nil,                                            // 116: orq.platform.v1.RunMcpServerToolRequest.DiscoveryVariablesEntry
-	nil,                                            // 117: orq.platform.v1.ReadMcpServerSkillRequest.DiscoveryVariablesEntry
-	nil,                                            // 118: orq.platform.v1.ListMcpServerSkillFilesRequest.DiscoveryVariablesEntry
-	nil,                                            // 119: orq.platform.v1.DiscoverMcpServerResourcesRequest.DiscoveryVariablesEntry
-	nil,                                            // 120: orq.platform.v1.ReadMcpServerResourceRequest.DiscoveryVariablesEntry
-	nil,                                            // 121: orq.platform.v1.PreviewMcpGatewayResourcesRequest.DiscoveryVariablesEntry
-	nil,                                            // 122: orq.platform.v1.DiscoverMcpServerPromptsRequest.DiscoveryVariablesEntry
-	nil,                                            // 123: orq.platform.v1.GetMcpServerPromptRequest.ArgumentsEntry
-	nil,                                            // 124: orq.platform.v1.GetMcpServerPromptRequest.DiscoveryVariablesEntry
-	nil,                                            // 125: orq.platform.v1.CompleteMcpServerArgumentRequest.ContextArgumentsEntry
-	nil,                                            // 126: orq.platform.v1.CompleteMcpServerArgumentRequest.DiscoveryVariablesEntry
-	nil,                                            // 127: orq.platform.v1.PreviewMcpGatewayPromptsRequest.DiscoveryVariablesEntry
-	(*structpb.Struct)(nil),                        // 128: google.protobuf.Struct
-	(*Sharing)(nil),                                // 129: orq.platform.v1.Sharing
-	(*GuardrailRuleGuardrail)(nil),                 // 130: orq.platform.v1.GuardrailRuleGuardrail
+	(*ReadMcpServerSkillRequest)(nil),              // 67: orq.platform.v1.ReadMcpServerSkillRequest
+	(*ReadMcpServerSkillResponse)(nil),             // 68: orq.platform.v1.ReadMcpServerSkillResponse
+	(*ListMcpServerSkillFilesRequest)(nil),         // 69: orq.platform.v1.ListMcpServerSkillFilesRequest
+	(*ListMcpServerSkillFilesResponse)(nil),        // 70: orq.platform.v1.ListMcpServerSkillFilesResponse
+	(*McpGateway)(nil),                             // 71: orq.platform.v1.McpGateway
+	(*CreateMcpGatewayRequest)(nil),                // 72: orq.platform.v1.CreateMcpGatewayRequest
+	(*CreateMcpGatewayResponse)(nil),               // 73: orq.platform.v1.CreateMcpGatewayResponse
+	(*ListMcpGatewaysRequest)(nil),                 // 74: orq.platform.v1.ListMcpGatewaysRequest
+	(*ListMcpGatewaysResponse)(nil),                // 75: orq.platform.v1.ListMcpGatewaysResponse
+	(*GetMcpGatewayRequest)(nil),                   // 76: orq.platform.v1.GetMcpGatewayRequest
+	(*GetMcpGatewayResponse)(nil),                  // 77: orq.platform.v1.GetMcpGatewayResponse
+	(*CheckMcpGatewayExistsRequest)(nil),           // 78: orq.platform.v1.CheckMcpGatewayExistsRequest
+	(*CheckMcpGatewayExistsResponse)(nil),          // 79: orq.platform.v1.CheckMcpGatewayExistsResponse
+	(*CheckMcpGatewayKeyAvailabilityRequest)(nil),  // 80: orq.platform.v1.CheckMcpGatewayKeyAvailabilityRequest
+	(*CheckMcpGatewayKeyAvailabilityResponse)(nil), // 81: orq.platform.v1.CheckMcpGatewayKeyAvailabilityResponse
+	(*UpdateMcpGatewayRequest)(nil),                // 82: orq.platform.v1.UpdateMcpGatewayRequest
+	(*UpdateMcpGatewayResponse)(nil),               // 83: orq.platform.v1.UpdateMcpGatewayResponse
+	(*DeleteMcpGatewayRequest)(nil),                // 84: orq.platform.v1.DeleteMcpGatewayRequest
+	(*DeleteMcpGatewayResponse)(nil),               // 85: orq.platform.v1.DeleteMcpGatewayResponse
+	(*DiscoverMcpServerResourcesRequest)(nil),      // 86: orq.platform.v1.DiscoverMcpServerResourcesRequest
+	(*DiscoverMcpServerResourcesResponse)(nil),     // 87: orq.platform.v1.DiscoverMcpServerResourcesResponse
+	(*ReadMcpServerResourceRequest)(nil),           // 88: orq.platform.v1.ReadMcpServerResourceRequest
+	(*McpServerResourceContent)(nil),               // 89: orq.platform.v1.McpServerResourceContent
+	(*ReadMcpServerResourceResponse)(nil),          // 90: orq.platform.v1.ReadMcpServerResourceResponse
+	(*PreviewMcpGatewayResourcesRequest)(nil),      // 91: orq.platform.v1.PreviewMcpGatewayResourcesRequest
+	(*PreviewMcpGatewayResourcesResponse)(nil),     // 92: orq.platform.v1.PreviewMcpGatewayResourcesResponse
+	(*ListMcpGatewayToolsRequest)(nil),             // 93: orq.platform.v1.ListMcpGatewayToolsRequest
+	(*ListMcpGatewayToolsResponse)(nil),            // 94: orq.platform.v1.ListMcpGatewayToolsResponse
+	(*McpGatewayClient)(nil),                       // 95: orq.platform.v1.McpGatewayClient
+	(*ListMcpGatewayClientsRequest)(nil),           // 96: orq.platform.v1.ListMcpGatewayClientsRequest
+	(*ListMcpGatewayClientsResponse)(nil),          // 97: orq.platform.v1.ListMcpGatewayClientsResponse
+	(*RevokeMcpGatewayClientRequest)(nil),          // 98: orq.platform.v1.RevokeMcpGatewayClientRequest
+	(*RevokeMcpGatewayClientResponse)(nil),         // 99: orq.platform.v1.RevokeMcpGatewayClientResponse
+	(*DiscoverMcpServerPromptsRequest)(nil),        // 100: orq.platform.v1.DiscoverMcpServerPromptsRequest
+	(*DiscoverMcpServerPromptsResponse)(nil),       // 101: orq.platform.v1.DiscoverMcpServerPromptsResponse
+	(*GetMcpServerPromptRequest)(nil),              // 102: orq.platform.v1.GetMcpServerPromptRequest
+	(*McpPromptMessage)(nil),                       // 103: orq.platform.v1.McpPromptMessage
+	(*GetMcpServerPromptResponse)(nil),             // 104: orq.platform.v1.GetMcpServerPromptResponse
+	(*PreviewMcpGatewayPromptsRequest)(nil),        // 105: orq.platform.v1.PreviewMcpGatewayPromptsRequest
+	(*PreviewMcpGatewayPromptsResponse)(nil),       // 106: orq.platform.v1.PreviewMcpGatewayPromptsResponse
+	nil,                                            // 107: orq.platform.v1.McpGatewayPlugin.EntityThresholdsEntry
+	nil,                                            // 108: orq.platform.v1.TestMcpServerRequest.DiscoveryVariablesEntry
+	nil,                                            // 109: orq.platform.v1.SyncMcpServerRequest.DiscoveryVariablesEntry
+	nil,                                            // 110: orq.platform.v1.TestMcpServerToolRequest.DiscoveryVariablesEntry
+	nil,                                            // 111: orq.platform.v1.ReadMcpServerSkillRequest.DiscoveryVariablesEntry
+	nil,                                            // 112: orq.platform.v1.ListMcpServerSkillFilesRequest.DiscoveryVariablesEntry
+	nil,                                            // 113: orq.platform.v1.DiscoverMcpServerResourcesRequest.DiscoveryVariablesEntry
+	nil,                                            // 114: orq.platform.v1.ReadMcpServerResourceRequest.DiscoveryVariablesEntry
+	nil,                                            // 115: orq.platform.v1.PreviewMcpGatewayResourcesRequest.DiscoveryVariablesEntry
+	nil,                                            // 116: orq.platform.v1.DiscoverMcpServerPromptsRequest.DiscoveryVariablesEntry
+	nil,                                            // 117: orq.platform.v1.GetMcpServerPromptRequest.ArgumentsEntry
+	nil,                                            // 118: orq.platform.v1.GetMcpServerPromptRequest.DiscoveryVariablesEntry
+	nil,                                            // 119: orq.platform.v1.PreviewMcpGatewayPromptsRequest.DiscoveryVariablesEntry
+	(*structpb.Struct)(nil),                        // 120: google.protobuf.Struct
+	(*Sharing)(nil),                                // 121: orq.platform.v1.Sharing
+	(*GuardrailRuleGuardrail)(nil),                 // 122: orq.platform.v1.GuardrailRuleGuardrail
 }
 var file_orq_platform_v1_mcp_gateway_proto_depIdxs = []int32{
 	0,   // 0: orq.platform.v1.McpConnection.type:type_name -> orq.platform.v1.McpConnectionType
@@ -9203,23 +8769,23 @@ var file_orq_platform_v1_mcp_gateway_proto_depIdxs = []int32{
 	2,   // 6: orq.platform.v1.McpSkillExposure.mode:type_name -> orq.platform.v1.McpToolExposureMode
 	2,   // 7: orq.platform.v1.McpPromptExposure.mode:type_name -> orq.platform.v1.McpToolExposureMode
 	2,   // 8: orq.platform.v1.McpResourceExposure.mode:type_name -> orq.platform.v1.McpToolExposureMode
-	128, // 9: orq.platform.v1.McpSkill.frontmatter:type_name -> google.protobuf.Struct
+	120, // 9: orq.platform.v1.McpSkill.frontmatter:type_name -> google.protobuf.Struct
 	18,  // 10: orq.platform.v1.McpSkill.files:type_name -> orq.platform.v1.McpSkillFile
-	128, // 11: orq.platform.v1.McpTool.input_schema:type_name -> google.protobuf.Struct
+	120, // 11: orq.platform.v1.McpTool.input_schema:type_name -> google.protobuf.Struct
 	20,  // 12: orq.platform.v1.McpTool.annotations:type_name -> orq.platform.v1.McpToolAnnotations
 	31,  // 13: orq.platform.v1.McpTool.http_operation:type_name -> orq.platform.v1.McpHttpOperation
 	21,  // 14: orq.platform.v1.McpTool.icons:type_name -> orq.platform.v1.McpIcon
-	128, // 15: orq.platform.v1.McpTool.output_schema:type_name -> google.protobuf.Struct
-	128, // 16: orq.platform.v1.McpTool.meta:type_name -> google.protobuf.Struct
+	120, // 15: orq.platform.v1.McpTool.output_schema:type_name -> google.protobuf.Struct
+	120, // 16: orq.platform.v1.McpTool.meta:type_name -> google.protobuf.Struct
 	24,  // 17: orq.platform.v1.McpResource.annotations:type_name -> orq.platform.v1.McpResourceAnnotations
 	21,  // 18: orq.platform.v1.McpResource.icons:type_name -> orq.platform.v1.McpIcon
-	128, // 19: orq.platform.v1.McpResource.meta:type_name -> google.protobuf.Struct
+	120, // 19: orq.platform.v1.McpResource.meta:type_name -> google.protobuf.Struct
 	24,  // 20: orq.platform.v1.McpResourceTemplate.annotations:type_name -> orq.platform.v1.McpResourceAnnotations
 	21,  // 21: orq.platform.v1.McpResourceTemplate.icons:type_name -> orq.platform.v1.McpIcon
-	128, // 22: orq.platform.v1.McpResourceTemplate.meta:type_name -> google.protobuf.Struct
+	120, // 22: orq.platform.v1.McpResourceTemplate.meta:type_name -> google.protobuf.Struct
 	27,  // 23: orq.platform.v1.McpPrompt.arguments:type_name -> orq.platform.v1.McpPromptArgument
 	21,  // 24: orq.platform.v1.McpPrompt.icons:type_name -> orq.platform.v1.McpIcon
-	128, // 25: orq.platform.v1.McpPrompt.meta:type_name -> google.protobuf.Struct
+	120, // 25: orq.platform.v1.McpPrompt.meta:type_name -> google.protobuf.Struct
 	28,  // 26: orq.platform.v1.McpPromptCatalog.prompts:type_name -> orq.platform.v1.McpPrompt
 	7,   // 27: orq.platform.v1.McpPromptCatalog.status:type_name -> orq.platform.v1.McpDiscoveryStatus
 	25,  // 28: orq.platform.v1.McpResourceCatalog.resources:type_name -> orq.platform.v1.McpResource
@@ -9234,22 +8800,22 @@ var file_orq_platform_v1_mcp_gateway_proto_depIdxs = []int32{
 	15,  // 37: orq.platform.v1.McpGatewayServerLink.skill_exposure:type_name -> orq.platform.v1.McpSkillExposure
 	17,  // 38: orq.platform.v1.McpGatewayServerLink.resource_exposure:type_name -> orq.platform.v1.McpResourceExposure
 	16,  // 39: orq.platform.v1.McpGatewayServerLink.prompt_exposure:type_name -> orq.platform.v1.McpPromptExposure
-	112, // 40: orq.platform.v1.McpGatewayPlugin.entity_thresholds:type_name -> orq.platform.v1.McpGatewayPlugin.EntityThresholdsEntry
+	107, // 40: orq.platform.v1.McpGatewayPlugin.entity_thresholds:type_name -> orq.platform.v1.McpGatewayPlugin.EntityThresholdsEntry
 	22,  // 41: orq.platform.v1.McpTestResult.tools:type_name -> orq.platform.v1.McpTool
 	33,  // 42: orq.platform.v1.McpTestResult.openapi:type_name -> orq.platform.v1.McpOpenApiPreview
 	23,  // 43: orq.platform.v1.McpTestResult.capabilities:type_name -> orq.platform.v1.McpServerCapabilities
 	30,  // 44: orq.platform.v1.McpTestResult.resource_catalog:type_name -> orq.platform.v1.McpResourceCatalog
 	29,  // 45: orq.platform.v1.McpTestResult.prompt_catalog:type_name -> orq.platform.v1.McpPromptCatalog
-	128, // 46: orq.platform.v1.McpGatewayTool.input_schema:type_name -> google.protobuf.Struct
+	120, // 46: orq.platform.v1.McpGatewayTool.input_schema:type_name -> google.protobuf.Struct
 	20,  // 47: orq.platform.v1.McpGatewayTool.annotations:type_name -> orq.platform.v1.McpToolAnnotations
 	21,  // 48: orq.platform.v1.McpGatewayTool.icons:type_name -> orq.platform.v1.McpIcon
-	128, // 49: orq.platform.v1.McpGatewayToolTestResult.result:type_name -> google.protobuf.Struct
+	120, // 49: orq.platform.v1.McpGatewayToolTestResult.result:type_name -> google.protobuf.Struct
 	9,   // 50: orq.platform.v1.McpServer.connection:type_name -> orq.platform.v1.McpConnection
 	13,  // 51: orq.platform.v1.McpServer.auth:type_name -> orq.platform.v1.McpAuthConfig
 	14,  // 52: orq.platform.v1.McpServer.default_tool_exposure:type_name -> orq.platform.v1.McpToolExposure
 	34,  // 53: orq.platform.v1.McpServer.sync_state:type_name -> orq.platform.v1.McpSyncState
 	22,  // 54: orq.platform.v1.McpServer.tools:type_name -> orq.platform.v1.McpTool
-	129, // 55: orq.platform.v1.McpServer.sharing:type_name -> orq.platform.v1.Sharing
+	121, // 55: orq.platform.v1.McpServer.sharing:type_name -> orq.platform.v1.Sharing
 	19,  // 56: orq.platform.v1.McpServer.skills:type_name -> orq.platform.v1.McpSkill
 	32,  // 57: orq.platform.v1.McpServer.openapi:type_name -> orq.platform.v1.McpOpenApiConfig
 	21,  // 58: orq.platform.v1.McpServer.icons:type_name -> orq.platform.v1.McpIcon
@@ -9261,7 +8827,7 @@ var file_orq_platform_v1_mcp_gateway_proto_depIdxs = []int32{
 	9,   // 64: orq.platform.v1.CreateMcpServerRequest.connection:type_name -> orq.platform.v1.McpConnection
 	13,  // 65: orq.platform.v1.CreateMcpServerRequest.auth:type_name -> orq.platform.v1.McpAuthConfig
 	14,  // 66: orq.platform.v1.CreateMcpServerRequest.default_tool_exposure:type_name -> orq.platform.v1.McpToolExposure
-	129, // 67: orq.platform.v1.CreateMcpServerRequest.sharing:type_name -> orq.platform.v1.Sharing
+	121, // 67: orq.platform.v1.CreateMcpServerRequest.sharing:type_name -> orq.platform.v1.Sharing
 	32,  // 68: orq.platform.v1.CreateMcpServerRequest.openapi:type_name -> orq.platform.v1.McpOpenApiConfig
 	37,  // 69: orq.platform.v1.CreateMcpServerRequest.health_check:type_name -> orq.platform.v1.McpHealthCheckConfig
 	44,  // 70: orq.platform.v1.CreateMcpServerResponse.mcp_server:type_name -> orq.platform.v1.McpServer
@@ -9270,145 +8836,135 @@ var file_orq_platform_v1_mcp_gateway_proto_depIdxs = []int32{
 	9,   // 73: orq.platform.v1.UpdateMcpServerRequest.connection:type_name -> orq.platform.v1.McpConnection
 	13,  // 74: orq.platform.v1.UpdateMcpServerRequest.auth:type_name -> orq.platform.v1.McpAuthConfig
 	14,  // 75: orq.platform.v1.UpdateMcpServerRequest.default_tool_exposure:type_name -> orq.platform.v1.McpToolExposure
-	129, // 76: orq.platform.v1.UpdateMcpServerRequest.sharing:type_name -> orq.platform.v1.Sharing
+	121, // 76: orq.platform.v1.UpdateMcpServerRequest.sharing:type_name -> orq.platform.v1.Sharing
 	32,  // 77: orq.platform.v1.UpdateMcpServerRequest.openapi:type_name -> orq.platform.v1.McpOpenApiConfig
 	37,  // 78: orq.platform.v1.UpdateMcpServerRequest.health_check:type_name -> orq.platform.v1.McpHealthCheckConfig
 	44,  // 79: orq.platform.v1.UpdateMcpServerResponse.mcp_server:type_name -> orq.platform.v1.McpServer
 	44,  // 80: orq.platform.v1.DuplicateMcpServerResponse.mcp_server:type_name -> orq.platform.v1.McpServer
 	9,   // 81: orq.platform.v1.TestMcpServerRequest.connection:type_name -> orq.platform.v1.McpConnection
 	13,  // 82: orq.platform.v1.TestMcpServerRequest.auth:type_name -> orq.platform.v1.McpAuthConfig
-	113, // 83: orq.platform.v1.TestMcpServerRequest.discovery_variables:type_name -> orq.platform.v1.TestMcpServerRequest.DiscoveryVariablesEntry
+	108, // 83: orq.platform.v1.TestMcpServerRequest.discovery_variables:type_name -> orq.platform.v1.TestMcpServerRequest.DiscoveryVariablesEntry
 	32,  // 84: orq.platform.v1.TestMcpServerRequest.openapi:type_name -> orq.platform.v1.McpOpenApiConfig
 	41,  // 85: orq.platform.v1.TestMcpServerResponse.result:type_name -> orq.platform.v1.McpTestResult
-	114, // 86: orq.platform.v1.SyncMcpServerRequest.discovery_variables:type_name -> orq.platform.v1.SyncMcpServerRequest.DiscoveryVariablesEntry
+	109, // 86: orq.platform.v1.SyncMcpServerRequest.discovery_variables:type_name -> orq.platform.v1.SyncMcpServerRequest.DiscoveryVariablesEntry
 	44,  // 87: orq.platform.v1.SyncMcpServerResponse.mcp_server:type_name -> orq.platform.v1.McpServer
-	128, // 88: orq.platform.v1.TestMcpServerToolRequest.arguments:type_name -> google.protobuf.Struct
-	115, // 89: orq.platform.v1.TestMcpServerToolRequest.discovery_variables:type_name -> orq.platform.v1.TestMcpServerToolRequest.DiscoveryVariablesEntry
+	120, // 88: orq.platform.v1.TestMcpServerToolRequest.arguments:type_name -> google.protobuf.Struct
+	110, // 89: orq.platform.v1.TestMcpServerToolRequest.discovery_variables:type_name -> orq.platform.v1.TestMcpServerToolRequest.DiscoveryVariablesEntry
 	43,  // 90: orq.platform.v1.TestMcpServerToolResponse.result:type_name -> orq.platform.v1.McpGatewayToolTestResult
-	128, // 91: orq.platform.v1.RunMcpServerToolRequest.arguments:type_name -> google.protobuf.Struct
-	116, // 92: orq.platform.v1.RunMcpServerToolRequest.discovery_variables:type_name -> orq.platform.v1.RunMcpServerToolRequest.DiscoveryVariablesEntry
-	69,  // 93: orq.platform.v1.RunMcpServerToolResponse.progress:type_name -> orq.platform.v1.McpServerToolProgress
-	43,  // 94: orq.platform.v1.RunMcpServerToolResponse.result:type_name -> orq.platform.v1.McpGatewayToolTestResult
-	117, // 95: orq.platform.v1.ReadMcpServerSkillRequest.discovery_variables:type_name -> orq.platform.v1.ReadMcpServerSkillRequest.DiscoveryVariablesEntry
-	118, // 96: orq.platform.v1.ListMcpServerSkillFilesRequest.discovery_variables:type_name -> orq.platform.v1.ListMcpServerSkillFilesRequest.DiscoveryVariablesEntry
-	18,  // 97: orq.platform.v1.ListMcpServerSkillFilesResponse.files:type_name -> orq.platform.v1.McpSkillFile
-	38,  // 98: orq.platform.v1.McpGateway.server_links:type_name -> orq.platform.v1.McpGatewayServerLink
-	3,   // 99: orq.platform.v1.McpGateway.tool_naming:type_name -> orq.platform.v1.McpToolNaming
-	39,  // 100: orq.platform.v1.McpGateway.runtime_limits:type_name -> orq.platform.v1.McpRuntimeLimits
-	4,   // 101: orq.platform.v1.McpGateway.mode:type_name -> orq.platform.v1.McpGatewayMode
-	129, // 102: orq.platform.v1.McpGateway.sharing:type_name -> orq.platform.v1.Sharing
-	40,  // 103: orq.platform.v1.McpGateway.plugins:type_name -> orq.platform.v1.McpGatewayPlugin
-	21,  // 104: orq.platform.v1.McpGateway.icons:type_name -> orq.platform.v1.McpIcon
-	130, // 105: orq.platform.v1.McpGateway.guardrails:type_name -> orq.platform.v1.GuardrailRuleGuardrail
-	38,  // 106: orq.platform.v1.CreateMcpGatewayRequest.server_links:type_name -> orq.platform.v1.McpGatewayServerLink
-	3,   // 107: orq.platform.v1.CreateMcpGatewayRequest.tool_naming:type_name -> orq.platform.v1.McpToolNaming
-	39,  // 108: orq.platform.v1.CreateMcpGatewayRequest.runtime_limits:type_name -> orq.platform.v1.McpRuntimeLimits
-	4,   // 109: orq.platform.v1.CreateMcpGatewayRequest.mode:type_name -> orq.platform.v1.McpGatewayMode
-	129, // 110: orq.platform.v1.CreateMcpGatewayRequest.sharing:type_name -> orq.platform.v1.Sharing
-	40,  // 111: orq.platform.v1.CreateMcpGatewayRequest.plugins:type_name -> orq.platform.v1.McpGatewayPlugin
-	21,  // 112: orq.platform.v1.CreateMcpGatewayRequest.icons:type_name -> orq.platform.v1.McpIcon
-	130, // 113: orq.platform.v1.CreateMcpGatewayRequest.guardrails:type_name -> orq.platform.v1.GuardrailRuleGuardrail
-	74,  // 114: orq.platform.v1.CreateMcpGatewayResponse.mcp_gateway:type_name -> orq.platform.v1.McpGateway
-	74,  // 115: orq.platform.v1.ListMcpGatewaysResponse.data:type_name -> orq.platform.v1.McpGateway
-	74,  // 116: orq.platform.v1.GetMcpGatewayResponse.mcp_gateway:type_name -> orq.platform.v1.McpGateway
-	38,  // 117: orq.platform.v1.UpdateMcpGatewayRequest.server_links:type_name -> orq.platform.v1.McpGatewayServerLink
-	3,   // 118: orq.platform.v1.UpdateMcpGatewayRequest.tool_naming:type_name -> orq.platform.v1.McpToolNaming
-	39,  // 119: orq.platform.v1.UpdateMcpGatewayRequest.runtime_limits:type_name -> orq.platform.v1.McpRuntimeLimits
-	4,   // 120: orq.platform.v1.UpdateMcpGatewayRequest.mode:type_name -> orq.platform.v1.McpGatewayMode
-	129, // 121: orq.platform.v1.UpdateMcpGatewayRequest.sharing:type_name -> orq.platform.v1.Sharing
-	40,  // 122: orq.platform.v1.UpdateMcpGatewayRequest.plugins:type_name -> orq.platform.v1.McpGatewayPlugin
-	21,  // 123: orq.platform.v1.UpdateMcpGatewayRequest.icons:type_name -> orq.platform.v1.McpIcon
-	130, // 124: orq.platform.v1.UpdateMcpGatewayRequest.guardrails:type_name -> orq.platform.v1.GuardrailRuleGuardrail
-	74,  // 125: orq.platform.v1.UpdateMcpGatewayResponse.mcp_gateway:type_name -> orq.platform.v1.McpGateway
-	119, // 126: orq.platform.v1.DiscoverMcpServerResourcesRequest.discovery_variables:type_name -> orq.platform.v1.DiscoverMcpServerResourcesRequest.DiscoveryVariablesEntry
-	23,  // 127: orq.platform.v1.DiscoverMcpServerResourcesResponse.capabilities:type_name -> orq.platform.v1.McpServerCapabilities
-	30,  // 128: orq.platform.v1.DiscoverMcpServerResourcesResponse.resource_catalog:type_name -> orq.platform.v1.McpResourceCatalog
-	128, // 129: orq.platform.v1.ReadMcpServerResourceRequest.template_arguments:type_name -> google.protobuf.Struct
-	120, // 130: orq.platform.v1.ReadMcpServerResourceRequest.discovery_variables:type_name -> orq.platform.v1.ReadMcpServerResourceRequest.DiscoveryVariablesEntry
-	92,  // 131: orq.platform.v1.ReadMcpServerResourceResponse.contents:type_name -> orq.platform.v1.McpServerResourceContent
-	121, // 132: orq.platform.v1.PreviewMcpGatewayResourcesRequest.discovery_variables:type_name -> orq.platform.v1.PreviewMcpGatewayResourcesRequest.DiscoveryVariablesEntry
-	30,  // 133: orq.platform.v1.PreviewMcpGatewayResourcesResponse.resource_catalog:type_name -> orq.platform.v1.McpResourceCatalog
-	42,  // 134: orq.platform.v1.ListMcpGatewayToolsResponse.data:type_name -> orq.platform.v1.McpGatewayTool
-	98,  // 135: orq.platform.v1.ListMcpGatewayClientsResponse.data:type_name -> orq.platform.v1.McpGatewayClient
-	98,  // 136: orq.platform.v1.RevokeMcpGatewayClientResponse.mcp_gateway_client:type_name -> orq.platform.v1.McpGatewayClient
-	122, // 137: orq.platform.v1.DiscoverMcpServerPromptsRequest.discovery_variables:type_name -> orq.platform.v1.DiscoverMcpServerPromptsRequest.DiscoveryVariablesEntry
-	23,  // 138: orq.platform.v1.DiscoverMcpServerPromptsResponse.capabilities:type_name -> orq.platform.v1.McpServerCapabilities
-	29,  // 139: orq.platform.v1.DiscoverMcpServerPromptsResponse.prompt_catalog:type_name -> orq.platform.v1.McpPromptCatalog
-	123, // 140: orq.platform.v1.GetMcpServerPromptRequest.arguments:type_name -> orq.platform.v1.GetMcpServerPromptRequest.ArgumentsEntry
-	124, // 141: orq.platform.v1.GetMcpServerPromptRequest.discovery_variables:type_name -> orq.platform.v1.GetMcpServerPromptRequest.DiscoveryVariablesEntry
-	128, // 142: orq.platform.v1.McpPromptMessage.content:type_name -> google.protobuf.Struct
-	106, // 143: orq.platform.v1.GetMcpServerPromptResponse.messages:type_name -> orq.platform.v1.McpPromptMessage
-	125, // 144: orq.platform.v1.CompleteMcpServerArgumentRequest.context_arguments:type_name -> orq.platform.v1.CompleteMcpServerArgumentRequest.ContextArgumentsEntry
-	126, // 145: orq.platform.v1.CompleteMcpServerArgumentRequest.discovery_variables:type_name -> orq.platform.v1.CompleteMcpServerArgumentRequest.DiscoveryVariablesEntry
-	127, // 146: orq.platform.v1.PreviewMcpGatewayPromptsRequest.discovery_variables:type_name -> orq.platform.v1.PreviewMcpGatewayPromptsRequest.DiscoveryVariablesEntry
-	29,  // 147: orq.platform.v1.PreviewMcpGatewayPromptsResponse.prompt_catalog:type_name -> orq.platform.v1.McpPromptCatalog
-	45,  // 148: orq.platform.v1.McpGatewayService.CreateMcpServer:input_type -> orq.platform.v1.CreateMcpServerRequest
-	47,  // 149: orq.platform.v1.McpGatewayService.ListMcpServers:input_type -> orq.platform.v1.ListMcpServersRequest
-	49,  // 150: orq.platform.v1.McpGatewayService.GetMcpServer:input_type -> orq.platform.v1.GetMcpServerRequest
-	51,  // 151: orq.platform.v1.McpGatewayService.CheckMcpServerExists:input_type -> orq.platform.v1.CheckMcpServerExistsRequest
-	53,  // 152: orq.platform.v1.McpGatewayService.UpdateMcpServer:input_type -> orq.platform.v1.UpdateMcpServerRequest
-	55,  // 153: orq.platform.v1.McpGatewayService.DeleteMcpServer:input_type -> orq.platform.v1.DeleteMcpServerRequest
-	57,  // 154: orq.platform.v1.McpGatewayService.CheckMcpServerKeyAvailability:input_type -> orq.platform.v1.CheckMcpServerKeyAvailabilityRequest
-	59,  // 155: orq.platform.v1.McpGatewayService.DuplicateMcpServer:input_type -> orq.platform.v1.DuplicateMcpServerRequest
-	61,  // 156: orq.platform.v1.McpGatewayService.TestMcpServer:input_type -> orq.platform.v1.TestMcpServerRequest
-	63,  // 157: orq.platform.v1.McpGatewayService.SyncMcpServer:input_type -> orq.platform.v1.SyncMcpServerRequest
-	65,  // 158: orq.platform.v1.McpGatewayService.TestMcpServerTool:input_type -> orq.platform.v1.TestMcpServerToolRequest
-	67,  // 159: orq.platform.v1.McpGatewayService.RunMcpServerTool:input_type -> orq.platform.v1.RunMcpServerToolRequest
-	70,  // 160: orq.platform.v1.McpGatewayService.ReadMcpServerSkill:input_type -> orq.platform.v1.ReadMcpServerSkillRequest
-	72,  // 161: orq.platform.v1.McpGatewayService.ListMcpServerSkillFiles:input_type -> orq.platform.v1.ListMcpServerSkillFilesRequest
-	75,  // 162: orq.platform.v1.McpGatewayService.CreateMcpGateway:input_type -> orq.platform.v1.CreateMcpGatewayRequest
-	77,  // 163: orq.platform.v1.McpGatewayService.ListMcpGateways:input_type -> orq.platform.v1.ListMcpGatewaysRequest
-	79,  // 164: orq.platform.v1.McpGatewayService.GetMcpGateway:input_type -> orq.platform.v1.GetMcpGatewayRequest
-	81,  // 165: orq.platform.v1.McpGatewayService.CheckMcpGatewayExists:input_type -> orq.platform.v1.CheckMcpGatewayExistsRequest
-	83,  // 166: orq.platform.v1.McpGatewayService.CheckMcpGatewayKeyAvailability:input_type -> orq.platform.v1.CheckMcpGatewayKeyAvailabilityRequest
-	85,  // 167: orq.platform.v1.McpGatewayService.UpdateMcpGateway:input_type -> orq.platform.v1.UpdateMcpGatewayRequest
-	87,  // 168: orq.platform.v1.McpGatewayService.DeleteMcpGateway:input_type -> orq.platform.v1.DeleteMcpGatewayRequest
-	96,  // 169: orq.platform.v1.McpGatewayService.ListMcpGatewayTools:input_type -> orq.platform.v1.ListMcpGatewayToolsRequest
-	89,  // 170: orq.platform.v1.McpGatewayService.DiscoverMcpServerResources:input_type -> orq.platform.v1.DiscoverMcpServerResourcesRequest
-	91,  // 171: orq.platform.v1.McpGatewayService.ReadMcpServerResource:input_type -> orq.platform.v1.ReadMcpServerResourceRequest
-	94,  // 172: orq.platform.v1.McpGatewayService.PreviewMcpGatewayResources:input_type -> orq.platform.v1.PreviewMcpGatewayResourcesRequest
-	103, // 173: orq.platform.v1.McpGatewayService.DiscoverMcpServerPrompts:input_type -> orq.platform.v1.DiscoverMcpServerPromptsRequest
-	105, // 174: orq.platform.v1.McpGatewayService.GetMcpServerPrompt:input_type -> orq.platform.v1.GetMcpServerPromptRequest
-	108, // 175: orq.platform.v1.McpGatewayService.CompleteMcpServerArgument:input_type -> orq.platform.v1.CompleteMcpServerArgumentRequest
-	110, // 176: orq.platform.v1.McpGatewayService.PreviewMcpGatewayPrompts:input_type -> orq.platform.v1.PreviewMcpGatewayPromptsRequest
-	99,  // 177: orq.platform.v1.McpGatewayService.ListMcpGatewayClients:input_type -> orq.platform.v1.ListMcpGatewayClientsRequest
-	101, // 178: orq.platform.v1.McpGatewayService.RevokeMcpGatewayClient:input_type -> orq.platform.v1.RevokeMcpGatewayClientRequest
-	46,  // 179: orq.platform.v1.McpGatewayService.CreateMcpServer:output_type -> orq.platform.v1.CreateMcpServerResponse
-	48,  // 180: orq.platform.v1.McpGatewayService.ListMcpServers:output_type -> orq.platform.v1.ListMcpServersResponse
-	50,  // 181: orq.platform.v1.McpGatewayService.GetMcpServer:output_type -> orq.platform.v1.GetMcpServerResponse
-	52,  // 182: orq.platform.v1.McpGatewayService.CheckMcpServerExists:output_type -> orq.platform.v1.CheckMcpServerExistsResponse
-	54,  // 183: orq.platform.v1.McpGatewayService.UpdateMcpServer:output_type -> orq.platform.v1.UpdateMcpServerResponse
-	56,  // 184: orq.platform.v1.McpGatewayService.DeleteMcpServer:output_type -> orq.platform.v1.DeleteMcpServerResponse
-	58,  // 185: orq.platform.v1.McpGatewayService.CheckMcpServerKeyAvailability:output_type -> orq.platform.v1.CheckMcpServerKeyAvailabilityResponse
-	60,  // 186: orq.platform.v1.McpGatewayService.DuplicateMcpServer:output_type -> orq.platform.v1.DuplicateMcpServerResponse
-	62,  // 187: orq.platform.v1.McpGatewayService.TestMcpServer:output_type -> orq.platform.v1.TestMcpServerResponse
-	64,  // 188: orq.platform.v1.McpGatewayService.SyncMcpServer:output_type -> orq.platform.v1.SyncMcpServerResponse
-	66,  // 189: orq.platform.v1.McpGatewayService.TestMcpServerTool:output_type -> orq.platform.v1.TestMcpServerToolResponse
-	68,  // 190: orq.platform.v1.McpGatewayService.RunMcpServerTool:output_type -> orq.platform.v1.RunMcpServerToolResponse
-	71,  // 191: orq.platform.v1.McpGatewayService.ReadMcpServerSkill:output_type -> orq.platform.v1.ReadMcpServerSkillResponse
-	73,  // 192: orq.platform.v1.McpGatewayService.ListMcpServerSkillFiles:output_type -> orq.platform.v1.ListMcpServerSkillFilesResponse
-	76,  // 193: orq.platform.v1.McpGatewayService.CreateMcpGateway:output_type -> orq.platform.v1.CreateMcpGatewayResponse
-	78,  // 194: orq.platform.v1.McpGatewayService.ListMcpGateways:output_type -> orq.platform.v1.ListMcpGatewaysResponse
-	80,  // 195: orq.platform.v1.McpGatewayService.GetMcpGateway:output_type -> orq.platform.v1.GetMcpGatewayResponse
-	82,  // 196: orq.platform.v1.McpGatewayService.CheckMcpGatewayExists:output_type -> orq.platform.v1.CheckMcpGatewayExistsResponse
-	84,  // 197: orq.platform.v1.McpGatewayService.CheckMcpGatewayKeyAvailability:output_type -> orq.platform.v1.CheckMcpGatewayKeyAvailabilityResponse
-	86,  // 198: orq.platform.v1.McpGatewayService.UpdateMcpGateway:output_type -> orq.platform.v1.UpdateMcpGatewayResponse
-	88,  // 199: orq.platform.v1.McpGatewayService.DeleteMcpGateway:output_type -> orq.platform.v1.DeleteMcpGatewayResponse
-	97,  // 200: orq.platform.v1.McpGatewayService.ListMcpGatewayTools:output_type -> orq.platform.v1.ListMcpGatewayToolsResponse
-	90,  // 201: orq.platform.v1.McpGatewayService.DiscoverMcpServerResources:output_type -> orq.platform.v1.DiscoverMcpServerResourcesResponse
-	93,  // 202: orq.platform.v1.McpGatewayService.ReadMcpServerResource:output_type -> orq.platform.v1.ReadMcpServerResourceResponse
-	95,  // 203: orq.platform.v1.McpGatewayService.PreviewMcpGatewayResources:output_type -> orq.platform.v1.PreviewMcpGatewayResourcesResponse
-	104, // 204: orq.platform.v1.McpGatewayService.DiscoverMcpServerPrompts:output_type -> orq.platform.v1.DiscoverMcpServerPromptsResponse
-	107, // 205: orq.platform.v1.McpGatewayService.GetMcpServerPrompt:output_type -> orq.platform.v1.GetMcpServerPromptResponse
-	109, // 206: orq.platform.v1.McpGatewayService.CompleteMcpServerArgument:output_type -> orq.platform.v1.CompleteMcpServerArgumentResponse
-	111, // 207: orq.platform.v1.McpGatewayService.PreviewMcpGatewayPrompts:output_type -> orq.platform.v1.PreviewMcpGatewayPromptsResponse
-	100, // 208: orq.platform.v1.McpGatewayService.ListMcpGatewayClients:output_type -> orq.platform.v1.ListMcpGatewayClientsResponse
-	102, // 209: orq.platform.v1.McpGatewayService.RevokeMcpGatewayClient:output_type -> orq.platform.v1.RevokeMcpGatewayClientResponse
-	179, // [179:210] is the sub-list for method output_type
-	148, // [148:179] is the sub-list for method input_type
-	148, // [148:148] is the sub-list for extension type_name
-	148, // [148:148] is the sub-list for extension extendee
-	0,   // [0:148] is the sub-list for field type_name
+	111, // 91: orq.platform.v1.ReadMcpServerSkillRequest.discovery_variables:type_name -> orq.platform.v1.ReadMcpServerSkillRequest.DiscoveryVariablesEntry
+	112, // 92: orq.platform.v1.ListMcpServerSkillFilesRequest.discovery_variables:type_name -> orq.platform.v1.ListMcpServerSkillFilesRequest.DiscoveryVariablesEntry
+	18,  // 93: orq.platform.v1.ListMcpServerSkillFilesResponse.files:type_name -> orq.platform.v1.McpSkillFile
+	38,  // 94: orq.platform.v1.McpGateway.server_links:type_name -> orq.platform.v1.McpGatewayServerLink
+	3,   // 95: orq.platform.v1.McpGateway.tool_naming:type_name -> orq.platform.v1.McpToolNaming
+	39,  // 96: orq.platform.v1.McpGateway.runtime_limits:type_name -> orq.platform.v1.McpRuntimeLimits
+	4,   // 97: orq.platform.v1.McpGateway.mode:type_name -> orq.platform.v1.McpGatewayMode
+	121, // 98: orq.platform.v1.McpGateway.sharing:type_name -> orq.platform.v1.Sharing
+	40,  // 99: orq.platform.v1.McpGateway.plugins:type_name -> orq.platform.v1.McpGatewayPlugin
+	21,  // 100: orq.platform.v1.McpGateway.icons:type_name -> orq.platform.v1.McpIcon
+	122, // 101: orq.platform.v1.McpGateway.guardrails:type_name -> orq.platform.v1.GuardrailRuleGuardrail
+	38,  // 102: orq.platform.v1.CreateMcpGatewayRequest.server_links:type_name -> orq.platform.v1.McpGatewayServerLink
+	3,   // 103: orq.platform.v1.CreateMcpGatewayRequest.tool_naming:type_name -> orq.platform.v1.McpToolNaming
+	39,  // 104: orq.platform.v1.CreateMcpGatewayRequest.runtime_limits:type_name -> orq.platform.v1.McpRuntimeLimits
+	4,   // 105: orq.platform.v1.CreateMcpGatewayRequest.mode:type_name -> orq.platform.v1.McpGatewayMode
+	121, // 106: orq.platform.v1.CreateMcpGatewayRequest.sharing:type_name -> orq.platform.v1.Sharing
+	40,  // 107: orq.platform.v1.CreateMcpGatewayRequest.plugins:type_name -> orq.platform.v1.McpGatewayPlugin
+	21,  // 108: orq.platform.v1.CreateMcpGatewayRequest.icons:type_name -> orq.platform.v1.McpIcon
+	122, // 109: orq.platform.v1.CreateMcpGatewayRequest.guardrails:type_name -> orq.platform.v1.GuardrailRuleGuardrail
+	71,  // 110: orq.platform.v1.CreateMcpGatewayResponse.mcp_gateway:type_name -> orq.platform.v1.McpGateway
+	71,  // 111: orq.platform.v1.ListMcpGatewaysResponse.data:type_name -> orq.platform.v1.McpGateway
+	71,  // 112: orq.platform.v1.GetMcpGatewayResponse.mcp_gateway:type_name -> orq.platform.v1.McpGateway
+	38,  // 113: orq.platform.v1.UpdateMcpGatewayRequest.server_links:type_name -> orq.platform.v1.McpGatewayServerLink
+	3,   // 114: orq.platform.v1.UpdateMcpGatewayRequest.tool_naming:type_name -> orq.platform.v1.McpToolNaming
+	39,  // 115: orq.platform.v1.UpdateMcpGatewayRequest.runtime_limits:type_name -> orq.platform.v1.McpRuntimeLimits
+	4,   // 116: orq.platform.v1.UpdateMcpGatewayRequest.mode:type_name -> orq.platform.v1.McpGatewayMode
+	121, // 117: orq.platform.v1.UpdateMcpGatewayRequest.sharing:type_name -> orq.platform.v1.Sharing
+	40,  // 118: orq.platform.v1.UpdateMcpGatewayRequest.plugins:type_name -> orq.platform.v1.McpGatewayPlugin
+	21,  // 119: orq.platform.v1.UpdateMcpGatewayRequest.icons:type_name -> orq.platform.v1.McpIcon
+	122, // 120: orq.platform.v1.UpdateMcpGatewayRequest.guardrails:type_name -> orq.platform.v1.GuardrailRuleGuardrail
+	71,  // 121: orq.platform.v1.UpdateMcpGatewayResponse.mcp_gateway:type_name -> orq.platform.v1.McpGateway
+	113, // 122: orq.platform.v1.DiscoverMcpServerResourcesRequest.discovery_variables:type_name -> orq.platform.v1.DiscoverMcpServerResourcesRequest.DiscoveryVariablesEntry
+	23,  // 123: orq.platform.v1.DiscoverMcpServerResourcesResponse.capabilities:type_name -> orq.platform.v1.McpServerCapabilities
+	30,  // 124: orq.platform.v1.DiscoverMcpServerResourcesResponse.resource_catalog:type_name -> orq.platform.v1.McpResourceCatalog
+	120, // 125: orq.platform.v1.ReadMcpServerResourceRequest.template_arguments:type_name -> google.protobuf.Struct
+	114, // 126: orq.platform.v1.ReadMcpServerResourceRequest.discovery_variables:type_name -> orq.platform.v1.ReadMcpServerResourceRequest.DiscoveryVariablesEntry
+	89,  // 127: orq.platform.v1.ReadMcpServerResourceResponse.contents:type_name -> orq.platform.v1.McpServerResourceContent
+	115, // 128: orq.platform.v1.PreviewMcpGatewayResourcesRequest.discovery_variables:type_name -> orq.platform.v1.PreviewMcpGatewayResourcesRequest.DiscoveryVariablesEntry
+	30,  // 129: orq.platform.v1.PreviewMcpGatewayResourcesResponse.resource_catalog:type_name -> orq.platform.v1.McpResourceCatalog
+	42,  // 130: orq.platform.v1.ListMcpGatewayToolsResponse.data:type_name -> orq.platform.v1.McpGatewayTool
+	95,  // 131: orq.platform.v1.ListMcpGatewayClientsResponse.data:type_name -> orq.platform.v1.McpGatewayClient
+	95,  // 132: orq.platform.v1.RevokeMcpGatewayClientResponse.mcp_gateway_client:type_name -> orq.platform.v1.McpGatewayClient
+	116, // 133: orq.platform.v1.DiscoverMcpServerPromptsRequest.discovery_variables:type_name -> orq.platform.v1.DiscoverMcpServerPromptsRequest.DiscoveryVariablesEntry
+	23,  // 134: orq.platform.v1.DiscoverMcpServerPromptsResponse.capabilities:type_name -> orq.platform.v1.McpServerCapabilities
+	29,  // 135: orq.platform.v1.DiscoverMcpServerPromptsResponse.prompt_catalog:type_name -> orq.platform.v1.McpPromptCatalog
+	117, // 136: orq.platform.v1.GetMcpServerPromptRequest.arguments:type_name -> orq.platform.v1.GetMcpServerPromptRequest.ArgumentsEntry
+	118, // 137: orq.platform.v1.GetMcpServerPromptRequest.discovery_variables:type_name -> orq.platform.v1.GetMcpServerPromptRequest.DiscoveryVariablesEntry
+	120, // 138: orq.platform.v1.McpPromptMessage.content:type_name -> google.protobuf.Struct
+	103, // 139: orq.platform.v1.GetMcpServerPromptResponse.messages:type_name -> orq.platform.v1.McpPromptMessage
+	119, // 140: orq.platform.v1.PreviewMcpGatewayPromptsRequest.discovery_variables:type_name -> orq.platform.v1.PreviewMcpGatewayPromptsRequest.DiscoveryVariablesEntry
+	29,  // 141: orq.platform.v1.PreviewMcpGatewayPromptsResponse.prompt_catalog:type_name -> orq.platform.v1.McpPromptCatalog
+	45,  // 142: orq.platform.v1.McpGatewayService.CreateMcpServer:input_type -> orq.platform.v1.CreateMcpServerRequest
+	47,  // 143: orq.platform.v1.McpGatewayService.ListMcpServers:input_type -> orq.platform.v1.ListMcpServersRequest
+	49,  // 144: orq.platform.v1.McpGatewayService.GetMcpServer:input_type -> orq.platform.v1.GetMcpServerRequest
+	51,  // 145: orq.platform.v1.McpGatewayService.CheckMcpServerExists:input_type -> orq.platform.v1.CheckMcpServerExistsRequest
+	53,  // 146: orq.platform.v1.McpGatewayService.UpdateMcpServer:input_type -> orq.platform.v1.UpdateMcpServerRequest
+	55,  // 147: orq.platform.v1.McpGatewayService.DeleteMcpServer:input_type -> orq.platform.v1.DeleteMcpServerRequest
+	57,  // 148: orq.platform.v1.McpGatewayService.CheckMcpServerKeyAvailability:input_type -> orq.platform.v1.CheckMcpServerKeyAvailabilityRequest
+	59,  // 149: orq.platform.v1.McpGatewayService.DuplicateMcpServer:input_type -> orq.platform.v1.DuplicateMcpServerRequest
+	61,  // 150: orq.platform.v1.McpGatewayService.TestMcpServer:input_type -> orq.platform.v1.TestMcpServerRequest
+	63,  // 151: orq.platform.v1.McpGatewayService.SyncMcpServer:input_type -> orq.platform.v1.SyncMcpServerRequest
+	65,  // 152: orq.platform.v1.McpGatewayService.TestMcpServerTool:input_type -> orq.platform.v1.TestMcpServerToolRequest
+	67,  // 153: orq.platform.v1.McpGatewayService.ReadMcpServerSkill:input_type -> orq.platform.v1.ReadMcpServerSkillRequest
+	69,  // 154: orq.platform.v1.McpGatewayService.ListMcpServerSkillFiles:input_type -> orq.platform.v1.ListMcpServerSkillFilesRequest
+	72,  // 155: orq.platform.v1.McpGatewayService.CreateMcpGateway:input_type -> orq.platform.v1.CreateMcpGatewayRequest
+	74,  // 156: orq.platform.v1.McpGatewayService.ListMcpGateways:input_type -> orq.platform.v1.ListMcpGatewaysRequest
+	76,  // 157: orq.platform.v1.McpGatewayService.GetMcpGateway:input_type -> orq.platform.v1.GetMcpGatewayRequest
+	78,  // 158: orq.platform.v1.McpGatewayService.CheckMcpGatewayExists:input_type -> orq.platform.v1.CheckMcpGatewayExistsRequest
+	80,  // 159: orq.platform.v1.McpGatewayService.CheckMcpGatewayKeyAvailability:input_type -> orq.platform.v1.CheckMcpGatewayKeyAvailabilityRequest
+	82,  // 160: orq.platform.v1.McpGatewayService.UpdateMcpGateway:input_type -> orq.platform.v1.UpdateMcpGatewayRequest
+	84,  // 161: orq.platform.v1.McpGatewayService.DeleteMcpGateway:input_type -> orq.platform.v1.DeleteMcpGatewayRequest
+	93,  // 162: orq.platform.v1.McpGatewayService.ListMcpGatewayTools:input_type -> orq.platform.v1.ListMcpGatewayToolsRequest
+	86,  // 163: orq.platform.v1.McpGatewayService.DiscoverMcpServerResources:input_type -> orq.platform.v1.DiscoverMcpServerResourcesRequest
+	88,  // 164: orq.platform.v1.McpGatewayService.ReadMcpServerResource:input_type -> orq.platform.v1.ReadMcpServerResourceRequest
+	91,  // 165: orq.platform.v1.McpGatewayService.PreviewMcpGatewayResources:input_type -> orq.platform.v1.PreviewMcpGatewayResourcesRequest
+	100, // 166: orq.platform.v1.McpGatewayService.DiscoverMcpServerPrompts:input_type -> orq.platform.v1.DiscoverMcpServerPromptsRequest
+	102, // 167: orq.platform.v1.McpGatewayService.GetMcpServerPrompt:input_type -> orq.platform.v1.GetMcpServerPromptRequest
+	105, // 168: orq.platform.v1.McpGatewayService.PreviewMcpGatewayPrompts:input_type -> orq.platform.v1.PreviewMcpGatewayPromptsRequest
+	96,  // 169: orq.platform.v1.McpGatewayService.ListMcpGatewayClients:input_type -> orq.platform.v1.ListMcpGatewayClientsRequest
+	98,  // 170: orq.platform.v1.McpGatewayService.RevokeMcpGatewayClient:input_type -> orq.platform.v1.RevokeMcpGatewayClientRequest
+	46,  // 171: orq.platform.v1.McpGatewayService.CreateMcpServer:output_type -> orq.platform.v1.CreateMcpServerResponse
+	48,  // 172: orq.platform.v1.McpGatewayService.ListMcpServers:output_type -> orq.platform.v1.ListMcpServersResponse
+	50,  // 173: orq.platform.v1.McpGatewayService.GetMcpServer:output_type -> orq.platform.v1.GetMcpServerResponse
+	52,  // 174: orq.platform.v1.McpGatewayService.CheckMcpServerExists:output_type -> orq.platform.v1.CheckMcpServerExistsResponse
+	54,  // 175: orq.platform.v1.McpGatewayService.UpdateMcpServer:output_type -> orq.platform.v1.UpdateMcpServerResponse
+	56,  // 176: orq.platform.v1.McpGatewayService.DeleteMcpServer:output_type -> orq.platform.v1.DeleteMcpServerResponse
+	58,  // 177: orq.platform.v1.McpGatewayService.CheckMcpServerKeyAvailability:output_type -> orq.platform.v1.CheckMcpServerKeyAvailabilityResponse
+	60,  // 178: orq.platform.v1.McpGatewayService.DuplicateMcpServer:output_type -> orq.platform.v1.DuplicateMcpServerResponse
+	62,  // 179: orq.platform.v1.McpGatewayService.TestMcpServer:output_type -> orq.platform.v1.TestMcpServerResponse
+	64,  // 180: orq.platform.v1.McpGatewayService.SyncMcpServer:output_type -> orq.platform.v1.SyncMcpServerResponse
+	66,  // 181: orq.platform.v1.McpGatewayService.TestMcpServerTool:output_type -> orq.platform.v1.TestMcpServerToolResponse
+	68,  // 182: orq.platform.v1.McpGatewayService.ReadMcpServerSkill:output_type -> orq.platform.v1.ReadMcpServerSkillResponse
+	70,  // 183: orq.platform.v1.McpGatewayService.ListMcpServerSkillFiles:output_type -> orq.platform.v1.ListMcpServerSkillFilesResponse
+	73,  // 184: orq.platform.v1.McpGatewayService.CreateMcpGateway:output_type -> orq.platform.v1.CreateMcpGatewayResponse
+	75,  // 185: orq.platform.v1.McpGatewayService.ListMcpGateways:output_type -> orq.platform.v1.ListMcpGatewaysResponse
+	77,  // 186: orq.platform.v1.McpGatewayService.GetMcpGateway:output_type -> orq.platform.v1.GetMcpGatewayResponse
+	79,  // 187: orq.platform.v1.McpGatewayService.CheckMcpGatewayExists:output_type -> orq.platform.v1.CheckMcpGatewayExistsResponse
+	81,  // 188: orq.platform.v1.McpGatewayService.CheckMcpGatewayKeyAvailability:output_type -> orq.platform.v1.CheckMcpGatewayKeyAvailabilityResponse
+	83,  // 189: orq.platform.v1.McpGatewayService.UpdateMcpGateway:output_type -> orq.platform.v1.UpdateMcpGatewayResponse
+	85,  // 190: orq.platform.v1.McpGatewayService.DeleteMcpGateway:output_type -> orq.platform.v1.DeleteMcpGatewayResponse
+	94,  // 191: orq.platform.v1.McpGatewayService.ListMcpGatewayTools:output_type -> orq.platform.v1.ListMcpGatewayToolsResponse
+	87,  // 192: orq.platform.v1.McpGatewayService.DiscoverMcpServerResources:output_type -> orq.platform.v1.DiscoverMcpServerResourcesResponse
+	90,  // 193: orq.platform.v1.McpGatewayService.ReadMcpServerResource:output_type -> orq.platform.v1.ReadMcpServerResourceResponse
+	92,  // 194: orq.platform.v1.McpGatewayService.PreviewMcpGatewayResources:output_type -> orq.platform.v1.PreviewMcpGatewayResourcesResponse
+	101, // 195: orq.platform.v1.McpGatewayService.DiscoverMcpServerPrompts:output_type -> orq.platform.v1.DiscoverMcpServerPromptsResponse
+	104, // 196: orq.platform.v1.McpGatewayService.GetMcpServerPrompt:output_type -> orq.platform.v1.GetMcpServerPromptResponse
+	106, // 197: orq.platform.v1.McpGatewayService.PreviewMcpGatewayPrompts:output_type -> orq.platform.v1.PreviewMcpGatewayPromptsResponse
+	97,  // 198: orq.platform.v1.McpGatewayService.ListMcpGatewayClients:output_type -> orq.platform.v1.ListMcpGatewayClientsResponse
+	99,  // 199: orq.platform.v1.McpGatewayService.RevokeMcpGatewayClient:output_type -> orq.platform.v1.RevokeMcpGatewayClientResponse
+	171, // [171:200] is the sub-list for method output_type
+	142, // [142:171] is the sub-list for method input_type
+	142, // [142:142] is the sub-list for extension type_name
+	142, // [142:142] is the sub-list for extension extendee
+	0,   // [0:142] is the sub-list for field type_name
 }
 
 func init() { file_orq_platform_v1_mcp_gateway_proto_init() }
@@ -9427,35 +8983,26 @@ func file_orq_platform_v1_mcp_gateway_proto_init() {
 	file_orq_platform_v1_mcp_gateway_proto_msgTypes[38].OneofWrappers = []any{}
 	file_orq_platform_v1_mcp_gateway_proto_msgTypes[44].OneofWrappers = []any{}
 	file_orq_platform_v1_mcp_gateway_proto_msgTypes[50].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[59].OneofWrappers = []any{
-		(*RunMcpServerToolResponse_Progress)(nil),
-		(*RunMcpServerToolResponse_Result)(nil),
-	}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[60].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[66].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[68].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[76].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[82].OneofWrappers = []any{
+	file_orq_platform_v1_mcp_gateway_proto_msgTypes[63].OneofWrappers = []any{}
+	file_orq_platform_v1_mcp_gateway_proto_msgTypes[65].OneofWrappers = []any{}
+	file_orq_platform_v1_mcp_gateway_proto_msgTypes[73].OneofWrappers = []any{}
+	file_orq_platform_v1_mcp_gateway_proto_msgTypes[79].OneofWrappers = []any{
 		(*ReadMcpServerResourceRequest_Uri)(nil),
 		(*ReadMcpServerResourceRequest_UriTemplate)(nil),
 	}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[83].OneofWrappers = []any{
+	file_orq_platform_v1_mcp_gateway_proto_msgTypes[80].OneofWrappers = []any{
 		(*McpServerResourceContent_Text)(nil),
 		(*McpServerResourceContent_Blob)(nil),
 	}
+	file_orq_platform_v1_mcp_gateway_proto_msgTypes[84].OneofWrappers = []any{}
 	file_orq_platform_v1_mcp_gateway_proto_msgTypes[87].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[90].OneofWrappers = []any{}
-	file_orq_platform_v1_mcp_gateway_proto_msgTypes[99].OneofWrappers = []any{
-		(*CompleteMcpServerArgumentRequest_PromptName)(nil),
-		(*CompleteMcpServerArgumentRequest_UriTemplate)(nil),
-	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_orq_platform_v1_mcp_gateway_proto_rawDesc), len(file_orq_platform_v1_mcp_gateway_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   119,
+			NumMessages:   111,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

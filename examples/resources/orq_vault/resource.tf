@@ -1,10 +1,17 @@
-# A workspace vault shared with selected factories. Omit `shared_factory_ids`
-# to share it with every factory.
+# A workspace vault. Without `shared_factory_ids` it is shared with every
+# factory.
 resource "orq_vault" "staging" {
-  display_name       = "Staging credentials"
-  description        = "Third-party keys for the staging stack."
-  shared_factory_ids = ["fac_01K8EXAMPLEFACTORY0000000"]
+  display_name = "Staging credentials"
+  description  = "Third-party keys for the staging stack."
 }
+
+# Shared with selected factories only. Factory ids are assigned by orq and are
+# not managed by this provider, so copy them from the orq UI:
+#
+# resource "orq_vault" "selected" {
+#   display_name       = "Selected factories"
+#   shared_factory_ids = ["fac_01K8EXAMPLEFACTORY0000000"]
+# }
 
 # A vault owned by a single factory — set `factory_id` instead:
 #

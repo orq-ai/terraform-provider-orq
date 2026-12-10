@@ -26,7 +26,7 @@ resource "orq_evaluator" "tone" {
   description = "Classifies the tone of the answer"
 
   mode   = "single"
-  model  = "openai/gpt-4o" # must support tool calling
+  model  = "openai/gpt-5.4" # must support tool calling
   prompt = <<-EOT
     Read the assistant's answer and classify its tone.
     Reply with exactly one of the allowed labels.
@@ -49,11 +49,11 @@ resource "orq_evaluator" "tone" {
 resource "orq_evaluator" "shakespearean" {
   key         = "shakespearean"
   type        = "llm_eval"
-  project_id  = "01JMDPA3QW5C1V0NJ1PW34T4E5" # a project id read from `orq_projects` or the UI
+  project_id  = orq_project.evals.id
   description = "True when the response is written in Shakespearean English"
 
   mode  = "single"
-  model = "openai/gpt-4o-mini"
+  model = "openai/gpt-5.4-mini"
 
   prompt = <<-EOT
     You judge whether a response is written in Shakespearean English

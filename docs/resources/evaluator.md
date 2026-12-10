@@ -50,7 +50,7 @@ resource "orq_evaluator" "tone" {
   description = "Classifies the tone of the answer"
 
   mode   = "single"
-  model  = "openai/gpt-4o" # must support tool calling
+  model  = "openai/gpt-5.4" # must support tool calling
   prompt = <<-EOT
     Read the assistant's answer and classify its tone.
     Reply with exactly one of the allowed labels.
@@ -73,11 +73,11 @@ resource "orq_evaluator" "tone" {
 resource "orq_evaluator" "shakespearean" {
   key         = "shakespearean"
   type        = "llm_eval"
-  project_id  = "01JMDPA3QW5C1V0NJ1PW34T4E5" # a project id read from `orq_projects` or the UI
+  project_id  = orq_project.evals.id
   description = "True when the response is written in Shakespearean English"
 
   mode  = "single"
-  model = "openai/gpt-4o-mini"
+  model = "openai/gpt-5.4-mini"
 
   prompt = <<-EOT
     You judge whether a response is written in Shakespearean English
@@ -123,7 +123,7 @@ CONFIG-AUTHORITATIVE: the stored record holds each judge as a model DOCUMENT ID,
 - `mode` (String) `llm_eval` judging mode: `single` (one `model`) or `jury` (a `jury` block). Required for `llm_eval`, rejected otherwise.
 
 Changing it forces replacement. The API update is a `$set` FIELD MERGE with no `$unset`, so switching jury→single would leave the abandoned `jury` sub-document in the stored record — and the server's own serializer prefers a present `jury` over `mode`, so the evaluator would keep running as a jury while reporting `single`. Replacement is the only clean transition.
-- `model` (String) Provider-qualified judge model for `mode = "single"`, e.g. `openai/gpt-4o`. It must support tool calling.
+- `model` (String) Provider-qualified judge model for `mode = "single"`, e.g. `openai/gpt-5.4`. It must support tool calling.
 
 The stored record keeps a model DOCUMENT ID, not this string, so a refresh cannot read the string back directly. Resolution: the create/update response echoes the string verbatim and is used as-is; on refresh the stored document id is compared with `model_id` from state and the string is kept when they match. When they differ (the model was changed out of band) the id is re-resolved through the model catalog and the resulting `provider/model` ref is written — a raw document id is NEVER written into this attribute. If the catalog cannot resolve it, the previous string is kept and a warning is raised.
 - `output_type` (String) Type of the value the evaluator produces. `python_eval` accepts `boolean` or `number`; `llm_eval` accepts those plus `categorical` and `string`. Defaults to `number` server-side.
@@ -169,7 +169,7 @@ Optional:
 
 Required:
 
-- `model` (String) Provider-qualified model ref for this judge, e.g. `openai/gpt-4o`. It must support tool calling — the server rejects a model that does not.
+- `model` (String) Provider-qualified model ref for this judge, e.g. `openai/gpt-5.4`. It must support tool calling — the server rejects a model that does not.
 
 Optional:
 
@@ -191,7 +191,7 @@ Optional:
 
 Required:
 
-- `model` (String) Provider-qualified model ref for this replacement judge, e.g. `openai/gpt-4o`. It must support tool calling — the server rejects a model that does not.
+- `model` (String) Provider-qualified model ref for this replacement judge, e.g. `openai/gpt-5.4`. It must support tool calling — the server rejects a model that does not.
 
 Optional:
 

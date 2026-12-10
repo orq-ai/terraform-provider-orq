@@ -288,60 +288,6 @@ func (ApiKeySortField) EnumDescriptor() ([]byte, []int) {
 	return file_orq_platform_v1_api_keys_proto_rawDescGZIP(), []int{4}
 }
 
-// ApiKeyExpirationState buckets `expires_at` relative to now. Expiring soon
-// means the key expires within the next 7 days.
-type ApiKeyExpirationState int32
-
-const (
-	ApiKeyExpirationState_API_KEY_EXPIRATION_STATE_UNSPECIFIED   ApiKeyExpirationState = 0
-	ApiKeyExpirationState_API_KEY_EXPIRATION_STATE_NONE          ApiKeyExpirationState = 1
-	ApiKeyExpirationState_API_KEY_EXPIRATION_STATE_EXPIRING_SOON ApiKeyExpirationState = 2
-	ApiKeyExpirationState_API_KEY_EXPIRATION_STATE_EXPIRED       ApiKeyExpirationState = 3
-)
-
-// Enum value maps for ApiKeyExpirationState.
-var (
-	ApiKeyExpirationState_name = map[int32]string{
-		0: "API_KEY_EXPIRATION_STATE_UNSPECIFIED",
-		1: "API_KEY_EXPIRATION_STATE_NONE",
-		2: "API_KEY_EXPIRATION_STATE_EXPIRING_SOON",
-		3: "API_KEY_EXPIRATION_STATE_EXPIRED",
-	}
-	ApiKeyExpirationState_value = map[string]int32{
-		"API_KEY_EXPIRATION_STATE_UNSPECIFIED":   0,
-		"API_KEY_EXPIRATION_STATE_NONE":          1,
-		"API_KEY_EXPIRATION_STATE_EXPIRING_SOON": 2,
-		"API_KEY_EXPIRATION_STATE_EXPIRED":       3,
-	}
-)
-
-func (x ApiKeyExpirationState) Enum() *ApiKeyExpirationState {
-	p := new(ApiKeyExpirationState)
-	*p = x
-	return p
-}
-
-func (x ApiKeyExpirationState) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ApiKeyExpirationState) Descriptor() protoreflect.EnumDescriptor {
-	return file_orq_platform_v1_api_keys_proto_enumTypes[5].Descriptor()
-}
-
-func (ApiKeyExpirationState) Type() protoreflect.EnumType {
-	return &file_orq_platform_v1_api_keys_proto_enumTypes[5]
-}
-
-func (x ApiKeyExpirationState) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ApiKeyExpirationState.Descriptor instead.
-func (ApiKeyExpirationState) EnumDescriptor() ([]byte, []int) {
-	return file_orq_platform_v1_api_keys_proto_rawDescGZIP(), []int{5}
-}
-
 // OwnerType is the filter-side discriminator for ApiKeyOwner. The
 // stored shape stays the `kind` oneof; this enum exists so the list
 // filter can travel as a single field.
@@ -378,11 +324,11 @@ func (x OwnerType) String() string {
 }
 
 func (OwnerType) Descriptor() protoreflect.EnumDescriptor {
-	return file_orq_platform_v1_api_keys_proto_enumTypes[6].Descriptor()
+	return file_orq_platform_v1_api_keys_proto_enumTypes[5].Descriptor()
 }
 
 func (OwnerType) Type() protoreflect.EnumType {
-	return &file_orq_platform_v1_api_keys_proto_enumTypes[6]
+	return &file_orq_platform_v1_api_keys_proto_enumTypes[5]
 }
 
 func (x OwnerType) Number() protoreflect.EnumNumber {
@@ -391,7 +337,7 @@ func (x OwnerType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OwnerType.Descriptor instead.
 func (OwnerType) EnumDescriptor() ([]byte, []int) {
-	return file_orq_platform_v1_api_keys_proto_rawDescGZIP(), []int{6}
+	return file_orq_platform_v1_api_keys_proto_rawDescGZIP(), []int{5}
 }
 
 // ApiKey defines an API key's scope, permissions, owner, budget,
@@ -1351,13 +1297,7 @@ type ListApiKeysRequest struct {
 	// for the page; omit to skip it.
 	IncludeBudget bool `protobuf:"varint,9,opt,name=include_budget,json=includeBudget,proto3" json:"include_budget,omitempty"`
 	// Orders the list newest first by this field. Unset orders by `api_key_id`.
-	SortBy ApiKeySortField `protobuf:"varint,10,opt,name=sort_by,json=sortBy,proto3,enum=orq.platform.v1.ApiKeySortField" json:"sort_by,omitempty"`
-	// Optional filter: only return keys whose expiration state is one of the
-	// listed states. Empty means no expiration filter.
-	ExpirationState []ApiKeyExpirationState `protobuf:"varint,11,rep,packed,name=expiration_state,json=expirationState,proto3,enum=orq.platform.v1.ApiKeyExpirationState" json:"expiration_state,omitempty"`
-	// Optional filter: true returns only keys that were never used, false only
-	// keys used at least once. Unset means no usage filter.
-	NeverUsed     *bool `protobuf:"varint,12,opt,name=never_used,json=neverUsed,proto3,oneof" json:"never_used,omitempty"`
+	SortBy        ApiKeySortField `protobuf:"varint,10,opt,name=sort_by,json=sortBy,proto3,enum=orq.platform.v1.ApiKeySortField" json:"sort_by,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1460,20 +1400,6 @@ func (x *ListApiKeysRequest) GetSortBy() ApiKeySortField {
 		return x.SortBy
 	}
 	return ApiKeySortField_API_KEY_SORT_FIELD_UNSPECIFIED
-}
-
-func (x *ListApiKeysRequest) GetExpirationState() []ApiKeyExpirationState {
-	if x != nil {
-		return x.ExpirationState
-	}
-	return nil
-}
-
-func (x *ListApiKeysRequest) GetNeverUsed() bool {
-	if x != nil && x.NeverUsed != nil {
-		return *x.NeverUsed
-	}
-	return false
 }
 
 type ListApiKeysResponse struct {
@@ -2186,7 +2112,7 @@ const file_orq_platform_v1_api_keys_proto_rawDesc = "" +
 	"\v_expires_atJ\x04\b\b\x10\tR\x06labels\"u\n" +
 	"\x14CreateApiKeyResponse\x120\n" +
 	"\aapi_key\x18\x01 \x01(\v2\x17.orq.platform.v1.ApiKeyR\x06apiKey\x12\x14\n" +
-	"\x05token\x18\x02 \x01(\tR\x05token:\x15\xbaG\x12\xba\x01\aapi_key\xba\x01\x05token\"\xaa\x05\n" +
+	"\x05token\x18\x02 \x01(\tR\x05token:\x15\xbaG\x12\xba\x01\aapi_key\xba\x01\x05token\"\xa4\x04\n" +
 	"\x12ListApiKeysRequest\x12%\n" +
 	"\x05limit\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xc8\x01(\x01H\x00R\x05limit\x88\x01\x01\x12%\n" +
@@ -2201,15 +2127,11 @@ const file_orq_platform_v1_api_keys_proto_rawDesc = "" +
 	"\x0fpermission_mode\x18\b \x03(\x0e2\x1f.orq.platform.v1.PermissionModeR\x0epermissionMode\x12%\n" +
 	"\x0einclude_budget\x18\t \x01(\bR\rincludeBudget\x12C\n" +
 	"\asort_by\x18\n" +
-	" \x01(\x0e2 .orq.platform.v1.ApiKeySortFieldB\b\xbaH\x05\x82\x01\x02\x10\x01R\x06sortBy\x12Q\n" +
-	"\x10expiration_state\x18\v \x03(\x0e2&.orq.platform.v1.ApiKeyExpirationStateR\x0fexpirationState\x12\"\n" +
-	"\n" +
-	"never_used\x18\f \x01(\bH\x04R\tneverUsed\x88\x01\x01B\b\n" +
+	" \x01(\x0e2 .orq.platform.v1.ApiKeySortFieldB\b\xbaH\x05\x82\x01\x02\x10\x01R\x06sortByB\b\n" +
 	"\x06_limitB\r\n" +
 	"\v_project_idB\t\n" +
 	"\a_statusB\t\n" +
-	"\a_searchB\r\n" +
-	"\v_never_used\"\xdf\x01\n" +
+	"\a_search\"\xdf\x01\n" +
 	"\x13ListApiKeysResponse\x12\x16\n" +
 	"\x06object\x18\x01 \x01(\tR\x06object\x12+\n" +
 	"\x04data\x18\x02 \x03(\v2\x17.orq.platform.v1.ApiKeyR\x04data\x12\x19\n" +
@@ -2293,12 +2215,7 @@ const file_orq_platform_v1_api_keys_proto_rawDesc = "" +
 	"\x0fApiKeySortField\x12\"\n" +
 	"\x1eAPI_KEY_SORT_FIELD_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dAPI_KEY_SORT_FIELD_CREATED_AT\x10\x01\x12#\n" +
-	"\x1fAPI_KEY_SORT_FIELD_LAST_USED_AT\x10\x02*\xb6\x01\n" +
-	"\x15ApiKeyExpirationState\x12(\n" +
-	"$API_KEY_EXPIRATION_STATE_UNSPECIFIED\x10\x00\x12!\n" +
-	"\x1dAPI_KEY_EXPIRATION_STATE_NONE\x10\x01\x12*\n" +
-	"&API_KEY_EXPIRATION_STATE_EXPIRING_SOON\x10\x02\x12$\n" +
-	" API_KEY_EXPIRATION_STATE_EXPIRED\x10\x03*\\\n" +
+	"\x1fAPI_KEY_SORT_FIELD_LAST_USED_AT\x10\x02*\\\n" +
 	"\tOwnerType\x12\x1a\n" +
 	"\x16OWNER_TYPE_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fOWNER_TYPE_USER\x10\x01\x12\x1e\n" +
@@ -2332,7 +2249,7 @@ func file_orq_platform_v1_api_keys_proto_rawDescGZIP() []byte {
 	return file_orq_platform_v1_api_keys_proto_rawDescData
 }
 
-var file_orq_platform_v1_api_keys_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_orq_platform_v1_api_keys_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_orq_platform_v1_api_keys_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_orq_platform_v1_api_keys_proto_goTypes = []any{
 	(PermissionMode)(0),              // 0: orq.platform.v1.PermissionMode
@@ -2340,103 +2257,101 @@ var file_orq_platform_v1_api_keys_proto_goTypes = []any{
 	(LegacyTokenFamily)(0),           // 2: orq.platform.v1.LegacyTokenFamily
 	(PrincipalType)(0),               // 3: orq.platform.v1.PrincipalType
 	(ApiKeySortField)(0),             // 4: orq.platform.v1.ApiKeySortField
-	(ApiKeyExpirationState)(0),       // 5: orq.platform.v1.ApiKeyExpirationState
-	(OwnerType)(0),                   // 6: orq.platform.v1.OwnerType
-	(*ApiKey)(nil),                   // 7: orq.platform.v1.ApiKey
-	(*McpAccess)(nil),                // 8: orq.platform.v1.McpAccess
-	(*ApiKeyOwner)(nil),              // 9: orq.platform.v1.ApiKeyOwner
-	(*UserOwner)(nil),                // 10: orq.platform.v1.UserOwner
-	(*ServiceAccountOwner)(nil),      // 11: orq.platform.v1.ServiceAccountOwner
-	(*ProjectScope)(nil),             // 12: orq.platform.v1.ProjectScope
-	(*AllProjects)(nil),              // 13: orq.platform.v1.AllProjects
-	(*SingleProject)(nil),            // 14: orq.platform.v1.SingleProject
-	(*Principal)(nil),                // 15: orq.platform.v1.Principal
-	(*CreateApiKeyRequest)(nil),      // 16: orq.platform.v1.CreateApiKeyRequest
-	(*CreateApiKeyResponse)(nil),     // 17: orq.platform.v1.CreateApiKeyResponse
-	(*ListApiKeysRequest)(nil),       // 18: orq.platform.v1.ListApiKeysRequest
-	(*ListApiKeysResponse)(nil),      // 19: orq.platform.v1.ListApiKeysResponse
-	(*GetApiKeyRequest)(nil),         // 20: orq.platform.v1.GetApiKeyRequest
-	(*GetApiKeyResponse)(nil),        // 21: orq.platform.v1.GetApiKeyResponse
-	(*GetDefaultApiKeyRequest)(nil),  // 22: orq.platform.v1.GetDefaultApiKeyRequest
-	(*GetDefaultApiKeyResponse)(nil), // 23: orq.platform.v1.GetDefaultApiKeyResponse
-	(*UpdateApiKeyRequest)(nil),      // 24: orq.platform.v1.UpdateApiKeyRequest
-	(*UpdateApiKeyResponse)(nil),     // 25: orq.platform.v1.UpdateApiKeyResponse
-	(*DeleteApiKeyRequest)(nil),      // 26: orq.platform.v1.DeleteApiKeyRequest
-	(*DeleteApiKeyResponse)(nil),     // 27: orq.platform.v1.DeleteApiKeyResponse
-	(*ListCapabilitiesRequest)(nil),  // 28: orq.platform.v1.ListCapabilitiesRequest
-	(*ListCapabilitiesResponse)(nil), // 29: orq.platform.v1.ListCapabilitiesResponse
-	nil,                              // 30: orq.platform.v1.ApiKey.AccessEntry
-	nil,                              // 31: orq.platform.v1.CreateApiKeyRequest.AccessEntry
-	nil,                              // 32: orq.platform.v1.UpdateApiKeyRequest.AccessEntry
-	(*timestamppb.Timestamp)(nil),    // 33: google.protobuf.Timestamp
-	(*Budget)(nil),                   // 34: orq.platform.v1.Budget
-	(*v1.Domain)(nil),                // 35: orq.apikeys.v1.Domain
-	(v1.AccessLevel)(0),              // 36: orq.apikeys.v1.AccessLevel
+	(OwnerType)(0),                   // 5: orq.platform.v1.OwnerType
+	(*ApiKey)(nil),                   // 6: orq.platform.v1.ApiKey
+	(*McpAccess)(nil),                // 7: orq.platform.v1.McpAccess
+	(*ApiKeyOwner)(nil),              // 8: orq.platform.v1.ApiKeyOwner
+	(*UserOwner)(nil),                // 9: orq.platform.v1.UserOwner
+	(*ServiceAccountOwner)(nil),      // 10: orq.platform.v1.ServiceAccountOwner
+	(*ProjectScope)(nil),             // 11: orq.platform.v1.ProjectScope
+	(*AllProjects)(nil),              // 12: orq.platform.v1.AllProjects
+	(*SingleProject)(nil),            // 13: orq.platform.v1.SingleProject
+	(*Principal)(nil),                // 14: orq.platform.v1.Principal
+	(*CreateApiKeyRequest)(nil),      // 15: orq.platform.v1.CreateApiKeyRequest
+	(*CreateApiKeyResponse)(nil),     // 16: orq.platform.v1.CreateApiKeyResponse
+	(*ListApiKeysRequest)(nil),       // 17: orq.platform.v1.ListApiKeysRequest
+	(*ListApiKeysResponse)(nil),      // 18: orq.platform.v1.ListApiKeysResponse
+	(*GetApiKeyRequest)(nil),         // 19: orq.platform.v1.GetApiKeyRequest
+	(*GetApiKeyResponse)(nil),        // 20: orq.platform.v1.GetApiKeyResponse
+	(*GetDefaultApiKeyRequest)(nil),  // 21: orq.platform.v1.GetDefaultApiKeyRequest
+	(*GetDefaultApiKeyResponse)(nil), // 22: orq.platform.v1.GetDefaultApiKeyResponse
+	(*UpdateApiKeyRequest)(nil),      // 23: orq.platform.v1.UpdateApiKeyRequest
+	(*UpdateApiKeyResponse)(nil),     // 24: orq.platform.v1.UpdateApiKeyResponse
+	(*DeleteApiKeyRequest)(nil),      // 25: orq.platform.v1.DeleteApiKeyRequest
+	(*DeleteApiKeyResponse)(nil),     // 26: orq.platform.v1.DeleteApiKeyResponse
+	(*ListCapabilitiesRequest)(nil),  // 27: orq.platform.v1.ListCapabilitiesRequest
+	(*ListCapabilitiesResponse)(nil), // 28: orq.platform.v1.ListCapabilitiesResponse
+	nil,                              // 29: orq.platform.v1.ApiKey.AccessEntry
+	nil,                              // 30: orq.platform.v1.CreateApiKeyRequest.AccessEntry
+	nil,                              // 31: orq.platform.v1.UpdateApiKeyRequest.AccessEntry
+	(*timestamppb.Timestamp)(nil),    // 32: google.protobuf.Timestamp
+	(*Budget)(nil),                   // 33: orq.platform.v1.Budget
+	(*v1.Domain)(nil),                // 34: orq.apikeys.v1.Domain
+	(v1.AccessLevel)(0),              // 35: orq.apikeys.v1.AccessLevel
 }
 var file_orq_platform_v1_api_keys_proto_depIdxs = []int32{
-	9,  // 0: orq.platform.v1.ApiKey.owner:type_name -> orq.platform.v1.ApiKeyOwner
-	12, // 1: orq.platform.v1.ApiKey.project_scope:type_name -> orq.platform.v1.ProjectScope
+	8,  // 0: orq.platform.v1.ApiKey.owner:type_name -> orq.platform.v1.ApiKeyOwner
+	11, // 1: orq.platform.v1.ApiKey.project_scope:type_name -> orq.platform.v1.ProjectScope
 	0,  // 2: orq.platform.v1.ApiKey.permission_mode:type_name -> orq.platform.v1.PermissionMode
-	30, // 3: orq.platform.v1.ApiKey.access:type_name -> orq.platform.v1.ApiKey.AccessEntry
+	29, // 3: orq.platform.v1.ApiKey.access:type_name -> orq.platform.v1.ApiKey.AccessEntry
 	1,  // 4: orq.platform.v1.ApiKey.status:type_name -> orq.platform.v1.ApiKeyStatus
-	33, // 5: orq.platform.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
-	33, // 6: orq.platform.v1.ApiKey.updated_at:type_name -> google.protobuf.Timestamp
-	33, // 7: orq.platform.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
-	33, // 8: orq.platform.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
+	32, // 5: orq.platform.v1.ApiKey.created_at:type_name -> google.protobuf.Timestamp
+	32, // 6: orq.platform.v1.ApiKey.updated_at:type_name -> google.protobuf.Timestamp
+	32, // 7: orq.platform.v1.ApiKey.last_used_at:type_name -> google.protobuf.Timestamp
+	32, // 8: orq.platform.v1.ApiKey.expires_at:type_name -> google.protobuf.Timestamp
 	2,  // 9: orq.platform.v1.ApiKey.legacy_token_family:type_name -> orq.platform.v1.LegacyTokenFamily
-	34, // 10: orq.platform.v1.ApiKey.budget:type_name -> orq.platform.v1.Budget
-	8,  // 11: orq.platform.v1.ApiKey.mcp_access:type_name -> orq.platform.v1.McpAccess
-	10, // 12: orq.platform.v1.ApiKeyOwner.user:type_name -> orq.platform.v1.UserOwner
-	11, // 13: orq.platform.v1.ApiKeyOwner.service_account:type_name -> orq.platform.v1.ServiceAccountOwner
-	13, // 14: orq.platform.v1.ProjectScope.all:type_name -> orq.platform.v1.AllProjects
-	14, // 15: orq.platform.v1.ProjectScope.single:type_name -> orq.platform.v1.SingleProject
+	33, // 10: orq.platform.v1.ApiKey.budget:type_name -> orq.platform.v1.Budget
+	7,  // 11: orq.platform.v1.ApiKey.mcp_access:type_name -> orq.platform.v1.McpAccess
+	9,  // 12: orq.platform.v1.ApiKeyOwner.user:type_name -> orq.platform.v1.UserOwner
+	10, // 13: orq.platform.v1.ApiKeyOwner.service_account:type_name -> orq.platform.v1.ServiceAccountOwner
+	12, // 14: orq.platform.v1.ProjectScope.all:type_name -> orq.platform.v1.AllProjects
+	13, // 15: orq.platform.v1.ProjectScope.single:type_name -> orq.platform.v1.SingleProject
 	3,  // 16: orq.platform.v1.Principal.type:type_name -> orq.platform.v1.PrincipalType
-	12, // 17: orq.platform.v1.Principal.project_scope:type_name -> orq.platform.v1.ProjectScope
-	9,  // 18: orq.platform.v1.Principal.owner:type_name -> orq.platform.v1.ApiKeyOwner
-	9,  // 19: orq.platform.v1.CreateApiKeyRequest.owner:type_name -> orq.platform.v1.ApiKeyOwner
-	12, // 20: orq.platform.v1.CreateApiKeyRequest.project_scope:type_name -> orq.platform.v1.ProjectScope
+	11, // 17: orq.platform.v1.Principal.project_scope:type_name -> orq.platform.v1.ProjectScope
+	8,  // 18: orq.platform.v1.Principal.owner:type_name -> orq.platform.v1.ApiKeyOwner
+	8,  // 19: orq.platform.v1.CreateApiKeyRequest.owner:type_name -> orq.platform.v1.ApiKeyOwner
+	11, // 20: orq.platform.v1.CreateApiKeyRequest.project_scope:type_name -> orq.platform.v1.ProjectScope
 	0,  // 21: orq.platform.v1.CreateApiKeyRequest.permission_mode:type_name -> orq.platform.v1.PermissionMode
-	31, // 22: orq.platform.v1.CreateApiKeyRequest.access:type_name -> orq.platform.v1.CreateApiKeyRequest.AccessEntry
-	33, // 23: orq.platform.v1.CreateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
-	8,  // 24: orq.platform.v1.CreateApiKeyRequest.mcp_access:type_name -> orq.platform.v1.McpAccess
-	7,  // 25: orq.platform.v1.CreateApiKeyResponse.api_key:type_name -> orq.platform.v1.ApiKey
+	30, // 22: orq.platform.v1.CreateApiKeyRequest.access:type_name -> orq.platform.v1.CreateApiKeyRequest.AccessEntry
+	32, // 23: orq.platform.v1.CreateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
+	7,  // 24: orq.platform.v1.CreateApiKeyRequest.mcp_access:type_name -> orq.platform.v1.McpAccess
+	6,  // 25: orq.platform.v1.CreateApiKeyResponse.api_key:type_name -> orq.platform.v1.ApiKey
 	1,  // 26: orq.platform.v1.ListApiKeysRequest.status:type_name -> orq.platform.v1.ApiKeyStatus
-	6,  // 27: orq.platform.v1.ListApiKeysRequest.owner_type:type_name -> orq.platform.v1.OwnerType
+	5,  // 27: orq.platform.v1.ListApiKeysRequest.owner_type:type_name -> orq.platform.v1.OwnerType
 	0,  // 28: orq.platform.v1.ListApiKeysRequest.permission_mode:type_name -> orq.platform.v1.PermissionMode
 	4,  // 29: orq.platform.v1.ListApiKeysRequest.sort_by:type_name -> orq.platform.v1.ApiKeySortField
-	5,  // 30: orq.platform.v1.ListApiKeysRequest.expiration_state:type_name -> orq.platform.v1.ApiKeyExpirationState
-	7,  // 31: orq.platform.v1.ListApiKeysResponse.data:type_name -> orq.platform.v1.ApiKey
-	7,  // 32: orq.platform.v1.GetApiKeyResponse.api_key:type_name -> orq.platform.v1.ApiKey
-	1,  // 33: orq.platform.v1.UpdateApiKeyRequest.status:type_name -> orq.platform.v1.ApiKeyStatus
-	0,  // 34: orq.platform.v1.UpdateApiKeyRequest.permission_mode:type_name -> orq.platform.v1.PermissionMode
-	32, // 35: orq.platform.v1.UpdateApiKeyRequest.access:type_name -> orq.platform.v1.UpdateApiKeyRequest.AccessEntry
-	12, // 36: orq.platform.v1.UpdateApiKeyRequest.project_scope:type_name -> orq.platform.v1.ProjectScope
-	33, // 37: orq.platform.v1.UpdateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
-	8,  // 38: orq.platform.v1.UpdateApiKeyRequest.mcp_access:type_name -> orq.platform.v1.McpAccess
-	7,  // 39: orq.platform.v1.UpdateApiKeyResponse.api_key:type_name -> orq.platform.v1.ApiKey
-	35, // 40: orq.platform.v1.ListCapabilitiesResponse.domains:type_name -> orq.apikeys.v1.Domain
-	36, // 41: orq.platform.v1.ApiKey.AccessEntry.value:type_name -> orq.apikeys.v1.AccessLevel
-	36, // 42: orq.platform.v1.CreateApiKeyRequest.AccessEntry.value:type_name -> orq.apikeys.v1.AccessLevel
-	36, // 43: orq.platform.v1.UpdateApiKeyRequest.AccessEntry.value:type_name -> orq.apikeys.v1.AccessLevel
-	16, // 44: orq.platform.v1.ApiKeysService.CreateApiKey:input_type -> orq.platform.v1.CreateApiKeyRequest
-	18, // 45: orq.platform.v1.ApiKeysService.ListApiKeys:input_type -> orq.platform.v1.ListApiKeysRequest
-	20, // 46: orq.platform.v1.ApiKeysService.GetApiKey:input_type -> orq.platform.v1.GetApiKeyRequest
-	22, // 47: orq.platform.v1.ApiKeysService.GetDefaultApiKey:input_type -> orq.platform.v1.GetDefaultApiKeyRequest
-	24, // 48: orq.platform.v1.ApiKeysService.UpdateApiKey:input_type -> orq.platform.v1.UpdateApiKeyRequest
-	26, // 49: orq.platform.v1.ApiKeysService.DeleteApiKey:input_type -> orq.platform.v1.DeleteApiKeyRequest
-	28, // 50: orq.platform.v1.ApiKeysService.ListCapabilities:input_type -> orq.platform.v1.ListCapabilitiesRequest
-	17, // 51: orq.platform.v1.ApiKeysService.CreateApiKey:output_type -> orq.platform.v1.CreateApiKeyResponse
-	19, // 52: orq.platform.v1.ApiKeysService.ListApiKeys:output_type -> orq.platform.v1.ListApiKeysResponse
-	21, // 53: orq.platform.v1.ApiKeysService.GetApiKey:output_type -> orq.platform.v1.GetApiKeyResponse
-	23, // 54: orq.platform.v1.ApiKeysService.GetDefaultApiKey:output_type -> orq.platform.v1.GetDefaultApiKeyResponse
-	25, // 55: orq.platform.v1.ApiKeysService.UpdateApiKey:output_type -> orq.platform.v1.UpdateApiKeyResponse
-	27, // 56: orq.platform.v1.ApiKeysService.DeleteApiKey:output_type -> orq.platform.v1.DeleteApiKeyResponse
-	29, // 57: orq.platform.v1.ApiKeysService.ListCapabilities:output_type -> orq.platform.v1.ListCapabilitiesResponse
-	51, // [51:58] is the sub-list for method output_type
-	44, // [44:51] is the sub-list for method input_type
-	44, // [44:44] is the sub-list for extension type_name
-	44, // [44:44] is the sub-list for extension extendee
-	0,  // [0:44] is the sub-list for field type_name
+	6,  // 30: orq.platform.v1.ListApiKeysResponse.data:type_name -> orq.platform.v1.ApiKey
+	6,  // 31: orq.platform.v1.GetApiKeyResponse.api_key:type_name -> orq.platform.v1.ApiKey
+	1,  // 32: orq.platform.v1.UpdateApiKeyRequest.status:type_name -> orq.platform.v1.ApiKeyStatus
+	0,  // 33: orq.platform.v1.UpdateApiKeyRequest.permission_mode:type_name -> orq.platform.v1.PermissionMode
+	31, // 34: orq.platform.v1.UpdateApiKeyRequest.access:type_name -> orq.platform.v1.UpdateApiKeyRequest.AccessEntry
+	11, // 35: orq.platform.v1.UpdateApiKeyRequest.project_scope:type_name -> orq.platform.v1.ProjectScope
+	32, // 36: orq.platform.v1.UpdateApiKeyRequest.expires_at:type_name -> google.protobuf.Timestamp
+	7,  // 37: orq.platform.v1.UpdateApiKeyRequest.mcp_access:type_name -> orq.platform.v1.McpAccess
+	6,  // 38: orq.platform.v1.UpdateApiKeyResponse.api_key:type_name -> orq.platform.v1.ApiKey
+	34, // 39: orq.platform.v1.ListCapabilitiesResponse.domains:type_name -> orq.apikeys.v1.Domain
+	35, // 40: orq.platform.v1.ApiKey.AccessEntry.value:type_name -> orq.apikeys.v1.AccessLevel
+	35, // 41: orq.platform.v1.CreateApiKeyRequest.AccessEntry.value:type_name -> orq.apikeys.v1.AccessLevel
+	35, // 42: orq.platform.v1.UpdateApiKeyRequest.AccessEntry.value:type_name -> orq.apikeys.v1.AccessLevel
+	15, // 43: orq.platform.v1.ApiKeysService.CreateApiKey:input_type -> orq.platform.v1.CreateApiKeyRequest
+	17, // 44: orq.platform.v1.ApiKeysService.ListApiKeys:input_type -> orq.platform.v1.ListApiKeysRequest
+	19, // 45: orq.platform.v1.ApiKeysService.GetApiKey:input_type -> orq.platform.v1.GetApiKeyRequest
+	21, // 46: orq.platform.v1.ApiKeysService.GetDefaultApiKey:input_type -> orq.platform.v1.GetDefaultApiKeyRequest
+	23, // 47: orq.platform.v1.ApiKeysService.UpdateApiKey:input_type -> orq.platform.v1.UpdateApiKeyRequest
+	25, // 48: orq.platform.v1.ApiKeysService.DeleteApiKey:input_type -> orq.platform.v1.DeleteApiKeyRequest
+	27, // 49: orq.platform.v1.ApiKeysService.ListCapabilities:input_type -> orq.platform.v1.ListCapabilitiesRequest
+	16, // 50: orq.platform.v1.ApiKeysService.CreateApiKey:output_type -> orq.platform.v1.CreateApiKeyResponse
+	18, // 51: orq.platform.v1.ApiKeysService.ListApiKeys:output_type -> orq.platform.v1.ListApiKeysResponse
+	20, // 52: orq.platform.v1.ApiKeysService.GetApiKey:output_type -> orq.platform.v1.GetApiKeyResponse
+	22, // 53: orq.platform.v1.ApiKeysService.GetDefaultApiKey:output_type -> orq.platform.v1.GetDefaultApiKeyResponse
+	24, // 54: orq.platform.v1.ApiKeysService.UpdateApiKey:output_type -> orq.platform.v1.UpdateApiKeyResponse
+	26, // 55: orq.platform.v1.ApiKeysService.DeleteApiKey:output_type -> orq.platform.v1.DeleteApiKeyResponse
+	28, // 56: orq.platform.v1.ApiKeysService.ListCapabilities:output_type -> orq.platform.v1.ListCapabilitiesResponse
+	50, // [50:57] is the sub-list for method output_type
+	43, // [43:50] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_orq_platform_v1_api_keys_proto_init() }
@@ -2463,7 +2378,7 @@ func file_orq_platform_v1_api_keys_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_orq_platform_v1_api_keys_proto_rawDesc), len(file_orq_platform_v1_api_keys_proto_rawDesc)),
-			NumEnums:      7,
+			NumEnums:      6,
 			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   1,

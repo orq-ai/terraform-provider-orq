@@ -29,7 +29,7 @@ resource "orq_project" "template" {
 }
 
 resource "orq_workspace_model" "gpt4o" {
-  model_id = "openai/gpt-4o-mini"
+  model_id = "openai/gpt-5.4-mini"
   sharing = {
     all_projects = true
   }
@@ -82,7 +82,7 @@ resource "orq_evaluator" "shakespearean" {
 
 
   mode  = "single"
-  model = "openai/gpt-4o-mini"
+  model = "openai/gpt-5.4-mini"
 
   prompt = <<-EOT
     You judge whether a response is written in Shakespearean English

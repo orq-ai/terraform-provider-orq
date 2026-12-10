@@ -74,7 +74,11 @@ func parseResourceDecls(t *testing.T) map[string]*ast.FuncDecl {
 // callsFrom lists what a declaration calls: plain functions by name, and its own
 // methods as "Type.Method" so the walk can follow one resource's delegation.
 func callsFrom(fn *ast.FuncDecl) []string {
-	self, recv := receiverType(fn), receiverName(fn)
+	// A plain function has no receiver, and so no methods of its own to follow.
+	self, recv := "", receiverName(fn)
+	if recv != "" {
+		self = receiverType(fn)
+	}
 	var out []string
 	ast.Inspect(fn.Body, func(n ast.Node) bool {
 		call, ok := n.(*ast.CallExpr)

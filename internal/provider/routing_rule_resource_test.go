@@ -379,6 +379,102 @@ func TestRoutingRuleReadIsAFixedPoint(t *testing.T) {
 	}
 }
 
+// --- project scope -----------------------------------------------------------
+
+func routingRuleValidate(t *testing.T, projectID types.String) resource.ValidateConfigResponse {
+	t.Helper()
+	s := routingRuleSchema(t)
+	cfg := routingRuleConfig(nil)
+	cfg.ProjectID = projectID
+	var resp resource.ValidateConfigResponse
+	(&routingRuleResource{}).ValidateConfig(context.Background(),
+		resource.ValidateConfigRequest{Config: tfsdk.Config{Schema: s, Raw: routingRuleRaw(t, s, cfg)}}, &resp)
+	return resp
+}
+
+// orq creates every routing rule workspace-wide and ignores project_id, so a
+// configured project must fail. A value that is not known yet is let through:
+// it may resolve to null, as a module input left unset does, and Terraform
+// validates again once it is known.
+func TestRoutingRuleConfigRejectsProjectID(t *testing.T) {
+	if resp := routingRuleValidate(t, types.StringValue("proj_1")); !resp.Diagnostics.HasError() {
+		t.Error("a configured project_id was accepted")
+	}
+	for name, v := range map[string]types.String{"null": types.StringNull(), "unknown": types.StringUnknown()} {
+		if resp := routingRuleValidate(t, v); resp.Diagnostics.HasError() {
+			t.Errorf("a rule with a %s project_id must validate: %v", name, resp.Diagnostics)
+		}
+	}
+}
+
+// A project_id that only resolves during the apply was not rejected at plan
+// time. It must still stop the write: nothing may reach orq.
+func TestRoutingRuleApplyRejectsAResolvedProjectID(t *testing.T) {
+	s := routingRuleSchema(t)
+	ctx := context.Background()
+	configured := routingRuleConfig(nil)
+	configured.ProjectID = types.StringValue("proj_1")
+	config := tfsdk.Config{Schema: s, Raw: routingRuleRaw(t, s, configured)}
+	planned := routingRulePlan(nil)
+	planned.ProjectID = types.StringValue("proj_1")
+	plan := tfsdk.Plan{Schema: s, Raw: routingRuleRaw(t, s, planned)}
+	empty := tfsdk.State{Schema: s, Raw: tftypes.NewValue(s.Type().TerraformType(ctx), nil)}
+
+	api := &fakeRoutingRules{}
+	created := resource.CreateResponse{State: empty}
+	(&routingRuleResource{rules: api}).Create(ctx, resource.CreateRequest{Plan: plan, Config: config}, &created)
+	if !created.Diagnostics.HasError() || api.created != nil {
+		t.Errorf("Create must fail before the write: diags=%v created=%+v", created.Diagnostics, api.created)
+	}
+
+	api = &fakeRoutingRules{}
+	updated := resource.UpdateResponse{State: empty}
+	(&routingRuleResource{rules: api}).Update(ctx, resource.UpdateRequest{Plan: plan, Config: config, State: empty}, &updated)
+	if !updated.Diagnostics.HasError() || api.updated != nil {
+		t.Errorf("Update must fail before the write: diags=%v updated=%+v", updated.Diagnostics, api.updated)
+	}
+}
+
+// project_id is computed, so a create plans it as unknown. It must not reach
+// the API, and state must take what the server reports.
+func TestRoutingRuleCreateNeverSendsProjectID(t *testing.T) {
+	s := routingRuleSchema(t)
+	api := &fakeRoutingRules{}
+	plan := routingRulePlan(nil)
+	plan.ProjectID = types.StringUnknown()
+
+	state := routingRuleCreate(t, s, api, routingRuleRaw(t, s, plan))
+
+	if api.created == nil || api.created.ProjectID != nil {
+		t.Fatalf("create input carried a project_id: %+v", api.created)
+	}
+	assertNoUnknownValues(t, state)
+	var got routingRuleResourceModel
+	if diags := (tfsdk.State{Schema: s, Raw: state}).Get(context.Background(), &got); diags.HasError() {
+		t.Fatalf("reading state: %v", diags)
+	}
+	if !got.ProjectID.IsNull() {
+		t.Errorf("project_id = %v, want null for a workspace-wide rule", got.ProjectID)
+	}
+}
+
+// State reports the scope the server holds, never the one that was asked for.
+func TestRoutingRuleApplyReportsServerProjectID(t *testing.T) {
+	r := &routingRuleResource{}
+
+	wide := routingRuleResourceModel{ProjectID: types.StringValue("proj_1")}
+	r.apply(&client.RoutingRule{ID: "rrl_1"}, &wide)
+	if !wide.ProjectID.IsNull() {
+		t.Errorf("project_id = %v, want null when the server reports none", wide.ProjectID)
+	}
+
+	scoped := routingRuleResourceModel{ProjectID: types.StringNull()}
+	r.apply(&client.RoutingRule{ID: "rrl_1", ProjectID: "proj_1"}, &scoped)
+	if scoped.ProjectID.ValueString() != "proj_1" {
+		t.Errorf("project_id = %q, want the server's proj_1", scoped.ProjectID.ValueString())
+	}
+}
+
 // --- schema decisions -------------------------------------------------------
 
 func TestRoutingRuleModelsConfigSchema(t *testing.T) {

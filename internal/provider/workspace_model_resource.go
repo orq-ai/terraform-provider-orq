@@ -76,7 +76,7 @@ func (r *workspaceModelResource) Schema(_ context.Context, _ resource.SchemaRequ
 			"model_id": schema.StringAttribute{
 				Required: true,
 				MarkdownDescription: "The model to enable. The recommended form is the human-readable reference " +
-					"`provider/model_id` (e.g. `openai/gpt-4o`); a workspace-custom model uses " +
+					"`provider/model_id` (e.g. `openai/gpt-5.4`); a workspace-custom model uses " +
 					"`workspaceKey@provider/model_id` (e.g. `acme@openailike/my-model`). This is the `ref_id` " +
 					"field of an entry in `GET /v2/models`. A model DOCUMENT id (the `id` field, a UUID) is also " +
 					"accepted for compatibility and takes precedence when it exactly matches a document. If a ref " +
@@ -163,8 +163,9 @@ func (r *workspaceModelResource) Configure(_ context.Context, req resource.Confi
 // diff, so it is rejected at plan time.
 func (r *workspaceModelResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg workspaceModelResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateSharingAutoGrant(cfg.Sharing)...)

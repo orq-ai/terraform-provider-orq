@@ -18,6 +18,10 @@ variable "stripe_api_key" {
   sensitive = true
 }
 
+resource "orq_vault" "staging" {
+  display_name = "Staging credentials"
+}
+
 resource "orq_secret" "stripe" {
   vault_id    = orq_vault.staging.id
   name        = "STRIPE_API_KEY"
@@ -56,5 +60,5 @@ The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/c
 ```shell
 # Secrets are imported as <vault_id>/<secret_id>. Metadata only: the value is
 # never returned, so the next apply rotates it to the configured `value`.
-terraform import orq_secret.example vault_01K8EXAMPLEVAULT000000000/sec_01K8EXAMPLESECRET000000000
+terraform import orq_secret.example vault_01k8examplevault000000000/sec_01k8examplesecret000000000
 ```

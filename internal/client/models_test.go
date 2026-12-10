@@ -78,6 +78,15 @@ func TestModels_CreateSendsAPIKey(t *testing.T) {
 	if gotMethod != http.MethodPost || gotPath != "/v2/models/openai-like" {
 		t.Errorf("wrong request: %s %s", gotMethod, gotPath)
 	}
+	// The create sends the identifier at the top level and no configuration:
+	// orq then takes it as the upstream id and derives the slug from the
+	// display name, which is what model_id and ref_id rely on.
+	if gotBody["model_id"] != "liquid/lfm2.5-1.2b" {
+		t.Errorf("model_id = %v, want the configured identifier at the top level", gotBody["model_id"])
+	}
+	if _, sent := gotBody["configuration"]; sent {
+		t.Errorf("the create must not send configuration, got %v", gotBody["configuration"])
+	}
 	if gotBody["api_key"] != "sk-secret-123" {
 		t.Errorf("api_key must be sent on create, got %v", gotBody["api_key"])
 	}
@@ -195,6 +204,74 @@ func TestModels_RegionFromMetadata(t *testing.T) {
 }
 
 // The update endpoint cannot rotate the secret.
+// A custom model's top-level model_id is the slug the server derives from the
+// display name. The identifier sent to the endpoint is configuration.model_id,
+// and that is the one the resource's model_id must read back.
+func TestModels_UpstreamModelIDFromConfiguration(t *testing.T) {
+	doc := modelDocJSON("mdl_uuid_1", "My Model")
+	doc["model_id"] = "My Model"
+	doc["refId"] = "acme@openailike/My Model"
+	doc["configuration"].(map[string]any)["model_id"] = "gpt-4o-mini"
+	legacy := modelDocJSON("mdl_uuid_2", "Legacy")
+
+	c := newModelServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]any{doc, legacy})
+	})
+
+	m, err := c.Models().Get(context.Background(), "mdl_uuid_1")
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if m.UpstreamModelID != "gpt-4o-mini" {
+		t.Errorf("UpstreamModelID = %q, want configuration.model_id", m.UpstreamModelID)
+	}
+	if m.ModelID != "My Model" || m.RefID != "acme@openailike/My Model" {
+		t.Errorf("slug and ref must stay as the server reports them: %q %q", m.ModelID, m.RefID)
+	}
+
+	// A document without configuration.model_id keeps the top-level value.
+	if m, err = c.Models().Get(context.Background(), "mdl_uuid_2"); err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if m.UpstreamModelID != "liquid/lfm2.5-1.2b" {
+		t.Errorf("UpstreamModelID = %q, want the top-level model_id as fallback", m.UpstreamModelID)
+	}
+}
+
+// Create and update responses are decoded separately from the catalog list, and
+// must report the same upstream identifier.
+func TestModels_WriteResponseUpstreamModelID(t *testing.T) {
+	doc := modelDocJSON("mdl_uuid_1", "My Model")
+	doc["model_id"] = "My Model"
+	doc["configuration"].(map[string]any)["model_id"] = "gpt-4o-mini"
+	c := newModelServer(t, func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodPost {
+			w.WriteHeader(http.StatusCreated)
+		}
+		_ = json.NewEncoder(w).Encode(doc)
+	})
+
+	created, err := c.Models().Create(context.Background(), ModelCreateInput{
+		APIKey: "k", BaseURL: "http://host/v1", DisplayName: "My Model", ModelID: "gpt-4o-mini", ModelType: "chat", Region: "europe",
+	})
+	if err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+	updated, err := c.Models().Update(context.Background(), ModelUpdateInput{
+		ID: "mdl_uuid_1", BaseURL: "http://host/v1", DisplayName: "My Model", ModelID: "gpt-4o-mini", ModelType: "chat", Region: "europe",
+	})
+	if err != nil {
+		t.Fatalf("Update: %v", err)
+	}
+	for name, m := range map[string]*Model{"create": created, "update": updated} {
+		if m.UpstreamModelID != "gpt-4o-mini" || m.ModelID != "My Model" {
+			t.Errorf("%s: UpstreamModelID=%q ModelID=%q, want gpt-4o-mini and the slug", name, m.UpstreamModelID, m.ModelID)
+		}
+	}
+}
+
 func TestModels_UpdateOmitsAPIKey(t *testing.T) {
 	var gotBody map[string]any
 	var gotPath, gotMethod string
@@ -224,8 +301,17 @@ func TestModels_UpdateOmitsAPIKey(t *testing.T) {
 	if gotBody["display_name"] != "renamed" || gotBody["model_type"] != "chat" || gotBody["region"] != "europe" {
 		t.Errorf("required update fields missing: %+v", gotBody)
 	}
-	if gotBody["model_id"] != "liquid/lfm2.5-1.2b" || gotBody["base_url"] != "http://host.docker.internal:1234/v1" {
-		t.Errorf("model_id/base_url must be sent on update (mutable in place): %+v", gotBody)
+	if gotBody["base_url"] != "http://host.docker.internal:1234/v1" {
+		t.Errorf("base_url must be sent on update (mutable in place): %+v", gotBody)
+	}
+	// The top-level model_id is the immutable slug and the server rejects any
+	// other value, so the upstream identifier goes in configuration.model_id.
+	if _, present := gotBody["model_id"]; present {
+		t.Errorf("update body must not carry the top-level model_id, got %v", gotBody["model_id"])
+	}
+	cfg, _ := gotBody["configuration"].(map[string]any)
+	if cfg["model_id"] != "liquid/lfm2.5-1.2b" {
+		t.Errorf("configuration.model_id = %v, want the upstream model id", cfg["model_id"])
 	}
 	if m.DisplayName != "renamed" {
 		t.Errorf("update read-back wrong: %+v", m)

@@ -78,159 +78,6 @@ func (SmartRouterProfile) EnumDescriptor() ([]byte, []int) {
 	return file_orq_platform_v1_smart_routers_proto_rawDescGZIP(), []int{0}
 }
 
-type SystemRouterPolicy int32
-
-const (
-	SystemRouterPolicy_SYSTEM_ROUTER_POLICY_UNSPECIFIED SystemRouterPolicy = 0
-	SystemRouterPolicy_SYSTEM_ROUTER_POLICY_COMPLEXITY  SystemRouterPolicy = 1
-	SystemRouterPolicy_SYSTEM_ROUTER_POLICY_FRONTIER    SystemRouterPolicy = 2
-)
-
-// Enum value maps for SystemRouterPolicy.
-var (
-	SystemRouterPolicy_name = map[int32]string{
-		0: "SYSTEM_ROUTER_POLICY_UNSPECIFIED",
-		1: "SYSTEM_ROUTER_POLICY_COMPLEXITY",
-		2: "SYSTEM_ROUTER_POLICY_FRONTIER",
-	}
-	SystemRouterPolicy_value = map[string]int32{
-		"SYSTEM_ROUTER_POLICY_UNSPECIFIED": 0,
-		"SYSTEM_ROUTER_POLICY_COMPLEXITY":  1,
-		"SYSTEM_ROUTER_POLICY_FRONTIER":    2,
-	}
-)
-
-func (x SystemRouterPolicy) Enum() *SystemRouterPolicy {
-	p := new(SystemRouterPolicy)
-	*p = x
-	return p
-}
-
-func (x SystemRouterPolicy) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (SystemRouterPolicy) Descriptor() protoreflect.EnumDescriptor {
-	return file_orq_platform_v1_smart_routers_proto_enumTypes[1].Descriptor()
-}
-
-func (SystemRouterPolicy) Type() protoreflect.EnumType {
-	return &file_orq_platform_v1_smart_routers_proto_enumTypes[1]
-}
-
-func (x SystemRouterPolicy) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use SystemRouterPolicy.Descriptor instead.
-func (SystemRouterPolicy) EnumDescriptor() ([]byte, []int) {
-	return file_orq_platform_v1_smart_routers_proto_rawDescGZIP(), []int{1}
-}
-
-type SystemRouterPoolStatus int32
-
-const (
-	SystemRouterPoolStatus_SYSTEM_ROUTER_POOL_STATUS_UNSPECIFIED SystemRouterPoolStatus = 0
-	SystemRouterPoolStatus_SYSTEM_ROUTER_POOL_STATUS_FULL        SystemRouterPoolStatus = 1
-	SystemRouterPoolStatus_SYSTEM_ROUTER_POOL_STATUS_TWO_BAND    SystemRouterPoolStatus = 2
-	SystemRouterPoolStatus_SYSTEM_ROUTER_POOL_STATUS_SINGLE      SystemRouterPoolStatus = 3
-	SystemRouterPoolStatus_SYSTEM_ROUTER_POOL_STATUS_EMPTY       SystemRouterPoolStatus = 4
-)
-
-// Enum value maps for SystemRouterPoolStatus.
-var (
-	SystemRouterPoolStatus_name = map[int32]string{
-		0: "SYSTEM_ROUTER_POOL_STATUS_UNSPECIFIED",
-		1: "SYSTEM_ROUTER_POOL_STATUS_FULL",
-		2: "SYSTEM_ROUTER_POOL_STATUS_TWO_BAND",
-		3: "SYSTEM_ROUTER_POOL_STATUS_SINGLE",
-		4: "SYSTEM_ROUTER_POOL_STATUS_EMPTY",
-	}
-	SystemRouterPoolStatus_value = map[string]int32{
-		"SYSTEM_ROUTER_POOL_STATUS_UNSPECIFIED": 0,
-		"SYSTEM_ROUTER_POOL_STATUS_FULL":        1,
-		"SYSTEM_ROUTER_POOL_STATUS_TWO_BAND":    2,
-		"SYSTEM_ROUTER_POOL_STATUS_SINGLE":      3,
-		"SYSTEM_ROUTER_POOL_STATUS_EMPTY":       4,
-	}
-)
-
-func (x SystemRouterPoolStatus) Enum() *SystemRouterPoolStatus {
-	p := new(SystemRouterPoolStatus)
-	*p = x
-	return p
-}
-
-func (x SystemRouterPoolStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (SystemRouterPoolStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_orq_platform_v1_smart_routers_proto_enumTypes[2].Descriptor()
-}
-
-func (SystemRouterPoolStatus) Type() protoreflect.EnumType {
-	return &file_orq_platform_v1_smart_routers_proto_enumTypes[2]
-}
-
-func (x SystemRouterPoolStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use SystemRouterPoolStatus.Descriptor instead.
-func (SystemRouterPoolStatus) EnumDescriptor() ([]byte, []int) {
-	return file_orq_platform_v1_smart_routers_proto_rawDescGZIP(), []int{2}
-}
-
-type SystemRouterSourceSet int32
-
-const (
-	SystemRouterSourceSet_SYSTEM_ROUTER_SOURCE_SET_UNSPECIFIED  SystemRouterSourceSet = 0
-	SystemRouterSourceSet_SYSTEM_ROUTER_SOURCE_SET_ENABLED      SystemRouterSourceSet = 1
-	SystemRouterSourceSet_SYSTEM_ROUTER_SOURCE_SET_ALL_CALLABLE SystemRouterSourceSet = 2
-)
-
-// Enum value maps for SystemRouterSourceSet.
-var (
-	SystemRouterSourceSet_name = map[int32]string{
-		0: "SYSTEM_ROUTER_SOURCE_SET_UNSPECIFIED",
-		1: "SYSTEM_ROUTER_SOURCE_SET_ENABLED",
-		2: "SYSTEM_ROUTER_SOURCE_SET_ALL_CALLABLE",
-	}
-	SystemRouterSourceSet_value = map[string]int32{
-		"SYSTEM_ROUTER_SOURCE_SET_UNSPECIFIED":  0,
-		"SYSTEM_ROUTER_SOURCE_SET_ENABLED":      1,
-		"SYSTEM_ROUTER_SOURCE_SET_ALL_CALLABLE": 2,
-	}
-)
-
-func (x SystemRouterSourceSet) Enum() *SystemRouterSourceSet {
-	p := new(SystemRouterSourceSet)
-	*p = x
-	return p
-}
-
-func (x SystemRouterSourceSet) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (SystemRouterSourceSet) Descriptor() protoreflect.EnumDescriptor {
-	return file_orq_platform_v1_smart_routers_proto_enumTypes[3].Descriptor()
-}
-
-func (SystemRouterSourceSet) Type() protoreflect.EnumType {
-	return &file_orq_platform_v1_smart_routers_proto_enumTypes[3]
-}
-
-func (x SystemRouterSourceSet) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use SystemRouterSourceSet.Descriptor instead.
-func (SystemRouterSourceSet) EnumDescriptor() ([]byte, []int) {
-	return file_orq_platform_v1_smart_routers_proto_rawDescGZIP(), []int{3}
-}
-
 type SmartRouterSessionAffinity struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
@@ -1223,214 +1070,6 @@ func (x *PreviewSmartRouterBandsResponse) GetBands() []*SmartRouterBand {
 	return nil
 }
 
-type PreviewSystemRouterPoolRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ModelId       string                 `protobuf:"bytes,1,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PreviewSystemRouterPoolRequest) Reset() {
-	*x = PreviewSystemRouterPoolRequest{}
-	mi := &file_orq_platform_v1_smart_routers_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PreviewSystemRouterPoolRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PreviewSystemRouterPoolRequest) ProtoMessage() {}
-
-func (x *PreviewSystemRouterPoolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_smart_routers_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PreviewSystemRouterPoolRequest.ProtoReflect.Descriptor instead.
-func (*PreviewSystemRouterPoolRequest) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_smart_routers_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *PreviewSystemRouterPoolRequest) GetModelId() string {
-	if x != nil {
-		return x.ModelId
-	}
-	return ""
-}
-
-type PreviewSystemRouterPoolResponse struct {
-	state           protoimpl.MessageState  `protogen:"open.v1"`
-	Preset          string                  `protobuf:"bytes,1,opt,name=preset,proto3" json:"preset,omitempty"`
-	Policy          SystemRouterPolicy      `protobuf:"varint,2,opt,name=policy,proto3,enum=orq.platform.v1.SystemRouterPolicy" json:"policy,omitempty"`
-	Profile         SmartRouterProfile      `protobuf:"varint,3,opt,name=profile,proto3,enum=orq.platform.v1.SmartRouterProfile" json:"profile,omitempty"` // complexity only
-	Bands           []*SmartRouterBand      `protobuf:"bytes,4,rep,name=bands,proto3" json:"bands,omitempty"`                                              // complexity only, reuse existing message, hard → medium → easy, empty bands dropped
-	SelectedModel   string                  `protobuf:"bytes,5,opt,name=selected_model,json=selectedModel,proto3" json:"selected_model,omitempty"`         // frontier only
-	Fallbacks       []*SmartRouterBandModel `protobuf:"bytes,6,rep,name=fallbacks,proto3" json:"fallbacks,omitempty"`                                      // frontier only: next two frontier models at or above the bar
-	PoolStatus      SystemRouterPoolStatus  `protobuf:"varint,7,opt,name=pool_status,json=poolStatus,proto3,enum=orq.platform.v1.SystemRouterPoolStatus" json:"pool_status,omitempty"`
-	RelaxedTierRule bool                    `protobuf:"varint,8,opt,name=relaxed_tier_rule,json=relaxedTierRule,proto3" json:"relaxed_tier_rule,omitempty"`
-	SourceSet       SystemRouterSourceSet   `protobuf:"varint,9,opt,name=source_set,json=sourceSet,proto3,enum=orq.platform.v1.SystemRouterSourceSet" json:"source_set,omitempty"`
-	SeatableCount   int32                   `protobuf:"varint,10,opt,name=seatable_count,json=seatableCount,proto3" json:"seatable_count,omitempty"`
-	DominatedCount  int32                   `protobuf:"varint,11,opt,name=dominated_count,json=dominatedCount,proto3" json:"dominated_count,omitempty"`
-	BelowFloorCount int32                   `protobuf:"varint,12,opt,name=below_floor_count,json=belowFloorCount,proto3" json:"below_floor_count,omitempty"`
-	MissingForFull  int32                   `protobuf:"varint,13,opt,name=missing_for_full,json=missingForFull,proto3" json:"missing_for_full,omitempty"` // max(0, 3 - distinct frontier identities), complexity only
-	Frontier        []*SmartRouterBandModel `protobuf:"bytes,14,rep,name=frontier,proto3" json:"frontier,omitempty"`                                      // index desc
-	ResolvedBar     float64                 `protobuf:"fixed64,15,opt,name=resolved_bar,json=resolvedBar,proto3" json:"resolved_bar,omitempty"`           // frontier only
-	BarUnmet        bool                    `protobuf:"varint,16,opt,name=bar_unmet,json=barUnmet,proto3" json:"bar_unmet,omitempty"`                     // frontier only: nothing callable reached resolved_bar, so selected_model is the strongest callable
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *PreviewSystemRouterPoolResponse) Reset() {
-	*x = PreviewSystemRouterPoolResponse{}
-	mi := &file_orq_platform_v1_smart_routers_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PreviewSystemRouterPoolResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PreviewSystemRouterPoolResponse) ProtoMessage() {}
-
-func (x *PreviewSystemRouterPoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_orq_platform_v1_smart_routers_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PreviewSystemRouterPoolResponse.ProtoReflect.Descriptor instead.
-func (*PreviewSystemRouterPoolResponse) Descriptor() ([]byte, []int) {
-	return file_orq_platform_v1_smart_routers_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetPreset() string {
-	if x != nil {
-		return x.Preset
-	}
-	return ""
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetPolicy() SystemRouterPolicy {
-	if x != nil {
-		return x.Policy
-	}
-	return SystemRouterPolicy_SYSTEM_ROUTER_POLICY_UNSPECIFIED
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetProfile() SmartRouterProfile {
-	if x != nil {
-		return x.Profile
-	}
-	return SmartRouterProfile_SMART_ROUTER_PROFILE_UNSPECIFIED
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetBands() []*SmartRouterBand {
-	if x != nil {
-		return x.Bands
-	}
-	return nil
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetSelectedModel() string {
-	if x != nil {
-		return x.SelectedModel
-	}
-	return ""
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetFallbacks() []*SmartRouterBandModel {
-	if x != nil {
-		return x.Fallbacks
-	}
-	return nil
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetPoolStatus() SystemRouterPoolStatus {
-	if x != nil {
-		return x.PoolStatus
-	}
-	return SystemRouterPoolStatus_SYSTEM_ROUTER_POOL_STATUS_UNSPECIFIED
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetRelaxedTierRule() bool {
-	if x != nil {
-		return x.RelaxedTierRule
-	}
-	return false
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetSourceSet() SystemRouterSourceSet {
-	if x != nil {
-		return x.SourceSet
-	}
-	return SystemRouterSourceSet_SYSTEM_ROUTER_SOURCE_SET_UNSPECIFIED
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetSeatableCount() int32 {
-	if x != nil {
-		return x.SeatableCount
-	}
-	return 0
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetDominatedCount() int32 {
-	if x != nil {
-		return x.DominatedCount
-	}
-	return 0
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetBelowFloorCount() int32 {
-	if x != nil {
-		return x.BelowFloorCount
-	}
-	return 0
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetMissingForFull() int32 {
-	if x != nil {
-		return x.MissingForFull
-	}
-	return 0
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetFrontier() []*SmartRouterBandModel {
-	if x != nil {
-		return x.Frontier
-	}
-	return nil
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetResolvedBar() float64 {
-	if x != nil {
-		return x.ResolvedBar
-	}
-	return 0
-}
-
-func (x *PreviewSystemRouterPoolResponse) GetBarUnmet() bool {
-	if x != nil {
-		return x.BarUnmet
-	}
-	return false
-}
-
 var File_orq_platform_v1_smart_routers_proto protoreflect.FileDescriptor
 
 const file_orq_platform_v1_smart_routers_proto_rawDesc = "" +
@@ -1514,48 +1153,12 @@ const file_orq_platform_v1_smart_routers_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12=\n" +
 	"\x06models\x18\x02 \x03(\v2%.orq.platform.v1.SmartRouterBandModelR\x06models\"Y\n" +
 	"\x1fPreviewSmartRouterBandsResponse\x126\n" +
-	"\x05bands\x18\x01 \x03(\v2 .orq.platform.v1.SmartRouterBandR\x05bands\"]\n" +
-	"\x1ePreviewSystemRouterPoolRequest\x12;\n" +
-	"\bmodel_id\x18\x01 \x01(\tB \xbaH\x1dr\x1b\x10\x05\x18@2\x15^orq/[a-z][a-z0-9-]*$R\amodelId\"\xbf\x06\n" +
-	"\x1fPreviewSystemRouterPoolResponse\x12\x16\n" +
-	"\x06preset\x18\x01 \x01(\tR\x06preset\x12;\n" +
-	"\x06policy\x18\x02 \x01(\x0e2#.orq.platform.v1.SystemRouterPolicyR\x06policy\x12=\n" +
-	"\aprofile\x18\x03 \x01(\x0e2#.orq.platform.v1.SmartRouterProfileR\aprofile\x126\n" +
-	"\x05bands\x18\x04 \x03(\v2 .orq.platform.v1.SmartRouterBandR\x05bands\x12%\n" +
-	"\x0eselected_model\x18\x05 \x01(\tR\rselectedModel\x12C\n" +
-	"\tfallbacks\x18\x06 \x03(\v2%.orq.platform.v1.SmartRouterBandModelR\tfallbacks\x12H\n" +
-	"\vpool_status\x18\a \x01(\x0e2'.orq.platform.v1.SystemRouterPoolStatusR\n" +
-	"poolStatus\x12*\n" +
-	"\x11relaxed_tier_rule\x18\b \x01(\bR\x0frelaxedTierRule\x12E\n" +
-	"\n" +
-	"source_set\x18\t \x01(\x0e2&.orq.platform.v1.SystemRouterSourceSetR\tsourceSet\x12%\n" +
-	"\x0eseatable_count\x18\n" +
-	" \x01(\x05R\rseatableCount\x12'\n" +
-	"\x0fdominated_count\x18\v \x01(\x05R\x0edominatedCount\x12*\n" +
-	"\x11below_floor_count\x18\f \x01(\x05R\x0fbelowFloorCount\x12(\n" +
-	"\x10missing_for_full\x18\r \x01(\x05R\x0emissingForFull\x12A\n" +
-	"\bfrontier\x18\x0e \x03(\v2%.orq.platform.v1.SmartRouterBandModelR\bfrontier\x12!\n" +
-	"\fresolved_bar\x18\x0f \x01(\x01R\vresolvedBar\x12\x1b\n" +
-	"\tbar_unmet\x18\x10 \x01(\bR\bbarUnmet*\x9e\x01\n" +
+	"\x05bands\x18\x01 \x03(\v2 .orq.platform.v1.SmartRouterBandR\x05bands*\x9e\x01\n" +
 	"\x12SmartRouterProfile\x12$\n" +
 	" SMART_ROUTER_PROFILE_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cSMART_ROUTER_PROFILE_QUALITY\x10\x01\x12!\n" +
 	"\x1dSMART_ROUTER_PROFILE_BALANCED\x10\x02\x12\x1d\n" +
-	"\x19SMART_ROUTER_PROFILE_COST\x10\x03*\x82\x01\n" +
-	"\x12SystemRouterPolicy\x12$\n" +
-	" SYSTEM_ROUTER_POLICY_UNSPECIFIED\x10\x00\x12#\n" +
-	"\x1fSYSTEM_ROUTER_POLICY_COMPLEXITY\x10\x01\x12!\n" +
-	"\x1dSYSTEM_ROUTER_POLICY_FRONTIER\x10\x02*\xda\x01\n" +
-	"\x16SystemRouterPoolStatus\x12)\n" +
-	"%SYSTEM_ROUTER_POOL_STATUS_UNSPECIFIED\x10\x00\x12\"\n" +
-	"\x1eSYSTEM_ROUTER_POOL_STATUS_FULL\x10\x01\x12&\n" +
-	"\"SYSTEM_ROUTER_POOL_STATUS_TWO_BAND\x10\x02\x12$\n" +
-	" SYSTEM_ROUTER_POOL_STATUS_SINGLE\x10\x03\x12#\n" +
-	"\x1fSYSTEM_ROUTER_POOL_STATUS_EMPTY\x10\x04*\x92\x01\n" +
-	"\x15SystemRouterSourceSet\x12(\n" +
-	"$SYSTEM_ROUTER_SOURCE_SET_UNSPECIFIED\x10\x00\x12$\n" +
-	" SYSTEM_ROUTER_SOURCE_SET_ENABLED\x10\x01\x12)\n" +
-	"%SYSTEM_ROUTER_SOURCE_SET_ALL_CALLABLE\x10\x022\x96\x1d\n" +
+	"\x19SMART_ROUTER_PROFILE_COST\x10\x032\xfc\x1b\n" +
 	"\x13SmartRoutersService\x12\xcf\x04\n" +
 	"\x11CreateSmartRouter\x12).orq.platform.v1.CreateSmartRouterRequest\x1a*.orq.platform.v1.CreateSmartRouterResponse\"\xe2\x03\xbaG\xa7\x03\n" +
 	"\rSmart Routers\x12\x15Create a Smart Router\x1a\xc3\x01Creates a Smart Router in the current workspace from 2 to 50 distinct eligible models. The key must be unique in the workspace and becomes part of the model reference used in AI Gateway requests.*\x11SmartRouterCreatej#\n" +
@@ -1618,8 +1221,6 @@ const file_orq_platform_v1_smart_routers_proto_rawDesc = "" +
 	"AI Gateway\x8a\xb5\x18\x17\n" +
 	"\x13smart-router.delete\x10\x02\x82\xd3\xe4\x93\x02%*#/v2/smart-routers/{smart_router_id}\x12\x97\x01\n" +
 	"\x17PreviewSmartRouterBands\x12/.orq.platform.v1.PreviewSmartRouterBandsRequest\x1a0.orq.platform.v1.PreviewSmartRouterBandsResponse\"\x19\x8a\xb5\x18\x15\n" +
-	"\x11smart-router.view\x10\x02\x12\x97\x01\n" +
-	"\x17PreviewSystemRouterPool\x12/.orq.platform.v1.PreviewSystemRouterPoolRequest\x1a0.orq.platform.v1.PreviewSystemRouterPoolResponse\"\x19\x8a\xb5\x18\x15\n" +
 	"\x11smart-router.view\x10\x02B\x94\x03\xbaG\xb8\x01:\xb5\x01\n" +
 	"\rSmart Routers\x12\xa3\x01Create and manage workspace Smart Routers. A Smart Router selects a model from an eligible pool for each request according to a quality, balanced, or cost profile.\n" +
 	"\x13com.orq.platform.v1B\x11SmartRoutersProtoP\x01ZPgithub.com/orq-ai/terraform-provider-orq/internal/gen/orq/platform/v1;platformv1\xa2\x02\x03OPX\xaa\x02\x0fOrq.Platform.V1\xca\x02\x0fOrq\\Platform\\V1\xe2\x02\x1bOrq\\Platform\\V1\\GPBMetadata\xea\x02\x11Orq::Platform::V1b\x06proto3"
@@ -1636,80 +1237,66 @@ func file_orq_platform_v1_smart_routers_proto_rawDescGZIP() []byte {
 	return file_orq_platform_v1_smart_routers_proto_rawDescData
 }
 
-var file_orq_platform_v1_smart_routers_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_orq_platform_v1_smart_routers_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_orq_platform_v1_smart_routers_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_orq_platform_v1_smart_routers_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_orq_platform_v1_smart_routers_proto_goTypes = []any{
 	(SmartRouterProfile)(0),                 // 0: orq.platform.v1.SmartRouterProfile
-	(SystemRouterPolicy)(0),                 // 1: orq.platform.v1.SystemRouterPolicy
-	(SystemRouterPoolStatus)(0),             // 2: orq.platform.v1.SystemRouterPoolStatus
-	(SystemRouterSourceSet)(0),              // 3: orq.platform.v1.SystemRouterSourceSet
-	(*SmartRouterSessionAffinity)(nil),      // 4: orq.platform.v1.SmartRouterSessionAffinity
-	(*SmartRouter)(nil),                     // 5: orq.platform.v1.SmartRouter
-	(*CreateSmartRouterRequest)(nil),        // 6: orq.platform.v1.CreateSmartRouterRequest
-	(*CreateSmartRouterResponse)(nil),       // 7: orq.platform.v1.CreateSmartRouterResponse
-	(*GetSmartRouterRequest)(nil),           // 8: orq.platform.v1.GetSmartRouterRequest
-	(*GetSmartRouterResponse)(nil),          // 9: orq.platform.v1.GetSmartRouterResponse
-	(*ListSmartRoutersRequest)(nil),         // 10: orq.platform.v1.ListSmartRoutersRequest
-	(*ListSmartRoutersResponse)(nil),        // 11: orq.platform.v1.ListSmartRoutersResponse
-	(*UpdateSmartRouterRequest)(nil),        // 12: orq.platform.v1.UpdateSmartRouterRequest
-	(*UpdateSmartRouterResponse)(nil),       // 13: orq.platform.v1.UpdateSmartRouterResponse
-	(*SetSmartRouterEnabledRequest)(nil),    // 14: orq.platform.v1.SetSmartRouterEnabledRequest
-	(*SetSmartRouterEnabledResponse)(nil),   // 15: orq.platform.v1.SetSmartRouterEnabledResponse
-	(*DeleteSmartRouterRequest)(nil),        // 16: orq.platform.v1.DeleteSmartRouterRequest
-	(*DeleteSmartRouterResponse)(nil),       // 17: orq.platform.v1.DeleteSmartRouterResponse
-	(*PreviewSmartRouterBandsRequest)(nil),  // 18: orq.platform.v1.PreviewSmartRouterBandsRequest
-	(*SmartRouterBandModel)(nil),            // 19: orq.platform.v1.SmartRouterBandModel
-	(*SmartRouterBand)(nil),                 // 20: orq.platform.v1.SmartRouterBand
-	(*PreviewSmartRouterBandsResponse)(nil), // 21: orq.platform.v1.PreviewSmartRouterBandsResponse
-	(*PreviewSystemRouterPoolRequest)(nil),  // 22: orq.platform.v1.PreviewSystemRouterPoolRequest
-	(*PreviewSystemRouterPoolResponse)(nil), // 23: orq.platform.v1.PreviewSystemRouterPoolResponse
-	(*timestamppb.Timestamp)(nil),           // 24: google.protobuf.Timestamp
+	(*SmartRouterSessionAffinity)(nil),      // 1: orq.platform.v1.SmartRouterSessionAffinity
+	(*SmartRouter)(nil),                     // 2: orq.platform.v1.SmartRouter
+	(*CreateSmartRouterRequest)(nil),        // 3: orq.platform.v1.CreateSmartRouterRequest
+	(*CreateSmartRouterResponse)(nil),       // 4: orq.platform.v1.CreateSmartRouterResponse
+	(*GetSmartRouterRequest)(nil),           // 5: orq.platform.v1.GetSmartRouterRequest
+	(*GetSmartRouterResponse)(nil),          // 6: orq.platform.v1.GetSmartRouterResponse
+	(*ListSmartRoutersRequest)(nil),         // 7: orq.platform.v1.ListSmartRoutersRequest
+	(*ListSmartRoutersResponse)(nil),        // 8: orq.platform.v1.ListSmartRoutersResponse
+	(*UpdateSmartRouterRequest)(nil),        // 9: orq.platform.v1.UpdateSmartRouterRequest
+	(*UpdateSmartRouterResponse)(nil),       // 10: orq.platform.v1.UpdateSmartRouterResponse
+	(*SetSmartRouterEnabledRequest)(nil),    // 11: orq.platform.v1.SetSmartRouterEnabledRequest
+	(*SetSmartRouterEnabledResponse)(nil),   // 12: orq.platform.v1.SetSmartRouterEnabledResponse
+	(*DeleteSmartRouterRequest)(nil),        // 13: orq.platform.v1.DeleteSmartRouterRequest
+	(*DeleteSmartRouterResponse)(nil),       // 14: orq.platform.v1.DeleteSmartRouterResponse
+	(*PreviewSmartRouterBandsRequest)(nil),  // 15: orq.platform.v1.PreviewSmartRouterBandsRequest
+	(*SmartRouterBandModel)(nil),            // 16: orq.platform.v1.SmartRouterBandModel
+	(*SmartRouterBand)(nil),                 // 17: orq.platform.v1.SmartRouterBand
+	(*PreviewSmartRouterBandsResponse)(nil), // 18: orq.platform.v1.PreviewSmartRouterBandsResponse
+	(*timestamppb.Timestamp)(nil),           // 19: google.protobuf.Timestamp
 }
 var file_orq_platform_v1_smart_routers_proto_depIdxs = []int32{
 	0,  // 0: orq.platform.v1.SmartRouter.profile:type_name -> orq.platform.v1.SmartRouterProfile
-	24, // 1: orq.platform.v1.SmartRouter.created_at:type_name -> google.protobuf.Timestamp
-	24, // 2: orq.platform.v1.SmartRouter.updated_at:type_name -> google.protobuf.Timestamp
-	4,  // 3: orq.platform.v1.SmartRouter.session_affinity:type_name -> orq.platform.v1.SmartRouterSessionAffinity
+	19, // 1: orq.platform.v1.SmartRouter.created_at:type_name -> google.protobuf.Timestamp
+	19, // 2: orq.platform.v1.SmartRouter.updated_at:type_name -> google.protobuf.Timestamp
+	1,  // 3: orq.platform.v1.SmartRouter.session_affinity:type_name -> orq.platform.v1.SmartRouterSessionAffinity
 	0,  // 4: orq.platform.v1.CreateSmartRouterRequest.profile:type_name -> orq.platform.v1.SmartRouterProfile
-	4,  // 5: orq.platform.v1.CreateSmartRouterRequest.session_affinity:type_name -> orq.platform.v1.SmartRouterSessionAffinity
-	5,  // 6: orq.platform.v1.CreateSmartRouterResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
-	5,  // 7: orq.platform.v1.GetSmartRouterResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
+	1,  // 5: orq.platform.v1.CreateSmartRouterRequest.session_affinity:type_name -> orq.platform.v1.SmartRouterSessionAffinity
+	2,  // 6: orq.platform.v1.CreateSmartRouterResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
+	2,  // 7: orq.platform.v1.GetSmartRouterResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
 	0,  // 8: orq.platform.v1.ListSmartRoutersRequest.profile:type_name -> orq.platform.v1.SmartRouterProfile
-	5,  // 9: orq.platform.v1.ListSmartRoutersResponse.data:type_name -> orq.platform.v1.SmartRouter
+	2,  // 9: orq.platform.v1.ListSmartRoutersResponse.data:type_name -> orq.platform.v1.SmartRouter
 	0,  // 10: orq.platform.v1.UpdateSmartRouterRequest.profile:type_name -> orq.platform.v1.SmartRouterProfile
-	4,  // 11: orq.platform.v1.UpdateSmartRouterRequest.session_affinity:type_name -> orq.platform.v1.SmartRouterSessionAffinity
-	5,  // 12: orq.platform.v1.UpdateSmartRouterResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
-	5,  // 13: orq.platform.v1.SetSmartRouterEnabledResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
-	19, // 14: orq.platform.v1.SmartRouterBand.models:type_name -> orq.platform.v1.SmartRouterBandModel
-	20, // 15: orq.platform.v1.PreviewSmartRouterBandsResponse.bands:type_name -> orq.platform.v1.SmartRouterBand
-	1,  // 16: orq.platform.v1.PreviewSystemRouterPoolResponse.policy:type_name -> orq.platform.v1.SystemRouterPolicy
-	0,  // 17: orq.platform.v1.PreviewSystemRouterPoolResponse.profile:type_name -> orq.platform.v1.SmartRouterProfile
-	20, // 18: orq.platform.v1.PreviewSystemRouterPoolResponse.bands:type_name -> orq.platform.v1.SmartRouterBand
-	19, // 19: orq.platform.v1.PreviewSystemRouterPoolResponse.fallbacks:type_name -> orq.platform.v1.SmartRouterBandModel
-	2,  // 20: orq.platform.v1.PreviewSystemRouterPoolResponse.pool_status:type_name -> orq.platform.v1.SystemRouterPoolStatus
-	3,  // 21: orq.platform.v1.PreviewSystemRouterPoolResponse.source_set:type_name -> orq.platform.v1.SystemRouterSourceSet
-	19, // 22: orq.platform.v1.PreviewSystemRouterPoolResponse.frontier:type_name -> orq.platform.v1.SmartRouterBandModel
-	6,  // 23: orq.platform.v1.SmartRoutersService.CreateSmartRouter:input_type -> orq.platform.v1.CreateSmartRouterRequest
-	8,  // 24: orq.platform.v1.SmartRoutersService.GetSmartRouter:input_type -> orq.platform.v1.GetSmartRouterRequest
-	10, // 25: orq.platform.v1.SmartRoutersService.ListSmartRouters:input_type -> orq.platform.v1.ListSmartRoutersRequest
-	12, // 26: orq.platform.v1.SmartRoutersService.UpdateSmartRouter:input_type -> orq.platform.v1.UpdateSmartRouterRequest
-	14, // 27: orq.platform.v1.SmartRoutersService.SetSmartRouterEnabled:input_type -> orq.platform.v1.SetSmartRouterEnabledRequest
-	16, // 28: orq.platform.v1.SmartRoutersService.DeleteSmartRouter:input_type -> orq.platform.v1.DeleteSmartRouterRequest
-	18, // 29: orq.platform.v1.SmartRoutersService.PreviewSmartRouterBands:input_type -> orq.platform.v1.PreviewSmartRouterBandsRequest
-	22, // 30: orq.platform.v1.SmartRoutersService.PreviewSystemRouterPool:input_type -> orq.platform.v1.PreviewSystemRouterPoolRequest
-	7,  // 31: orq.platform.v1.SmartRoutersService.CreateSmartRouter:output_type -> orq.platform.v1.CreateSmartRouterResponse
-	9,  // 32: orq.platform.v1.SmartRoutersService.GetSmartRouter:output_type -> orq.platform.v1.GetSmartRouterResponse
-	11, // 33: orq.platform.v1.SmartRoutersService.ListSmartRouters:output_type -> orq.platform.v1.ListSmartRoutersResponse
-	13, // 34: orq.platform.v1.SmartRoutersService.UpdateSmartRouter:output_type -> orq.platform.v1.UpdateSmartRouterResponse
-	15, // 35: orq.platform.v1.SmartRoutersService.SetSmartRouterEnabled:output_type -> orq.platform.v1.SetSmartRouterEnabledResponse
-	17, // 36: orq.platform.v1.SmartRoutersService.DeleteSmartRouter:output_type -> orq.platform.v1.DeleteSmartRouterResponse
-	21, // 37: orq.platform.v1.SmartRoutersService.PreviewSmartRouterBands:output_type -> orq.platform.v1.PreviewSmartRouterBandsResponse
-	23, // 38: orq.platform.v1.SmartRoutersService.PreviewSystemRouterPool:output_type -> orq.platform.v1.PreviewSystemRouterPoolResponse
-	31, // [31:39] is the sub-list for method output_type
-	23, // [23:31] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	1,  // 11: orq.platform.v1.UpdateSmartRouterRequest.session_affinity:type_name -> orq.platform.v1.SmartRouterSessionAffinity
+	2,  // 12: orq.platform.v1.UpdateSmartRouterResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
+	2,  // 13: orq.platform.v1.SetSmartRouterEnabledResponse.smart_router:type_name -> orq.platform.v1.SmartRouter
+	16, // 14: orq.platform.v1.SmartRouterBand.models:type_name -> orq.platform.v1.SmartRouterBandModel
+	17, // 15: orq.platform.v1.PreviewSmartRouterBandsResponse.bands:type_name -> orq.platform.v1.SmartRouterBand
+	3,  // 16: orq.platform.v1.SmartRoutersService.CreateSmartRouter:input_type -> orq.platform.v1.CreateSmartRouterRequest
+	5,  // 17: orq.platform.v1.SmartRoutersService.GetSmartRouter:input_type -> orq.platform.v1.GetSmartRouterRequest
+	7,  // 18: orq.platform.v1.SmartRoutersService.ListSmartRouters:input_type -> orq.platform.v1.ListSmartRoutersRequest
+	9,  // 19: orq.platform.v1.SmartRoutersService.UpdateSmartRouter:input_type -> orq.platform.v1.UpdateSmartRouterRequest
+	11, // 20: orq.platform.v1.SmartRoutersService.SetSmartRouterEnabled:input_type -> orq.platform.v1.SetSmartRouterEnabledRequest
+	13, // 21: orq.platform.v1.SmartRoutersService.DeleteSmartRouter:input_type -> orq.platform.v1.DeleteSmartRouterRequest
+	15, // 22: orq.platform.v1.SmartRoutersService.PreviewSmartRouterBands:input_type -> orq.platform.v1.PreviewSmartRouterBandsRequest
+	4,  // 23: orq.platform.v1.SmartRoutersService.CreateSmartRouter:output_type -> orq.platform.v1.CreateSmartRouterResponse
+	6,  // 24: orq.platform.v1.SmartRoutersService.GetSmartRouter:output_type -> orq.platform.v1.GetSmartRouterResponse
+	8,  // 25: orq.platform.v1.SmartRoutersService.ListSmartRouters:output_type -> orq.platform.v1.ListSmartRoutersResponse
+	10, // 26: orq.platform.v1.SmartRoutersService.UpdateSmartRouter:output_type -> orq.platform.v1.UpdateSmartRouterResponse
+	12, // 27: orq.platform.v1.SmartRoutersService.SetSmartRouterEnabled:output_type -> orq.platform.v1.SetSmartRouterEnabledResponse
+	14, // 28: orq.platform.v1.SmartRoutersService.DeleteSmartRouter:output_type -> orq.platform.v1.DeleteSmartRouterResponse
+	18, // 29: orq.platform.v1.SmartRoutersService.PreviewSmartRouterBands:output_type -> orq.platform.v1.PreviewSmartRouterBandsResponse
+	23, // [23:30] is the sub-list for method output_type
+	16, // [16:23] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_orq_platform_v1_smart_routers_proto_init() }
@@ -1725,8 +1312,8 @@ func file_orq_platform_v1_smart_routers_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_orq_platform_v1_smart_routers_proto_rawDesc), len(file_orq_platform_v1_smart_routers_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   20,
+			NumEnums:      1,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

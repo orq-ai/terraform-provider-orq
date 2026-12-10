@@ -44,6 +44,7 @@ type modelResourceModel struct {
 	ID          types.String `tfsdk:"id"`
 	DisplayName types.String `tfsdk:"display_name"`
 	ModelID     types.String `tfsdk:"model_id"`
+	RefID       types.String `tfsdk:"ref_id"`
 	ModelType   types.String `tfsdk:"model_type"`
 	Region      types.String `tfsdk:"region"`
 	BaseURL     types.String `tfsdk:"base_url"`
@@ -107,6 +108,13 @@ func (r *modelResource) Schema(_ context.Context, _ resource.SchemaRequest, resp
 				MarkdownDescription: "The upstream model identifier passed to the provider endpoint " +
 					"(e.g. `liquid/lfm2.5-1.2b`). Mutable in place (the update endpoint re-probes on change).",
 				Validators: []validator.String{stringvalidator.LengthAtLeast(1)},
+			},
+			"ref_id": schema.StringAttribute{
+				Computed: true,
+				MarkdownDescription: "Reference the gateway accepts for this model in requests " +
+					"(`workspace@openailike/slug`). orq derives the slug when the model is created and never " +
+					"changes it, so it is not `model_id`. Use this as the `model_id` of `orq_workspace_model`.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseNonNullStateForUnknown()},
 			},
 			"model_type": schema.StringAttribute{
 				Required: true,
@@ -257,7 +265,10 @@ func (r *modelResource) Configure(_ context.Context, req resource.ConfigureReque
 func (r *modelResource) apply(m *client.Model, data *modelResourceModel, preservePlannedCosts bool) {
 	data.ID = types.StringValue(m.ID)
 	data.DisplayName = types.StringValue(m.DisplayName)
-	data.ModelID = types.StringValue(m.ModelID)
+	// model_id is what the endpoint receives. The document's own model_id is
+	// the slug inside ref_id, which the server takes from the display name.
+	data.ModelID = types.StringValue(m.UpstreamModelID)
+	data.RefID = types.StringValue(m.RefID)
 	data.ModelType = types.StringValue(m.ModelType)
 	// description round-trips as a top-level field; Optional+Computed absorbs an
 	// omitted config (the server elides it, reading back as "").

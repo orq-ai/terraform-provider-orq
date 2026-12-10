@@ -13,7 +13,7 @@ option (openapi.v3.document) = {
   tags: [
     {
       name: "Budgets"
-      description: "Budgets govern spend, token usage, and request rate across workspace, project, identity, API key, provider, model, factory, and category-default scopes. Category defaults provide a separate allowance for each entity; an active individual budget replaces its category default. Every applicable budget is enforced, and the most restrictive limit applies per dimension."
+      description: "Budgets govern spend, token usage, and request rate across six scopes: workspace, project, identity, API key, provider, and model. Every applicable budget is enforced, and the most restrictive limit applies per dimension."
     }
   ]
 };
@@ -30,7 +30,7 @@ service BudgetsService {
     };
     option (openapi.v3.operation) = {
       summary: "Create a new budget"
-      description: "Creates a new budget in the workspace. Exactly one scope variant must be set (workspace / project / identity / api_key / provider / model / factory_scope / category). A category default applies independently to every entity of that category, including future entities; active individual budgets override the default. Category defaults do not support the one-time period. At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
+      description: "Creates a new budget in the workspace. Exactly one scope variant must be set (workspace / project / identity / api_key / provider / model). At least one of `limits.amount`, `limits.token_limit`, or `rate_limit.requests_per_minute` MUST be provided. Uniqueness is enforced across (workspace_id, scope_kind, scope_target_id). Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
       operation_id: "BudgetCreate"
       tags: ["Budgets"]
       specification_extension: [
@@ -56,8 +56,7 @@ service BudgetsService {
         },
         {
           name: "x-code-samples"
-          value: {
-            yaml:
+          value: {yaml:
               "- lang: curl\n"
               "  label: \"cURL\"\n"
               "  source: |\n"
@@ -68,15 +67,11 @@ service BudgetsService {
               "        \"scope\": { \"workspace\": {} },\n"
               "        \"limits\": { \"period\": \"BUDGET_PERIOD_MONTHLY\", \"amount\": 1000 }\n"
               "      }'\n"
-              "- lang: python\n"
-              "  label: \"Python\"\n"
-              "  source: |\n"
-              "    orq.budgets.create(scope={\"workspace\": {}}, limits={\"period\": \"BUDGET_PERIOD_MONTHLY\", \"amount\": 1000})\n"
               "- lang: typescript\n"
               "  label: \"Node.js\"\n"
               "  source: |\n"
               "    await orq.budgets.create({ scope: { workspace: {} }, limits: { period: \"BUDGET_PERIOD_MONTHLY\", amount: 1000 } });\n"
-          }
+}
         }
       ]
     };
@@ -113,24 +108,6 @@ service BudgetsService {
         {
           name: "x-cli-help-section"
           value: {yaml: "AI Gateway"}
-        },
-        {
-          name: "x-code-samples"
-          value: {yaml:
-              "- lang: curl\n"
-              "  label: \"cURL\"\n"
-              "  source: |\n"
-              "    curl --get 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n"
-              "      --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-              "- lang: python\n"
-              "  label: \"Python\"\n"
-              "  source: |\n"
-              "    orq.budgets.get(budget_id=\"<budget_id>\")\n"
-              "- lang: typescript\n"
-              "  label: \"Node.js\"\n"
-              "  source: |\n"
-              "    await orq.budgets.get({ budgetId: \"<budget_id>\" });\n"
-}
         }
       ]
     };
@@ -167,24 +144,6 @@ service BudgetsService {
         {
           name: "x-cli-help-section"
           value: {yaml: "AI Gateway"}
-        },
-        {
-          name: "x-code-samples"
-          value: {yaml:
-              "- lang: curl\n"
-              "  label: \"cURL\"\n"
-              "  source: |\n"
-              "    curl --get 'https://my.orq.ai/v2/budgets' \\\n"
-              "      --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-              "- lang: python\n"
-              "  label: \"Python\"\n"
-              "  source: |\n"
-              "    orq.budgets.list()\n"
-              "- lang: typescript\n"
-              "  label: \"Node.js\"\n"
-              "  source: |\n"
-              "    await orq.budgets.list();\n"
-}
         }
       ]
     };
@@ -224,26 +183,6 @@ service BudgetsService {
         {
           name: "x-cli-help-section"
           value: {yaml: "AI Gateway"}
-        },
-        {
-          name: "x-code-samples"
-          value: {yaml:
-              "- lang: curl\n"
-              "  label: \"cURL\"\n"
-              "  source: |\n"
-              "    curl -X PATCH 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n"
-              "      --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n"
-              "      --header 'Content-Type: application/json' \\\n"
-              "      --data '{ \"is_active\": false }'\n"
-              "- lang: python\n"
-              "  label: \"Python\"\n"
-              "  source: |\n"
-              "    orq.budgets.update(budget_id=\"<budget_id>\", is_active=False)\n"
-              "- lang: typescript\n"
-              "  label: \"Node.js\"\n"
-              "  source: |\n"
-              "    await orq.budgets.update({ budgetId: \"<budget_id>\", updateBudgetRequest: { isActive: false } });\n"
-}
         }
       ]
     };
@@ -280,24 +219,6 @@ service BudgetsService {
         {
           name: "x-cli-help-section"
           value: {yaml: "AI Gateway"}
-        },
-        {
-          name: "x-code-samples"
-          value: {yaml:
-              "- lang: curl\n"
-              "  label: \"cURL\"\n"
-              "  source: |\n"
-              "    curl -X DELETE 'https://my.orq.ai/v2/budgets/<budget_id>' \\\n"
-              "      --header \"Authorization: Bearer $ORQ_API_KEY\"\n"
-              "- lang: python\n"
-              "  label: \"Python\"\n"
-              "  source: |\n"
-              "    orq.budgets.delete(budget_id=\"<budget_id>\")\n"
-              "- lang: typescript\n"
-              "  label: \"Node.js\"\n"
-              "  source: |\n"
-              "    await orq.budgets.delete({ budgetId: \"<budget_id>\" });\n"
-}
         }
       ]
     };
@@ -314,7 +235,7 @@ service BudgetsService {
     };
     option (openapi.v3.operation) = {
       summary: "Reset budget consumption"
-      description: "Clears the current-period cost, token, and request counters for the budget. For a category default, omit scope_target_id to reset every entity, or supply it to reset only that entity. The budget configuration is preserved. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
+      description: "Clears the current-period cost, token, and request counters for the budget. The budget record itself is preserved. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
       operation_id: "BudgetResetConsumption"
       tags: ["Budgets"]
       specification_extension: [
@@ -337,26 +258,6 @@ service BudgetsService {
         {
           name: "x-cli-help-section"
           value: {yaml: "AI Gateway"}
-        },
-        {
-          name: "x-code-samples"
-          value: {yaml:
-              "- lang: curl\n"
-              "  label: \"cURL\"\n"
-              "  source: |\n"
-              "    curl -X POST 'https://my.orq.ai/v2/budgets/<budget_id>/reset-consumption' \\\n"
-              "      --header \"Authorization: Bearer $ORQ_API_KEY\" \\\n"
-              "      --header 'Content-Type: application/json' \\\n"
-              "      --data '{ \"scope_target_id\": \"<api_key_id>\" }'\n"
-              "- lang: python\n"
-              "  label: \"Python\"\n"
-              "  source: |\n"
-              "    orq.budgets.reset_consumption(budget_id=\"<budget_id>\", scope_target_id=\"<api_key_id>\")\n"
-              "- lang: typescript\n"
-              "  label: \"Node.js\"\n"
-              "  source: |\n"
-              "    await orq.budgets.resetConsumption({ budgetId: \"<budget_id>\", resetBudgetConsumptionRequest: { scopeTargetId: \"<api_key_id>\" } });\n"
-}
         }
       ]
     };
@@ -370,12 +271,9 @@ service BudgetsService {
     option (google.api.http) = {get: "/v2/budgets/{budget_id}/consumption"};
     option (openapi.v3.operation) = {
       summary: "Get current-period consumption"
-      description: "Returns the latest available current-period cost, token, and per-minute request consumption used for budget enforcement. For category defaults, scope_target_id is required and selects one entity; no aggregate allowance is returned. These values are not an exact billing ledger. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
+      description: "Returns the latest available current-period cost, token, and per-minute request consumption used for budget enforcement. These values are not an exact billing ledger. Requires a Management Key with the Budgets permission; project-scoped API keys cannot manage budgets."
       operation_id: "BudgetGetConsumption"
-      tags: [
-        "Budgets",
-        "private"
-      ]
+      tags: ["Budgets", "private"]
       specification_extension: [
         {
           name: "x-speakeasy-group"
@@ -384,40 +282,6 @@ service BudgetsService {
         {
           name: "x-speakeasy-name-override"
           value: {yaml: "getConsumption"}
-        },
-        {
-          name: "x-speakeasy-ignore"
-          value: {yaml: "true"}
-        }
-      ]
-    };
-  }
-
-  rpc BatchGetBudgetConsumption(BatchGetBudgetConsumptionRequest) returns (BatchGetBudgetConsumptionResponse) {
-    option (orq.authz.v1.authz) = {
-      verb: "budget.view"
-      scope: AUTHZ_SCOPE_WORKSPACE
-    };
-    option (google.api.http) = {
-      post: "/v2/budgets/{budget_id}/consumption/batch"
-      body: "*"
-    };
-    option (openapi.v3.operation) = {
-      summary: "Get current-period consumption for several entities of a budget profile"
-      description: "Returns the current-period cost, token, and per-minute request consumption of each requested entity of a category default, in request order. These values are not an exact billing ledger."
-      operation_id: "BudgetBatchGetConsumption"
-      tags: [
-        "Budgets",
-        "private"
-      ]
-      specification_extension: [
-        {
-          name: "x-speakeasy-group"
-          value: {yaml: "budgets"}
-        },
-        {
-          name: "x-speakeasy-name-override"
-          value: {yaml: "batchGetConsumption"}
         },
         {
           name: "x-speakeasy-ignore"
@@ -443,10 +307,7 @@ service BudgetsService {
       summary: "Check budget enforcement"
       description: "Internal endpoint used by the gateway to resolve applicable budgets and check enforcement gates for a request. Authenticated with an internal service token; external API keys are rejected. Returns allowed/rejected status with dimension info for rate-limit headers."
       operation_id: "BudgetCheck"
-      tags: [
-        "Budgets",
-        "private"
-      ]
+      tags: ["Budgets", "private"]
       specification_extension: [
         {
           name: "x-speakeasy-group"
@@ -577,11 +438,11 @@ message BudgetUsage {
 }
 
 // BudgetScope is a closed oneof. Exactly one variant must be set. The
-// eight variants mirror the BudgetScopeKind filter enum. A request that
+// six variants mirror the BudgetScopeKind filter enum. A request that
 // matches several budgets is checked against every one of them.
 message BudgetScope {
   option (openapi.v3.schema) = {
-    description: "Closed oneof of workspace, project, identity, api_key, provider, model, agent_deployment, factory_scope, or category. Exactly one variant must be set."
+    description: "Closed oneof of workspace, project, identity, api_key, provider, or model. Exactly one variant must be set."
   };
   oneof kind {
     WorkspaceBudgetScope workspace = 1;
@@ -590,9 +451,6 @@ message BudgetScope {
     ApiKeyBudgetScope api_key = 4;
     ProviderBudgetScope provider = 5;
     ModelBudgetScope model = 6;
-    AgentDeploymentBudgetScope agent_deployment = 8;
-    FactoryBudgetScope factory_scope = 9;
-    CategoryBudgetScope category = 10;
   }
   reserved 7;
   reserved "factory";
@@ -601,25 +459,14 @@ message BudgetScope {
 // BudgetMatch carries the CEL expression that decides whether a budget
 // applies to a request. An empty expression always matches.
 message BudgetMatch {
-  option (openapi.v3.schema) = {description: "CEL expression that decides whether a budget applies to a request. Available variables: `model`, `provider`, `model_id`, `api_key`, `identity`, `project`, `metadata` (map), `headers` (map, lowercase keys). Required unless the budget is created from a `scope`, and rejected on update when left empty. A workspace-wide budget stores an empty expression, which matches every request in the workspace. Expressions are syntax-validated at write time."};
+  option (openapi.v3.schema) = {
+    description: "CEL expression that decides whether a budget applies to a request. Available variables: `model`, `provider`, `model_id`, `api_key`, `identity`, `project`, `metadata` (map), `headers` (map, lowercase keys). Required unless the budget is created from a `scope`, and rejected on update when left empty. A workspace-wide budget stores an empty expression, which matches every request in the workspace. Expressions are syntax-validated at write time."
+  };
   string cel = 1 [(buf.validate.field).string.max_len = 2048];
 }
 
 // Workspace-wide ceiling. The implicit target is the caller's workspace.
 message WorkspaceBudgetScope {}
-
-// A separate allowance per entity; an active individual budget takes precedence.
-message CategoryBudgetScope {
-  BudgetScopeKind category = 1 [(buf.validate.field).enum = {
-    in: [
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
-  }];
-}
 
 // Per-project cap.
 message ProjectBudgetScope {
@@ -653,19 +500,6 @@ message ModelBudgetScope {
   };
 
   string model_id = 1 [(buf.validate.field).string.min_len = 1];
-}
-
-message AgentDeploymentBudgetScope {
-  string deployment_id = 1 [(buf.validate.field).string.min_len = 1];
-}
-
-// Per-factory cap. Matches requests from the factory's work units.
-message FactoryBudgetScope {
-  option (openapi.v3.schema) = {
-    required: ["factory_id"]
-  };
-
-  string factory_id = 1 [(buf.validate.field).string.min_len = 1];
 }
 
 // BudgetLimits is the per-period spend and token ceiling. At least one
@@ -709,9 +543,6 @@ enum BudgetScopeKind {
   BUDGET_SCOPE_KIND_API_KEY = 4;
   BUDGET_SCOPE_KIND_PROVIDER = 5;
   BUDGET_SCOPE_KIND_MODEL = 6;
-  BUDGET_SCOPE_KIND_AGENT_DEPLOYMENT = 8;
-  BUDGET_SCOPE_KIND_FACTORY_SCOPE = 9;
-  BUDGET_SCOPE_KIND_CATEGORY = 10;
   reserved 7;
   reserved "BUDGET_SCOPE_KIND_FACTORY";
 }
@@ -730,7 +561,7 @@ enum BudgetSortField {
 
 message CreateBudgetRequest {
   // Structured scope. Mutually exclusive with `match`: provide a scope
-  // for the canonical kinds (the server derives the matching CEL),
+  // for the six canonical kinds (the server derives the matching CEL),
   // or provide `match` for a dynamic budget. Exactly one of the two
   // must be set.
   BudgetScope scope = 1;
@@ -818,9 +649,6 @@ message ListBudgetsRequest {
 
   // Field used to order the list. Unset orders by most-recently-updated.
   BudgetSortField sort_by = 9;
-
-  // True lists budget profiles, false lists individual/workspace/custom budgets.
-  optional bool is_profile = 10;
 }
 
 message ListBudgetsResponse {
@@ -894,20 +722,17 @@ message DeleteBudgetResponse {}
 message ResetBudgetConsumptionRequest {
   // Budget id whose current-period counters should be cleared.
   string budget_id = 1 [(buf.validate.field).string.min_len = 1];
-  // Category entity target; omit on reset to reset every entity.
-  optional string scope_target_id = 2 [(buf.validate.field).string.min_len = 1];
 }
 
 message ResetBudgetConsumptionResponse {
-  // Budget after reset; category-wide resets advance its internal counter generation.
+  // Budget after reset. The record itself is unchanged; only counters
+  // were cleared.
   Budget budget = 1;
 }
 
 message GetBudgetConsumptionRequest {
   // Budget id whose counters should be returned.
   string budget_id = 1 [(buf.validate.field).string.min_len = 1];
-  // Required for category defaults; omit for individual or workspace budgets.
-  optional string scope_target_id = 2 [(buf.validate.field).string.min_len = 1];
 }
 
 message GetBudgetConsumptionResponse {
@@ -930,26 +755,6 @@ message GetBudgetConsumptionResponse {
   // Requests counted in the current 60-second window, which starts with the
   // first request.
   int32 requests_in_window = 6;
-  // The category entity whose counters are reported, when supplied.
-  optional string scope_target_id = 7;
-}
-
-message BatchGetBudgetConsumptionRequest {
-  // Category default whose entities' counters should be returned.
-  string budget_id = 1 [(buf.validate.field).string.min_len = 1];
-  // Entities of the category, one page at a time.
-  repeated string scope_target_ids = 2 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-    items: {
-      string: {min_len: 1}
-    }
-  }];
-}
-
-message BatchGetBudgetConsumptionResponse {
-  // One entry per requested entity, in request order.
-  repeated GetBudgetConsumptionResponse consumptions = 1;
 }
 
 message CheckBudgetsRequest {

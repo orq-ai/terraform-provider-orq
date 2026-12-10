@@ -19,9 +19,9 @@ resource "orq_smart_router" "support" {
 
   # 2 to 50 distinct models that are enabled in the workspace.
   models = [
-    "openai/gpt-4o",
-    "openai/gpt-4o-mini",
-    "anthropic/claude-sonnet-4-5",
+    "openai/gpt-5.4",
+    "openai/gpt-5.4-mini",
+    "anthropic/claude-haiku-4-5",
   ]
 
   # Optional. Removing the block turns session affinity off.
@@ -40,7 +40,7 @@ output "support_router_model" {
 resource "orq_smart_router" "minimal" {
   key     = "cheap-router"
   profile = "cost"
-  models  = ["openai/gpt-4o-mini", "openai/gpt-4.1-nano"]
+  models  = ["openai/gpt-5.4-mini", "anthropic/claude-haiku-4-5"]
   enabled = false
 }
 ```

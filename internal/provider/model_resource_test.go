@@ -44,18 +44,22 @@ func TestModelApplyPreservesSecretAndMetadata(t *testing.T) {
 	// Server projection: identity fields + the always-present input/output cost, but
 	// NO api_key and NO metadata omitempty fields (exactly what the real API returns
 	// when those capabilities are false/0).
+	// The server reports the slug ("tf model") as the document's model_id and
+	// the identifier the endpoint receives as the upstream id.
 	r.apply(&client.Model{
-		ID:          "mdl_uuid_1",
-		DisplayName: "tf model",
-		ModelID:     "liquid/lfm2.5-1.2b",
-		ModelType:   "chat",
-		Region:      "europe",
-		BaseURL:     "http://host.docker.internal:1234/v1",
-		Description: "a custom model",
-		InputCost:   f64ptr(0.5),
-		OutputCost:  f64ptr(1.5),
-		Created:     "2020-01-01T00:00:00Z",
-		Updated:     "2020-01-02T00:00:00Z",
+		ID:              "mdl_uuid_1",
+		RefID:           "acme@openailike/tf model",
+		DisplayName:     "tf model",
+		ModelID:         "tf model",
+		UpstreamModelID: "liquid/lfm2.5-1.2b",
+		ModelType:       "chat",
+		Region:          "europe",
+		BaseURL:         "http://host.docker.internal:1234/v1",
+		Description:     "a custom model",
+		InputCost:       f64ptr(0.5),
+		OutputCost:      f64ptr(1.5),
+		Created:         "2020-01-01T00:00:00Z",
+		Updated:         "2020-01-02T00:00:00Z",
 	}, m, false)
 
 	// Secret preserved (server never returns it).
@@ -85,6 +89,9 @@ func TestModelApplyPreservesSecretAndMetadata(t *testing.T) {
 	}
 	if m.ModelID.ValueString() != "liquid/lfm2.5-1.2b" || m.ModelType.ValueString() != "chat" {
 		t.Errorf("model_id/model_type not refreshed: %q %q", m.ModelID.ValueString(), m.ModelType.ValueString())
+	}
+	if m.RefID.ValueString() != "acme@openailike/tf model" {
+		t.Errorf("ref_id = %q, want the server's reference", m.RefID.ValueString())
 	}
 	if m.Region.ValueString() != "europe" || m.BaseURL.ValueString() != "http://host.docker.internal:1234/v1" {
 		t.Errorf("region/base_url not refreshed: %q %q", m.Region.ValueString(), m.BaseURL.ValueString())

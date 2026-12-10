@@ -19,9 +19,10 @@ import (
 )
 
 var (
-	_ resource.Resource                = &routingRuleResource{}
-	_ resource.ResourceWithConfigure   = &routingRuleResource{}
-	_ resource.ResourceWithImportState = &routingRuleResource{}
+	_ resource.Resource                   = &routingRuleResource{}
+	_ resource.ResourceWithConfigure      = &routingRuleResource{}
+	_ resource.ResourceWithImportState    = &routingRuleResource{}
+	_ resource.ResourceWithValidateConfig = &routingRuleResource{}
 )
 
 // NewRoutingRuleResource is the factory registered on the provider.
@@ -66,8 +67,8 @@ func (r *routingRuleResource) Metadata(_ context.Context, req resource.MetadataR
 
 func (r *routingRuleResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "A routing rule (router entity). Carries a nullable `project_id`; because the " +
-			"update API omits `project_id`, changing it forces resource replacement.",
+		MarkdownDescription: "A routing rule (router entity). orq applies every routing rule to the whole " +
+			"workspace; `project_id` is not supported.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -91,12 +92,11 @@ func (r *routingRuleResource) Schema(_ context.Context, _ resource.SchemaRequest
 			},
 			"project_id": schema.StringAttribute{
 				Optional: true,
-				MarkdownDescription: "Owning project. Omit for a workspace-global rule. Changing this " +
-					"forces replacement (the update API does not accept `project_id`).",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-				Validators: []validator.String{
-					nonEmptyStringValidator{remedy: "Omit project_id for a workspace-global rule."},
-				},
+				Computed: true,
+				MarkdownDescription: "Not supported: orq creates every routing rule workspace-wide and ignores " +
+					"a requested project, so setting this is an error. Read back from orq, and empty for a " +
+					"workspace-wide rule.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"priority": schema.Int64Attribute{
 				Optional:            true,
@@ -137,7 +137,7 @@ func (r *routingRuleResource) Schema(_ context.Context, _ resource.SchemaRequest
 							Attributes: map[string]schema.Attribute{
 								"model": schema.StringAttribute{
 									Required:            true,
-									MarkdownDescription: "Model reference, e.g. `openai/gpt-4o`.",
+									MarkdownDescription: "Model reference, e.g. `openai/gpt-5.4`.",
 									Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
 								},
 								"display_name": schema.StringAttribute{
@@ -277,10 +277,15 @@ func (m *routingRuleResourceModel) expressionCELForUpdate() *string {
 	return &empty
 }
 
+func (r *routingRuleResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "routing", req.Config)...)
+}
+
 func (r *routingRuleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan routingRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "routing", req.Config)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -288,7 +293,6 @@ func (r *routingRuleResource) Create(ctx context.Context, req resource.CreateReq
 		DisplayName:   plan.DisplayName.ValueString(),
 		Description:   strPtr(plan.Description),
 		Enabled:       boolPtr(plan.Enabled),
-		ProjectID:     strPtr(plan.ProjectID),
 		Priority:      int64Ptr(plan.Priority),
 		ExpressionCEL: plan.expressionCEL(),
 		ModelsConfig:  plan.ModelsConfig.modelsConfigInput(),
@@ -324,6 +328,7 @@ func (r *routingRuleResource) Update(ctx context.Context, req resource.UpdateReq
 	var plan routingRuleResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
+	resp.Diagnostics.Append(rejectRuleProjectID(ctx, "routing", req.Config)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}

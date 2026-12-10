@@ -3,25 +3,25 @@
 page_title: "orq_routing_rule Resource - terraform-provider-orq"
 subcategory: ""
 description: |-
-  A routing rule (router entity). Carries a nullable project_id; because the update API omits project_id, changing it forces resource replacement.
+  A routing rule (router entity). orq applies every routing rule to the whole workspace; project_id is not supported.
 ---
 
 # orq_routing_rule (Resource)
 
-A routing rule (router entity). Carries a nullable `project_id`; because the update API omits `project_id`, changing it forces resource replacement.
+A routing rule (router entity). orq applies every routing rule to the whole workspace; `project_id` is not supported.
 
 ## Example Usage
 
 ```terraform
 resource "orq_routing_rule" "fallback" {
-  display_name = "GPT-4 weighted fallback"
+  display_name = "Weighted split"
   description  = "Split traffic across two models, weighted"
   enabled      = true
   priority     = 10 # >= 0; lower numbers evaluate first
 
   # Optional CEL match expression; the rule applies only when it evaluates true.
   expression = {
-    cel = "model == \"gpt-4\""
+    cel = "model == \"openai/gpt-5.4\""
   }
 
   # Optional. Omit the whole block for a rule that only matches; removing it
@@ -29,8 +29,8 @@ resource "orq_routing_rule" "fallback" {
   models_config = {
     mode = "weighted" # fallback | latency_based | weighted | round_robin
     models = [
-      { model = "openai/gpt-4o", weight = 0.7 },
-      { model = "openai/gpt-4o-mini", weight = 0.3 },
+      { model = "openai/gpt-5.4", weight = 0.7 },
+      { model = "openai/gpt-5.4-mini", weight = 0.3 },
     ]
   }
 }
@@ -42,7 +42,7 @@ resource "orq_routing_rule" "minimal" {
 
   models_config = {
     mode   = "fallback"
-    models = [{ model = "openai/gpt-4o" }]
+    models = [{ model = "openai/gpt-5.4" }]
   }
 }
 ```
@@ -61,7 +61,7 @@ resource "orq_routing_rule" "minimal" {
 - `expression` (Attributes) Match expression. Only `cel` is writable; the server-derived `config` is not surfaced. (see [below for nested schema](#nestedatt--expression))
 - `models_config` (Attributes) Model routing configuration. Omit it entirely for a rule that only matches; removing the block from a managed rule clears it server-side. (see [below for nested schema](#nestedatt--models_config))
 - `priority` (Number) Evaluation priority (>= 0). Defaults server-side when omitted.
-- `project_id` (String) Owning project. Omit for a workspace-global rule. Changing this forces replacement (the update API does not accept `project_id`).
+- `project_id` (String) Not supported: orq creates every routing rule workspace-wide and ignores a requested project, so setting this is an error. Read back from orq, and empty for a workspace-wide rule.
 
 ### Read-Only
 
@@ -90,7 +90,7 @@ Required:
 
 Required:
 
-- `model` (String) Model reference, e.g. `openai/gpt-4o`.
+- `model` (String) Model reference, e.g. `openai/gpt-5.4`.
 
 Optional:
 

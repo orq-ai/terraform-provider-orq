@@ -3,12 +3,21 @@
 page_title: "orq_mcp_server Resource - terraform-provider-orq"
 subcategory: ""
 description: |-
-  An upstream MCP server registered in the workspace. Creating a server does not sync its tools: a gateway can only link an HTTP or SSE server after its tools were synced once (in the orq UI or through the sync API). OPENAPI servers compile their tools on create. Changing upstream or auth makes orq dial the upstream and rejects the update when it is unreachable.
+  An upstream MCP server registered in the workspace.
+  The provider syncs the server's tools when it creates the server and again whenever upstream, auth, openapi or sync_triggers changes, so a gateway can link the server in the same apply. The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed out of every gateway, and the next apply syncs again. The synced tools are in tools.
+  The provider cannot sync an HTTP or SSE server whose auth.type is PER_USER_OAUTH or ENTERPRISE_MANAGED, or one that uses {{variable}} placeholders: the sync needs a user's connection or values the provider does not have. It warns and leaves the tools as they are; sync such a server in orq. An OPENAPI server is not affected, because orq compiles its tools from the document.
+  Changing upstream or auth makes orq dial the upstream and rejects the update when it is unreachable.
 ---
 
 # orq_mcp_server (Resource)
 
-An upstream MCP server registered in the workspace. Creating a server does not sync its tools: a gateway can only link an `HTTP` or `SSE` server after its tools were synced once (in the orq UI or through the sync API). `OPENAPI` servers compile their tools on create. Changing `upstream` or `auth` makes orq dial the upstream and rejects the update when it is unreachable.
+An upstream MCP server registered in the workspace.
+
+The provider syncs the server's tools when it creates the server and again whenever `upstream`, `auth`, `openapi` or `sync_triggers` changes, so a gateway can link the server in the same apply. The apply fails when the sync fails, because orq keeps the tools of a server whose last sync failed out of every gateway, and the next apply syncs again. The synced tools are in `tools`.
+
+The provider cannot sync an `HTTP` or `SSE` server whose `auth.type` is `PER_USER_OAUTH` or `ENTERPRISE_MANAGED`, or one that uses `{{variable}}` placeholders: the sync needs a user's connection or values the provider does not have. It warns and leaves the tools as they are; sync such a server in orq. An `OPENAPI` server is not affected, because orq compiles its tools from the document.
+
+Changing `upstream` or `auth` makes orq dial the upstream and rejects the update when it is unreachable.
 
 ## Example Usage
 
@@ -20,6 +29,10 @@ variable "docs_mcp_token" {
 
 # A remote MCP server authenticated with a static header. The header values are
 # write-only: orq never returns them, so they live only in state.
+#
+# The provider syncs the server's tools when it creates the server and whenever
+# `upstream`, `auth` or `sync_triggers` changes. The apply fails if the upstream
+# cannot be reached, and the synced tools are in `tools`.
 resource "orq_mcp_server" "docs" {
   key          = "docs"
   display_name = "Docs MCP"
@@ -46,6 +59,17 @@ resource "orq_mcp_server" "docs" {
   sharing = {
     all_projects = true
   }
+
+  # Sync the tools again when the upstream changes without its URL changing:
+  # any change to a value here triggers a sync.
+  sync_triggers = {
+    upstream_version = "2026-01"
+  }
+}
+
+# The id orq assigned to each synced tool, by tool name.
+output "docs_tool_ids" {
+  value = { for name, tool in orq_mcp_server.docs.tools : name => tool.id }
 }
 
 # OAuth client credentials — set `oauth` instead of `static_headers`:
@@ -75,6 +99,8 @@ resource "orq_mcp_server" "docs" {
 # }
 
 # An OpenAPI document served as MCP tools; `upstream.url` is the API base URL.
+# orq compiles the tools from the document; changing `sync_triggers` makes it
+# fetch and compile the document again.
 #
 # resource "orq_mcp_server" "petstore" {
 #   key          = "petstore"
@@ -116,11 +142,14 @@ resource "orq_mcp_server" "docs" {
 - `description` (String) Free-form note about what this server is for.
 - `openapi` (Attributes) Source of the tools of an `OPENAPI` server; set `document` or `document_url`. Changing it recompiles the tools. (see [below for nested schema](#nestedatt--openapi))
 - `sharing` (Attributes) Which projects may use this server. Exactly one of `all_projects` or `project_ids` must be set. Omitted shares with every project. (see [below for nested schema](#nestedatt--sharing))
+- `sync_triggers` (Map of String) Arbitrary values that make the provider sync the server's tools again when any of them changes, for example the version of the upstream deployment. The values themselves are not sent to orq.
 
 ### Read-Only
 
 - `created_at` (String) Creation time (RFC 3339).
 - `id` (String) MCP server ID assigned by orq.
+- `last_synced_at` (String) Time of the last sync attempt (RFC 3339). Null for a server never synced.
+- `tools` (Map of Object) The server's tools as of the last sync, by tool name. Each has the `id` a gateway link's `tool_ids` takes (`orq_mcp_server.docs.tools["search"].id`), a `status` of `ACTIVE` or `MISSING` (no longer found upstream) and `read_only`, the upstream's own claim that the tool does not modify state. orq keeps a tool's id across syncs; a tool renamed upstream gets a new one. (see [below for nested schema](#nestedatt--tools))
 - `updated_at` (String) Last update time (RFC 3339).
 
 <a id="nestedatt--auth"></a>
@@ -189,6 +218,16 @@ Optional:
 
 - `all_projects` (Boolean) Share with every project in the workspace. Only accepts `true`. Mutually exclusive with `project_ids`.
 - `project_ids` (List of String) Share with exactly these projects; an empty list shares with no project. Mutually exclusive with `all_projects`.
+
+
+<a id="nestedatt--tools"></a>
+### Nested Schema for `tools`
+
+Read-Only:
+
+- `id` (String)
+- `read_only` (Boolean)
+- `status` (String)
 
 ## Import
 

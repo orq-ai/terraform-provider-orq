@@ -54,9 +54,6 @@ const (
 	// SmartRoutersServicePreviewSmartRouterBandsProcedure is the fully-qualified name of the
 	// SmartRoutersService's PreviewSmartRouterBands RPC.
 	SmartRoutersServicePreviewSmartRouterBandsProcedure = "/orq.platform.v1.SmartRoutersService/PreviewSmartRouterBands"
-	// SmartRoutersServicePreviewSystemRouterPoolProcedure is the fully-qualified name of the
-	// SmartRoutersService's PreviewSystemRouterPool RPC.
-	SmartRoutersServicePreviewSystemRouterPoolProcedure = "/orq.platform.v1.SmartRoutersService/PreviewSystemRouterPool"
 )
 
 // SmartRoutersServiceClient is a client for the orq.platform.v1.SmartRoutersService service.
@@ -70,8 +67,6 @@ type SmartRoutersServiceClient interface {
 	// PreviewSmartRouterBands is Connect-only and intentionally has no HTTP annotation,
 	// keeping this form helper out of the public REST and OpenAPI surface.
 	PreviewSmartRouterBands(context.Context, *v1.PreviewSmartRouterBandsRequest) (*v1.PreviewSmartRouterBandsResponse, error)
-	// PreviewSystemRouterPool is Connect-only and intentionally has no HTTP annotation, keeping this form helper out of the public REST and OpenAPI surface.
-	PreviewSystemRouterPool(context.Context, *v1.PreviewSystemRouterPoolRequest) (*v1.PreviewSystemRouterPoolResponse, error)
 }
 
 // NewSmartRoutersServiceClient constructs a client for the orq.platform.v1.SmartRoutersService
@@ -127,12 +122,6 @@ func NewSmartRoutersServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(smartRoutersServiceMethods.ByName("PreviewSmartRouterBands")),
 			connect.WithClientOptions(opts...),
 		),
-		previewSystemRouterPool: connect.NewClient[v1.PreviewSystemRouterPoolRequest, v1.PreviewSystemRouterPoolResponse](
-			httpClient,
-			baseURL+SmartRoutersServicePreviewSystemRouterPoolProcedure,
-			connect.WithSchema(smartRoutersServiceMethods.ByName("PreviewSystemRouterPool")),
-			connect.WithClientOptions(opts...),
-		),
 	}
 }
 
@@ -145,7 +134,6 @@ type smartRoutersServiceClient struct {
 	setSmartRouterEnabled   *connect.Client[v1.SetSmartRouterEnabledRequest, v1.SetSmartRouterEnabledResponse]
 	deleteSmartRouter       *connect.Client[v1.DeleteSmartRouterRequest, v1.DeleteSmartRouterResponse]
 	previewSmartRouterBands *connect.Client[v1.PreviewSmartRouterBandsRequest, v1.PreviewSmartRouterBandsResponse]
-	previewSystemRouterPool *connect.Client[v1.PreviewSystemRouterPoolRequest, v1.PreviewSystemRouterPoolResponse]
 }
 
 // CreateSmartRouter calls orq.platform.v1.SmartRoutersService.CreateSmartRouter.
@@ -211,15 +199,6 @@ func (c *smartRoutersServiceClient) PreviewSmartRouterBands(ctx context.Context,
 	return nil, err
 }
 
-// PreviewSystemRouterPool calls orq.platform.v1.SmartRoutersService.PreviewSystemRouterPool.
-func (c *smartRoutersServiceClient) PreviewSystemRouterPool(ctx context.Context, req *v1.PreviewSystemRouterPoolRequest) (*v1.PreviewSystemRouterPoolResponse, error) {
-	response, err := c.previewSystemRouterPool.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
 // SmartRoutersServiceHandler is an implementation of the orq.platform.v1.SmartRoutersService
 // service.
 type SmartRoutersServiceHandler interface {
@@ -232,8 +211,6 @@ type SmartRoutersServiceHandler interface {
 	// PreviewSmartRouterBands is Connect-only and intentionally has no HTTP annotation,
 	// keeping this form helper out of the public REST and OpenAPI surface.
 	PreviewSmartRouterBands(context.Context, *v1.PreviewSmartRouterBandsRequest) (*v1.PreviewSmartRouterBandsResponse, error)
-	// PreviewSystemRouterPool is Connect-only and intentionally has no HTTP annotation, keeping this form helper out of the public REST and OpenAPI surface.
-	PreviewSystemRouterPool(context.Context, *v1.PreviewSystemRouterPoolRequest) (*v1.PreviewSystemRouterPoolResponse, error)
 }
 
 // NewSmartRoutersServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -285,12 +262,6 @@ func NewSmartRoutersServiceHandler(svc SmartRoutersServiceHandler, opts ...conne
 		connect.WithSchema(smartRoutersServiceMethods.ByName("PreviewSmartRouterBands")),
 		connect.WithHandlerOptions(opts...),
 	)
-	smartRoutersServicePreviewSystemRouterPoolHandler := connect.NewUnaryHandlerSimple(
-		SmartRoutersServicePreviewSystemRouterPoolProcedure,
-		svc.PreviewSystemRouterPool,
-		connect.WithSchema(smartRoutersServiceMethods.ByName("PreviewSystemRouterPool")),
-		connect.WithHandlerOptions(opts...),
-	)
 	return "/orq.platform.v1.SmartRoutersService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case SmartRoutersServiceCreateSmartRouterProcedure:
@@ -307,8 +278,6 @@ func NewSmartRoutersServiceHandler(svc SmartRoutersServiceHandler, opts ...conne
 			smartRoutersServiceDeleteSmartRouterHandler.ServeHTTP(w, r)
 		case SmartRoutersServicePreviewSmartRouterBandsProcedure:
 			smartRoutersServicePreviewSmartRouterBandsHandler.ServeHTTP(w, r)
-		case SmartRoutersServicePreviewSystemRouterPoolProcedure:
-			smartRoutersServicePreviewSystemRouterPoolHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -344,8 +313,4 @@ func (UnimplementedSmartRoutersServiceHandler) DeleteSmartRouter(context.Context
 
 func (UnimplementedSmartRoutersServiceHandler) PreviewSmartRouterBands(context.Context, *v1.PreviewSmartRouterBandsRequest) (*v1.PreviewSmartRouterBandsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("orq.platform.v1.SmartRoutersService.PreviewSmartRouterBands is not implemented"))
-}
-
-func (UnimplementedSmartRoutersServiceHandler) PreviewSystemRouterPool(context.Context, *v1.PreviewSystemRouterPoolRequest) (*v1.PreviewSystemRouterPoolResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("orq.platform.v1.SmartRoutersService.PreviewSystemRouterPool is not implemented"))
 }

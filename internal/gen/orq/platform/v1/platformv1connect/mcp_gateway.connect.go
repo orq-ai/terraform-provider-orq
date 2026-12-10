@@ -66,9 +66,6 @@ const (
 	// McpGatewayServiceTestMcpServerToolProcedure is the fully-qualified name of the
 	// McpGatewayService's TestMcpServerTool RPC.
 	McpGatewayServiceTestMcpServerToolProcedure = "/orq.platform.v1.McpGatewayService/TestMcpServerTool"
-	// McpGatewayServiceRunMcpServerToolProcedure is the fully-qualified name of the McpGatewayService's
-	// RunMcpServerTool RPC.
-	McpGatewayServiceRunMcpServerToolProcedure = "/orq.platform.v1.McpGatewayService/RunMcpServerTool"
 	// McpGatewayServiceReadMcpServerSkillProcedure is the fully-qualified name of the
 	// McpGatewayService's ReadMcpServerSkill RPC.
 	McpGatewayServiceReadMcpServerSkillProcedure = "/orq.platform.v1.McpGatewayService/ReadMcpServerSkill"
@@ -114,9 +111,6 @@ const (
 	// McpGatewayServiceGetMcpServerPromptProcedure is the fully-qualified name of the
 	// McpGatewayService's GetMcpServerPrompt RPC.
 	McpGatewayServiceGetMcpServerPromptProcedure = "/orq.platform.v1.McpGatewayService/GetMcpServerPrompt"
-	// McpGatewayServiceCompleteMcpServerArgumentProcedure is the fully-qualified name of the
-	// McpGatewayService's CompleteMcpServerArgument RPC.
-	McpGatewayServiceCompleteMcpServerArgumentProcedure = "/orq.platform.v1.McpGatewayService/CompleteMcpServerArgument"
 	// McpGatewayServicePreviewMcpGatewayPromptsProcedure is the fully-qualified name of the
 	// McpGatewayService's PreviewMcpGatewayPrompts RPC.
 	McpGatewayServicePreviewMcpGatewayPromptsProcedure = "/orq.platform.v1.McpGatewayService/PreviewMcpGatewayPrompts"
@@ -143,7 +137,6 @@ type McpGatewayServiceClient interface {
 	TestMcpServer(context.Context, *v1.TestMcpServerRequest) (*v1.TestMcpServerResponse, error)
 	SyncMcpServer(context.Context, *v1.SyncMcpServerRequest) (*v1.SyncMcpServerResponse, error)
 	TestMcpServerTool(context.Context, *v1.TestMcpServerToolRequest) (*v1.TestMcpServerToolResponse, error)
-	RunMcpServerTool(context.Context, *v1.RunMcpServerToolRequest) (*connect.ServerStreamForClient[v1.RunMcpServerToolResponse], error)
 	ReadMcpServerSkill(context.Context, *v1.ReadMcpServerSkillRequest) (*v1.ReadMcpServerSkillResponse, error)
 	ListMcpServerSkillFiles(context.Context, *v1.ListMcpServerSkillFilesRequest) (*v1.ListMcpServerSkillFilesResponse, error)
 	CreateMcpGateway(context.Context, *v1.CreateMcpGatewayRequest) (*v1.CreateMcpGatewayResponse, error)
@@ -164,7 +157,6 @@ type McpGatewayServiceClient interface {
 	PreviewMcpGatewayResources(context.Context, *v1.PreviewMcpGatewayResourcesRequest) (*v1.PreviewMcpGatewayResourcesResponse, error)
 	DiscoverMcpServerPrompts(context.Context, *v1.DiscoverMcpServerPromptsRequest) (*v1.DiscoverMcpServerPromptsResponse, error)
 	GetMcpServerPrompt(context.Context, *v1.GetMcpServerPromptRequest) (*v1.GetMcpServerPromptResponse, error)
-	CompleteMcpServerArgument(context.Context, *v1.CompleteMcpServerArgumentRequest) (*v1.CompleteMcpServerArgumentResponse, error)
 	PreviewMcpGatewayPrompts(context.Context, *v1.PreviewMcpGatewayPromptsRequest) (*v1.PreviewMcpGatewayPromptsResponse, error)
 	ListMcpGatewayClients(context.Context, *v1.ListMcpGatewayClientsRequest) (*v1.ListMcpGatewayClientsResponse, error)
 	RevokeMcpGatewayClient(context.Context, *v1.RevokeMcpGatewayClientRequest) (*v1.RevokeMcpGatewayClientResponse, error)
@@ -245,12 +237,6 @@ func NewMcpGatewayServiceClient(httpClient connect.HTTPClient, baseURL string, o
 			httpClient,
 			baseURL+McpGatewayServiceTestMcpServerToolProcedure,
 			connect.WithSchema(mcpGatewayServiceMethods.ByName("TestMcpServerTool")),
-			connect.WithClientOptions(opts...),
-		),
-		runMcpServerTool: connect.NewClient[v1.RunMcpServerToolRequest, v1.RunMcpServerToolResponse](
-			httpClient,
-			baseURL+McpGatewayServiceRunMcpServerToolProcedure,
-			connect.WithSchema(mcpGatewayServiceMethods.ByName("RunMcpServerTool")),
 			connect.WithClientOptions(opts...),
 		),
 		readMcpServerSkill: connect.NewClient[v1.ReadMcpServerSkillRequest, v1.ReadMcpServerSkillResponse](
@@ -343,12 +329,6 @@ func NewMcpGatewayServiceClient(httpClient connect.HTTPClient, baseURL string, o
 			connect.WithSchema(mcpGatewayServiceMethods.ByName("GetMcpServerPrompt")),
 			connect.WithClientOptions(opts...),
 		),
-		completeMcpServerArgument: connect.NewClient[v1.CompleteMcpServerArgumentRequest, v1.CompleteMcpServerArgumentResponse](
-			httpClient,
-			baseURL+McpGatewayServiceCompleteMcpServerArgumentProcedure,
-			connect.WithSchema(mcpGatewayServiceMethods.ByName("CompleteMcpServerArgument")),
-			connect.WithClientOptions(opts...),
-		),
 		previewMcpGatewayPrompts: connect.NewClient[v1.PreviewMcpGatewayPromptsRequest, v1.PreviewMcpGatewayPromptsResponse](
 			httpClient,
 			baseURL+McpGatewayServicePreviewMcpGatewayPromptsProcedure,
@@ -383,7 +363,6 @@ type mcpGatewayServiceClient struct {
 	testMcpServer                  *connect.Client[v1.TestMcpServerRequest, v1.TestMcpServerResponse]
 	syncMcpServer                  *connect.Client[v1.SyncMcpServerRequest, v1.SyncMcpServerResponse]
 	testMcpServerTool              *connect.Client[v1.TestMcpServerToolRequest, v1.TestMcpServerToolResponse]
-	runMcpServerTool               *connect.Client[v1.RunMcpServerToolRequest, v1.RunMcpServerToolResponse]
 	readMcpServerSkill             *connect.Client[v1.ReadMcpServerSkillRequest, v1.ReadMcpServerSkillResponse]
 	listMcpServerSkillFiles        *connect.Client[v1.ListMcpServerSkillFilesRequest, v1.ListMcpServerSkillFilesResponse]
 	createMcpGateway               *connect.Client[v1.CreateMcpGatewayRequest, v1.CreateMcpGatewayResponse]
@@ -399,7 +378,6 @@ type mcpGatewayServiceClient struct {
 	previewMcpGatewayResources     *connect.Client[v1.PreviewMcpGatewayResourcesRequest, v1.PreviewMcpGatewayResourcesResponse]
 	discoverMcpServerPrompts       *connect.Client[v1.DiscoverMcpServerPromptsRequest, v1.DiscoverMcpServerPromptsResponse]
 	getMcpServerPrompt             *connect.Client[v1.GetMcpServerPromptRequest, v1.GetMcpServerPromptResponse]
-	completeMcpServerArgument      *connect.Client[v1.CompleteMcpServerArgumentRequest, v1.CompleteMcpServerArgumentResponse]
 	previewMcpGatewayPrompts       *connect.Client[v1.PreviewMcpGatewayPromptsRequest, v1.PreviewMcpGatewayPromptsResponse]
 	listMcpGatewayClients          *connect.Client[v1.ListMcpGatewayClientsRequest, v1.ListMcpGatewayClientsResponse]
 	revokeMcpGatewayClient         *connect.Client[v1.RevokeMcpGatewayClientRequest, v1.RevokeMcpGatewayClientResponse]
@@ -503,11 +481,6 @@ func (c *mcpGatewayServiceClient) TestMcpServerTool(ctx context.Context, req *v1
 		return response.Msg, err
 	}
 	return nil, err
-}
-
-// RunMcpServerTool calls orq.platform.v1.McpGatewayService.RunMcpServerTool.
-func (c *mcpGatewayServiceClient) RunMcpServerTool(ctx context.Context, req *v1.RunMcpServerToolRequest) (*connect.ServerStreamForClient[v1.RunMcpServerToolResponse], error) {
-	return c.runMcpServerTool.CallServerStream(ctx, connect.NewRequest(req))
 }
 
 // ReadMcpServerSkill calls orq.platform.v1.McpGatewayService.ReadMcpServerSkill.
@@ -646,15 +619,6 @@ func (c *mcpGatewayServiceClient) GetMcpServerPrompt(ctx context.Context, req *v
 	return nil, err
 }
 
-// CompleteMcpServerArgument calls orq.platform.v1.McpGatewayService.CompleteMcpServerArgument.
-func (c *mcpGatewayServiceClient) CompleteMcpServerArgument(ctx context.Context, req *v1.CompleteMcpServerArgumentRequest) (*v1.CompleteMcpServerArgumentResponse, error) {
-	response, err := c.completeMcpServerArgument.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
 // PreviewMcpGatewayPrompts calls orq.platform.v1.McpGatewayService.PreviewMcpGatewayPrompts.
 func (c *mcpGatewayServiceClient) PreviewMcpGatewayPrompts(ctx context.Context, req *v1.PreviewMcpGatewayPromptsRequest) (*v1.PreviewMcpGatewayPromptsResponse, error) {
 	response, err := c.previewMcpGatewayPrompts.CallUnary(ctx, connect.NewRequest(req))
@@ -697,7 +661,6 @@ type McpGatewayServiceHandler interface {
 	TestMcpServer(context.Context, *v1.TestMcpServerRequest) (*v1.TestMcpServerResponse, error)
 	SyncMcpServer(context.Context, *v1.SyncMcpServerRequest) (*v1.SyncMcpServerResponse, error)
 	TestMcpServerTool(context.Context, *v1.TestMcpServerToolRequest) (*v1.TestMcpServerToolResponse, error)
-	RunMcpServerTool(context.Context, *v1.RunMcpServerToolRequest, *connect.ServerStream[v1.RunMcpServerToolResponse]) error
 	ReadMcpServerSkill(context.Context, *v1.ReadMcpServerSkillRequest) (*v1.ReadMcpServerSkillResponse, error)
 	ListMcpServerSkillFiles(context.Context, *v1.ListMcpServerSkillFilesRequest) (*v1.ListMcpServerSkillFilesResponse, error)
 	CreateMcpGateway(context.Context, *v1.CreateMcpGatewayRequest) (*v1.CreateMcpGatewayResponse, error)
@@ -718,7 +681,6 @@ type McpGatewayServiceHandler interface {
 	PreviewMcpGatewayResources(context.Context, *v1.PreviewMcpGatewayResourcesRequest) (*v1.PreviewMcpGatewayResourcesResponse, error)
 	DiscoverMcpServerPrompts(context.Context, *v1.DiscoverMcpServerPromptsRequest) (*v1.DiscoverMcpServerPromptsResponse, error)
 	GetMcpServerPrompt(context.Context, *v1.GetMcpServerPromptRequest) (*v1.GetMcpServerPromptResponse, error)
-	CompleteMcpServerArgument(context.Context, *v1.CompleteMcpServerArgumentRequest) (*v1.CompleteMcpServerArgumentResponse, error)
 	PreviewMcpGatewayPrompts(context.Context, *v1.PreviewMcpGatewayPromptsRequest) (*v1.PreviewMcpGatewayPromptsResponse, error)
 	ListMcpGatewayClients(context.Context, *v1.ListMcpGatewayClientsRequest) (*v1.ListMcpGatewayClientsResponse, error)
 	RevokeMcpGatewayClient(context.Context, *v1.RevokeMcpGatewayClientRequest) (*v1.RevokeMcpGatewayClientResponse, error)
@@ -795,12 +757,6 @@ func NewMcpGatewayServiceHandler(svc McpGatewayServiceHandler, opts ...connect.H
 		McpGatewayServiceTestMcpServerToolProcedure,
 		svc.TestMcpServerTool,
 		connect.WithSchema(mcpGatewayServiceMethods.ByName("TestMcpServerTool")),
-		connect.WithHandlerOptions(opts...),
-	)
-	mcpGatewayServiceRunMcpServerToolHandler := connect.NewServerStreamHandlerSimple(
-		McpGatewayServiceRunMcpServerToolProcedure,
-		svc.RunMcpServerTool,
-		connect.WithSchema(mcpGatewayServiceMethods.ByName("RunMcpServerTool")),
 		connect.WithHandlerOptions(opts...),
 	)
 	mcpGatewayServiceReadMcpServerSkillHandler := connect.NewUnaryHandlerSimple(
@@ -893,12 +849,6 @@ func NewMcpGatewayServiceHandler(svc McpGatewayServiceHandler, opts ...connect.H
 		connect.WithSchema(mcpGatewayServiceMethods.ByName("GetMcpServerPrompt")),
 		connect.WithHandlerOptions(opts...),
 	)
-	mcpGatewayServiceCompleteMcpServerArgumentHandler := connect.NewUnaryHandlerSimple(
-		McpGatewayServiceCompleteMcpServerArgumentProcedure,
-		svc.CompleteMcpServerArgument,
-		connect.WithSchema(mcpGatewayServiceMethods.ByName("CompleteMcpServerArgument")),
-		connect.WithHandlerOptions(opts...),
-	)
 	mcpGatewayServicePreviewMcpGatewayPromptsHandler := connect.NewUnaryHandlerSimple(
 		McpGatewayServicePreviewMcpGatewayPromptsProcedure,
 		svc.PreviewMcpGatewayPrompts,
@@ -941,8 +891,6 @@ func NewMcpGatewayServiceHandler(svc McpGatewayServiceHandler, opts ...connect.H
 			mcpGatewayServiceSyncMcpServerHandler.ServeHTTP(w, r)
 		case McpGatewayServiceTestMcpServerToolProcedure:
 			mcpGatewayServiceTestMcpServerToolHandler.ServeHTTP(w, r)
-		case McpGatewayServiceRunMcpServerToolProcedure:
-			mcpGatewayServiceRunMcpServerToolHandler.ServeHTTP(w, r)
 		case McpGatewayServiceReadMcpServerSkillProcedure:
 			mcpGatewayServiceReadMcpServerSkillHandler.ServeHTTP(w, r)
 		case McpGatewayServiceListMcpServerSkillFilesProcedure:
@@ -973,8 +921,6 @@ func NewMcpGatewayServiceHandler(svc McpGatewayServiceHandler, opts ...connect.H
 			mcpGatewayServiceDiscoverMcpServerPromptsHandler.ServeHTTP(w, r)
 		case McpGatewayServiceGetMcpServerPromptProcedure:
 			mcpGatewayServiceGetMcpServerPromptHandler.ServeHTTP(w, r)
-		case McpGatewayServiceCompleteMcpServerArgumentProcedure:
-			mcpGatewayServiceCompleteMcpServerArgumentHandler.ServeHTTP(w, r)
 		case McpGatewayServicePreviewMcpGatewayPromptsProcedure:
 			mcpGatewayServicePreviewMcpGatewayPromptsHandler.ServeHTTP(w, r)
 		case McpGatewayServiceListMcpGatewayClientsProcedure:
@@ -1032,10 +978,6 @@ func (UnimplementedMcpGatewayServiceHandler) SyncMcpServer(context.Context, *v1.
 
 func (UnimplementedMcpGatewayServiceHandler) TestMcpServerTool(context.Context, *v1.TestMcpServerToolRequest) (*v1.TestMcpServerToolResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("orq.platform.v1.McpGatewayService.TestMcpServerTool is not implemented"))
-}
-
-func (UnimplementedMcpGatewayServiceHandler) RunMcpServerTool(context.Context, *v1.RunMcpServerToolRequest, *connect.ServerStream[v1.RunMcpServerToolResponse]) error {
-	return connect.NewError(connect.CodeUnimplemented, errors.New("orq.platform.v1.McpGatewayService.RunMcpServerTool is not implemented"))
 }
 
 func (UnimplementedMcpGatewayServiceHandler) ReadMcpServerSkill(context.Context, *v1.ReadMcpServerSkillRequest) (*v1.ReadMcpServerSkillResponse, error) {
@@ -1096,10 +1038,6 @@ func (UnimplementedMcpGatewayServiceHandler) DiscoverMcpServerPrompts(context.Co
 
 func (UnimplementedMcpGatewayServiceHandler) GetMcpServerPrompt(context.Context, *v1.GetMcpServerPromptRequest) (*v1.GetMcpServerPromptResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("orq.platform.v1.McpGatewayService.GetMcpServerPrompt is not implemented"))
-}
-
-func (UnimplementedMcpGatewayServiceHandler) CompleteMcpServerArgument(context.Context, *v1.CompleteMcpServerArgumentRequest) (*v1.CompleteMcpServerArgumentResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("orq.platform.v1.McpGatewayService.CompleteMcpServerArgument is not implemented"))
 }
 
 func (UnimplementedMcpGatewayServiceHandler) PreviewMcpGatewayPrompts(context.Context, *v1.PreviewMcpGatewayPromptsRequest) (*v1.PreviewMcpGatewayPromptsResponse, error) {

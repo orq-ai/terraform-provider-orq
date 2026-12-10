@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
@@ -122,8 +123,8 @@ func (r *mcpGatewayResource) Schema(_ context.Context, _ resource.SchemaRequest,
 			"server_links": schema.ListNestedAttribute{
 				Optional: true,
 				MarkdownDescription: "Upstream servers this gateway aggregates; omitted removes every link. A server " +
-					"can only be linked once its tools were synced, and the gateway's `sharing` must stay within " +
-					"each linked server's `sharing`.",
+					"can only be linked once its tools were synced, which `orq_mcp_server` does when it creates the " +
+					"server, and the gateway's `sharing` must stay within each linked server's `sharing`.",
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"mcp_server_id": schema.StringAttribute{
@@ -146,7 +147,8 @@ func (r *mcpGatewayResource) Schema(_ context.Context, _ resource.SchemaRequest,
 						"tool_exposure": schema.SingleNestedAttribute{
 							Required: true,
 							MarkdownDescription: "Which of the server's tools this gateway exposes. `tool_ids` and " +
-								"`excluded_tool_ids` are only accepted when `mode` is `SELECTED`.",
+								"`excluded_tool_ids` are only accepted when `mode` is `SELECTED`; take the ids from " +
+								"the server, e.g. `orq_mcp_server.docs.tools[\"search\"].id`.",
 							Attributes: mcpToolExposureAttributes(),
 						},
 						"skill_exposure": schema.SingleNestedAttribute{
@@ -251,8 +253,9 @@ func validateMcpGatewayConfig(m mcpGatewayResourceModel) diag.Diagnostics {
 
 func (r *mcpGatewayResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg mcpGatewayResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateMcpGatewayConfig(cfg)...)
@@ -420,9 +423,10 @@ func (r *mcpGatewayResource) Read(ctx context.Context, req resource.ReadRequest,
 
 func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	var plan mcpGatewayResourceModel
-	var observedUpdatedAt types.String
+	var observedUpdatedAt, priorWebsiteURL types.String
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("updated_at"), &observedUpdatedAt)...)
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("website_url"), &priorWebsiteURL)...)
 	resp.Diagnostics.Append(revalidatePlan(ctx, req.Plan)...)
 	resp.Diagnostics.Append(validateMcpGatewayConfig(plan)...)
 	if resp.Diagnostics.HasError() {
@@ -434,25 +438,61 @@ func (r *mcpGatewayResource) Update(ctx context.Context, req resource.UpdateRequ
 		return
 	}
 
+	websiteURL := mcpGatewayWebsiteURLPatch(plan.WebsiteURL, priorWebsiteURL)
 	g, err := r.gateways.Update(ctx, client.McpGatewayUpdateInput{
 		ID:                plan.ID.ValueString(),
 		DisplayName:       plan.DisplayName.ValueString(),
 		Description:       plan.Description.ValueString(),
 		Mode:              plan.Mode.ValueString(),
 		ToolNaming:        plan.ToolNaming.ValueString(),
-		WebsiteURL:        plan.WebsiteURL.ValueString(),
+		WebsiteURL:        websiteURL,
 		ServerLinks:       write.links,
 		Guardrails:        write.guardrails,
 		Sharing:           write.sharing,
 		ExpectedUpdatedAt: observedUpdatedAt.ValueString(),
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("Unable to update MCP gateway", errDetail(err))
+		resp.Diagnostics.AddError("Unable to update MCP gateway", mcpGatewayUpdateErrorDetail(err, websiteURL))
 		return
 	}
 
 	r.apply(g, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+}
+
+// mcpGatewayUpdateErrorDetail explains a rejected removal of website_url. The
+// hint is added only when orq names that field: an update that removes the
+// website can be rejected for an unrelated reason, such as its sharing.
+func mcpGatewayUpdateErrorDetail(err error, websiteURL *string) string {
+	detail := errDetail(err)
+	removing := websiteURL != nil && *websiteURL == ""
+	if removing && client.CodeOf(err) == client.CodeInvalid && strings.Contains(err.Error(), "website_url") {
+		detail += "\n\nThis update removes website_url. An orq version that validates the field as a " +
+			"URI rejects that request, so a website that was set cannot be removed there. Keep a " +
+			"website_url in the configuration."
+	}
+	return detail
+}
+
+// mcpGatewayWebsiteURLPatch turns the planned and prior website_url into the
+// update patch. A configured value is sent as-is. Removing a value that was set
+// sends "" so the server restores its default. A gateway that never had one
+// sends nothing: the server rejects an explicit empty string as an invalid URI,
+// which used to fail every update of a gateway without website_url. An unknown
+// plan value is not a removal, so it sends nothing either.
+func mcpGatewayWebsiteURLPatch(planned, prior types.String) *string {
+	if planned.IsUnknown() {
+		return nil
+	}
+	if !planned.IsNull() {
+		v := planned.ValueString()
+		return &v
+	}
+	if prior.ValueString() != "" {
+		empty := ""
+		return &empty
+	}
+	return nil
 }
 
 func (r *mcpGatewayResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {

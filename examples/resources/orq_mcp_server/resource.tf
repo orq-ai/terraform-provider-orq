@@ -5,6 +5,10 @@ variable "docs_mcp_token" {
 
 # A remote MCP server authenticated with a static header. The header values are
 # write-only: orq never returns them, so they live only in state.
+#
+# The provider syncs the server's tools when it creates the server and whenever
+# `upstream`, `auth` or `sync_triggers` changes. The apply fails if the upstream
+# cannot be reached, and the synced tools are in `tools`.
 resource "orq_mcp_server" "docs" {
   key          = "docs"
   display_name = "Docs MCP"
@@ -31,6 +35,17 @@ resource "orq_mcp_server" "docs" {
   sharing = {
     all_projects = true
   }
+
+  # Sync the tools again when the upstream changes without its URL changing:
+  # any change to a value here triggers a sync.
+  sync_triggers = {
+    upstream_version = "2026-01"
+  }
+}
+
+# The id orq assigned to each synced tool, by tool name.
+output "docs_tool_ids" {
+  value = { for name, tool in orq_mcp_server.docs.tools : name => tool.id }
 }
 
 # OAuth client credentials — set `oauth` instead of `static_headers`:
@@ -60,6 +75,8 @@ resource "orq_mcp_server" "docs" {
 # }
 
 # An OpenAPI document served as MCP tools; `upstream.url` is the API base URL.
+# orq compiles the tools from the document; changing `sync_triggers` makes it
+# fetch and compile the document again.
 #
 # resource "orq_mcp_server" "petstore" {
 #   key          = "petstore"

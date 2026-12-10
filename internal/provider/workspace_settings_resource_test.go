@@ -896,3 +896,36 @@ func TestPreservePlannedEntityThresholdsWithUnknownElement(t *testing.T) {
 		t.Errorf("got %v, want 0.75", got)
 	}
 }
+
+// The cross-field PII checks are skipped at validate time while pii_redaction is
+// unknown, so the write path has to run them on the resolved configuration.
+func TestWorkspaceSettingsRejectsInvalidPiiBeforeTheWrite(t *testing.T) {
+	ctx := context.Background()
+	api := &fakeWorkspaceSettingsAPI{settings: &client.WorkspaceSettings{Key: "acme"}}
+	r := &workspaceSettingsResource{settings: api}
+
+	plan, cfg, state := wsData(t, workspaceSettingsResourceModel{
+		Key:                  types.StringUnknown(),
+		DisplayName:          types.StringNull(),
+		EnforceEnabledModels: types.BoolUnknown(),
+		PiiRedaction: &workspaceSettingsPiiModel{
+			Enabled: types.BoolValue(true),
+			Config: &workspaceSettingsPiiConfigModel{
+				Language:         types.StringValue("en"),
+				Entities:         types.ListNull(types.StringType),
+				OnFailure:        types.StringNull(),
+				Threshold:        types.Float64Null(),
+				Regions:          stringListValue([]string{"all", "us"}),
+				EntityThresholds: types.MapNull(types.Float64Type),
+			},
+		},
+	})
+	resp := resource.CreateResponse{State: state}
+	r.Create(ctx, resource.CreateRequest{Plan: plan, Config: cfg}, &resp)
+	if !resp.Diagnostics.HasError() || resp.Diagnostics.Errors()[0].Summary() != "Invalid PII regions" {
+		t.Fatalf("want the regions error, got %v", resp.Diagnostics)
+	}
+	if api.updates != 0 {
+		t.Errorf("nothing must be written, got %d updates", api.updates)
+	}
+}

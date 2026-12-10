@@ -211,8 +211,9 @@ func (r *budgetResource) Configure(_ context.Context, req resource.ConfigureRequ
 // enforces it, but a plan-time error is clearer).
 func (r *budgetResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg budgetResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() {
+	ok, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !ok {
 		return
 	}
 	resp.Diagnostics.Append(validateBudgetScopeXOR(cfg.Scope, cfg.MatchCEL)...)
@@ -358,18 +359,23 @@ func (r *budgetResource) ModifyPlan(ctx context.Context, req resource.ModifyPlan
 	if req.Plan.Raw.IsNull() || req.State.Raw.IsNull() {
 		return
 	}
-	var plan, state, config budgetResourceModel
-	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
-	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
-	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	// Only the alerts are read. Decoding the whole plan would fail on an unknown
+	// value elsewhere, such as limits, and leave the ids merged by position.
+	alerts := path.Root("alerts")
+	var planned types.List
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, alerts, &planned)...)
+	if resp.Diagnostics.HasError() || planned.IsUnknown() || len(planned.Elements()) == 0 {
+		return
+	}
+	var plan, config, state []budgetAlertModel
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, alerts, &plan)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, alerts, &config)...)
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, alerts, &state)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	if len(plan.Alerts) == 0 {
-		return
-	}
-	correlateAlertIDs(plan.Alerts, config.Alerts, state.Alerts)
-	resp.Diagnostics.Append(resp.Plan.Set(ctx, &plan)...)
+	correlateAlertIDs(plan, config, state)
+	resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, alerts, plan)...)
 }
 
 // correlateAlertIDs carries each matched alert's OWN prior server-issued id into

@@ -13,9 +13,12 @@ const testARN = "arn:aws:bedrock:eu-central-1:123456789012:application-inference
 // the ABSENT assume_role_arn / assume_role_external_id: the server strips both
 // from every response (ModelConfigurationResponse omits them).
 func bedrockDocJSON(id, authMode string) map[string]any {
+	// The top-level model_id is a slug orq takes from the display name; the ARN
+	// is in the configuration.
 	cfg := map[string]any{
 		"provider":              "aws",
 		"region":                "eu-central-1",
+		"model_id":              testARN,
 		"inference_profile_arn": testARN,
 		"auth_mode":             authMode,
 	}
@@ -25,7 +28,8 @@ func bedrockDocJSON(id, authMode string) map[string]any {
 	return map[string]any{
 		"id":              id,
 		"display_name":    "tf bedrock",
-		"model_id":        testARN,
+		"model_id":        "tf bedrock",
+		"refId":           "acme@aws/tf bedrock",
 		"model_type":      "chat",
 		"model_developer": "anthropic",
 		"model_family":    "claude",
@@ -291,6 +295,15 @@ func TestBedrockModels_UpdateOmitsImmutableFields(t *testing.T) {
 	if gotBody["display_name"] != "renamed" || gotBody["region"] != "eu-west-1" {
 		t.Errorf("patchable fields not sent: %+v", gotBody)
 	}
+	// orq rejects an update whose top-level model_id differs from the slug, so
+	// the ARN travels in configuration.model_id and the top level is left out.
+	if _, present := gotBody["model_id"]; present {
+		t.Errorf("the top-level model_id must not be sent, got %v", gotBody["model_id"])
+	}
+	configuration, _ := gotBody["configuration"].(map[string]any)
+	if configuration["model_id"] != "arn:aws:bedrock:eu-central-1:123456789012:application-inference-profile/def456" {
+		t.Errorf("the ARN must be sent as configuration.model_id, got %+v", gotBody["configuration"])
+	}
 	if gotBody["assume_role_arn"] != roleArn {
 		t.Errorf("assume_role_arn not sent: %+v", gotBody)
 	}
@@ -342,5 +355,67 @@ func TestBedrockModel_IsBedrock(t *testing.T) {
 				t.Errorf("IsBedrock() = %v, want %v", got, tc.want)
 			}
 		})
+	}
+}
+
+// A document written before orq 4.17 has the ARN at the top level and no
+// configuration.model_id; it must still read back as the ARN.
+func TestBedrockModels_ModelIDFallsBackToTheTopLevel(t *testing.T) {
+	doc := bedrockDocJSON("mdl_1", BedrockAuthModePodIdentity)
+	doc["model_id"] = testARN
+	cfg := doc["configuration"].(map[string]any)
+	delete(cfg, "model_id")
+	delete(cfg, "inference_profile_arn")
+	c := newModelServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]any{doc})
+	})
+	m, err := c.BedrockModels().Get(context.Background(), "mdl_1")
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if m.ModelID != testARN {
+		t.Errorf("ModelID = %q, want the top-level ARN", m.ModelID)
+	}
+}
+
+// Since orq 4.17 the document's top-level model_id is a slug taken from the
+// display name. Reading it as the ARN made every create fail with an
+// inconsistent result, on the list path and on the write responses alike.
+func TestBedrockModels_ModelIDIsTheARNNotTheSlug(t *testing.T) {
+	c := newModelServer(t, func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		doc := bedrockDocJSON("mdl_1", BedrockAuthModePodIdentity)
+		if r.Method == http.MethodGet {
+			_ = json.NewEncoder(w).Encode([]map[string]any{doc})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(doc)
+	})
+	ctx := context.Background()
+	read, err := c.BedrockModels().Get(ctx, "mdl_1")
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	created, err := c.BedrockModels().Create(ctx, BedrockModelCreateInput{
+		DisplayName: "tf bedrock", ModelID: testARN, Region: "eu-central-1", ModelDeveloper: "anthropic",
+		AuthMode: BedrockAuthModePodIdentity,
+	})
+	if err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+	updated, err := c.BedrockModels().Update(ctx, BedrockModelUpdateInput{
+		ID: "mdl_1", DisplayName: "tf bedrock", ModelID: testARN, Region: "eu-central-1", ModelDeveloper: "anthropic",
+	})
+	if err != nil {
+		t.Fatalf("Update: %v", err)
+	}
+	for name, m := range map[string]*BedrockModel{"get": read, "create": created, "update": updated} {
+		if m.ModelID != testARN {
+			t.Errorf("%s: ModelID = %q, want the ARN from the configuration", name, m.ModelID)
+		}
+		if m.RefID != "acme@aws/tf bedrock" {
+			t.Errorf("%s: RefID = %q, want the gateway reference", name, m.RefID)
+		}
 	}
 }

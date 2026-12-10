@@ -242,15 +242,24 @@ func (displayNameWhitespaceValidator) ValidateString(_ context.Context, req vali
 
 func (r *workspaceSettingsResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var cfg workspaceSettingsResourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &cfg)...)
-	if resp.Diagnostics.HasError() || cfg.PiiRedaction == nil || cfg.PiiRedaction.Config == nil {
+	known, diags := decodeKnown(ctx, req.Config.Get, req.Config.Raw, &cfg)
+	resp.Diagnostics.Append(diags...)
+	if !known {
 		return
+	}
+	resp.Diagnostics.Append(validateWorkspaceSettingsConfig(cfg)...)
+}
+
+func validateWorkspaceSettingsConfig(cfg workspaceSettingsResourceModel) diag.Diagnostics {
+	var diags diag.Diagnostics
+	if cfg.PiiRedaction == nil || cfg.PiiRedaction.Config == nil {
+		return diags
 	}
 	piiCfg := cfg.PiiRedaction.Config
 	if regions, ok := knownListStrings(piiCfg.Regions); ok && len(regions) > 1 {
 		for _, reg := range regions {
 			if strings.EqualFold(strings.TrimSpace(reg), "all") {
-				resp.Diagnostics.AddAttributeError(
+				diags.AddAttributeError(
 					path.Root("pii_redaction").AtName("config").AtName("regions"),
 					"Invalid PII regions",
 					"\"all\" cannot be combined with specific region codes in pii_redaction.config.regions.",
@@ -272,7 +281,7 @@ func (r *workspaceSettingsResource) ValidateConfig(ctx context.Context, req reso
 					continue
 				}
 				if _, ok := allowed[norm]; !ok {
-					resp.Diagnostics.AddAttributeError(
+					diags.AddAttributeError(
 						path.Root("pii_redaction").AtName("config").AtName("entity_thresholds").AtMapKey(k),
 						"Invalid entity_thresholds key",
 						fmt.Sprintf("entity_thresholds key %q must also appear in pii_redaction.config.entities.", k),
@@ -281,6 +290,7 @@ func (r *workspaceSettingsResource) ValidateConfig(ctx context.Context, req reso
 			}
 		}
 	}
+	return diags
 }
 
 func (r *workspaceSettingsResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -317,6 +327,10 @@ func (r *workspaceSettingsResource) adoptOrUpdate(ctx context.Context, plan tfsd
 	diags.Append(plan.Get(ctx, &planned)...)
 	// The CONFIG decides what is written; the plan carries what lands in state.
 	diags.Append(config.Get(ctx, &cfg)...)
+	if diags.HasError() {
+		return diags
+	}
+	diags.Append(validateWorkspaceSettingsConfig(cfg)...)
 	if diags.HasError() {
 		return diags
 	}

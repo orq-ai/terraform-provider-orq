@@ -17,27 +17,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// Defines values for EvaluatorDecisionQuestionType.
-const (
-	Choice EvaluatorDecisionQuestionType = "choice"
-	Noul   EvaluatorDecisionQuestionType = "noul"
-	Score  EvaluatorDecisionQuestionType = "score"
-)
-
-// Valid indicates whether the value is a known member of the EvaluatorDecisionQuestionType enum.
-func (e EvaluatorDecisionQuestionType) Valid() bool {
-	switch e {
-	case Choice:
-		return true
-	case Noul:
-		return true
-	case Score:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for EvaluatorResponseFunctionFunctionParams0Type.
 const (
 	EvaluatorResponseFunctionFunctionParams0TypeContains EvaluatorResponseFunctionFunctionParams0Type = "contains"
@@ -535,13 +514,13 @@ func (e EvaluatorResponseFunctionGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponseFunctionGuardrailConfig1Type.
 const (
-	EvaluatorResponseFunctionGuardrailConfig1TypeDecision EvaluatorResponseFunctionGuardrailConfig1Type = "decision"
+	EvaluatorResponseFunctionGuardrailConfig1TypeCategorical EvaluatorResponseFunctionGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseFunctionGuardrailConfig1Type enum.
 func (e EvaluatorResponseFunctionGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponseFunctionGuardrailConfig1TypeDecision:
+	case EvaluatorResponseFunctionGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -595,10 +574,10 @@ func (e EvaluatorResponseFunctionGuardrailConfig2Type) Valid() bool {
 
 // Defines values for EvaluatorResponseFunctionOutputType.
 const (
-	EvaluatorResponseFunctionOutputTypeBoolean  EvaluatorResponseFunctionOutputType = "boolean"
-	EvaluatorResponseFunctionOutputTypeDecision EvaluatorResponseFunctionOutputType = "decision"
-	EvaluatorResponseFunctionOutputTypeNumber   EvaluatorResponseFunctionOutputType = "number"
-	EvaluatorResponseFunctionOutputTypeString   EvaluatorResponseFunctionOutputType = "string"
+	EvaluatorResponseFunctionOutputTypeBoolean     EvaluatorResponseFunctionOutputType = "boolean"
+	EvaluatorResponseFunctionOutputTypeCategorical EvaluatorResponseFunctionOutputType = "categorical"
+	EvaluatorResponseFunctionOutputTypeNumber      EvaluatorResponseFunctionOutputType = "number"
+	EvaluatorResponseFunctionOutputTypeString      EvaluatorResponseFunctionOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseFunctionOutputType enum.
@@ -606,7 +585,7 @@ func (e EvaluatorResponseFunctionOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponseFunctionOutputTypeBoolean:
 		return true
-	case EvaluatorResponseFunctionOutputTypeDecision:
+	case EvaluatorResponseFunctionOutputTypeCategorical:
 		return true
 	case EvaluatorResponseFunctionOutputTypeNumber:
 		return true
@@ -649,13 +628,13 @@ func (e EvaluatorResponseHttpGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponseHttpGuardrailConfig1Type.
 const (
-	EvaluatorResponseHttpGuardrailConfig1TypeDecision EvaluatorResponseHttpGuardrailConfig1Type = "decision"
+	EvaluatorResponseHttpGuardrailConfig1TypeCategorical EvaluatorResponseHttpGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseHttpGuardrailConfig1Type enum.
 func (e EvaluatorResponseHttpGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponseHttpGuardrailConfig1TypeDecision:
+	case EvaluatorResponseHttpGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -727,10 +706,10 @@ func (e EvaluatorResponseHttpMethod) Valid() bool {
 
 // Defines values for EvaluatorResponseHttpOutputType.
 const (
-	EvaluatorResponseHttpOutputTypeBoolean  EvaluatorResponseHttpOutputType = "boolean"
-	EvaluatorResponseHttpOutputTypeDecision EvaluatorResponseHttpOutputType = "decision"
-	EvaluatorResponseHttpOutputTypeNumber   EvaluatorResponseHttpOutputType = "number"
-	EvaluatorResponseHttpOutputTypeString   EvaluatorResponseHttpOutputType = "string"
+	EvaluatorResponseHttpOutputTypeBoolean     EvaluatorResponseHttpOutputType = "boolean"
+	EvaluatorResponseHttpOutputTypeCategorical EvaluatorResponseHttpOutputType = "categorical"
+	EvaluatorResponseHttpOutputTypeNumber      EvaluatorResponseHttpOutputType = "number"
+	EvaluatorResponseHttpOutputTypeString      EvaluatorResponseHttpOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseHttpOutputType enum.
@@ -738,7 +717,7 @@ func (e EvaluatorResponseHttpOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponseHttpOutputTypeBoolean:
 		return true
-	case EvaluatorResponseHttpOutputTypeDecision:
+	case EvaluatorResponseHttpOutputTypeCategorical:
 		return true
 	case EvaluatorResponseHttpOutputTypeNumber:
 		return true
@@ -781,13 +760,13 @@ func (e EvaluatorResponseJsonSchemaGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponseJsonSchemaGuardrailConfig1Type.
 const (
-	EvaluatorResponseJsonSchemaGuardrailConfig1TypeDecision EvaluatorResponseJsonSchemaGuardrailConfig1Type = "decision"
+	EvaluatorResponseJsonSchemaGuardrailConfig1TypeCategorical EvaluatorResponseJsonSchemaGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseJsonSchemaGuardrailConfig1Type enum.
 func (e EvaluatorResponseJsonSchemaGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponseJsonSchemaGuardrailConfig1TypeDecision:
+	case EvaluatorResponseJsonSchemaGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -841,10 +820,10 @@ func (e EvaluatorResponseJsonSchemaGuardrailConfig2Type) Valid() bool {
 
 // Defines values for EvaluatorResponseJsonSchemaOutputType.
 const (
-	EvaluatorResponseJsonSchemaOutputTypeBoolean  EvaluatorResponseJsonSchemaOutputType = "boolean"
-	EvaluatorResponseJsonSchemaOutputTypeDecision EvaluatorResponseJsonSchemaOutputType = "decision"
-	EvaluatorResponseJsonSchemaOutputTypeNumber   EvaluatorResponseJsonSchemaOutputType = "number"
-	EvaluatorResponseJsonSchemaOutputTypeString   EvaluatorResponseJsonSchemaOutputType = "string"
+	EvaluatorResponseJsonSchemaOutputTypeBoolean     EvaluatorResponseJsonSchemaOutputType = "boolean"
+	EvaluatorResponseJsonSchemaOutputTypeCategorical EvaluatorResponseJsonSchemaOutputType = "categorical"
+	EvaluatorResponseJsonSchemaOutputTypeNumber      EvaluatorResponseJsonSchemaOutputType = "number"
+	EvaluatorResponseJsonSchemaOutputTypeString      EvaluatorResponseJsonSchemaOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseJsonSchemaOutputType enum.
@@ -852,7 +831,7 @@ func (e EvaluatorResponseJsonSchemaOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponseJsonSchemaOutputTypeBoolean:
 		return true
-	case EvaluatorResponseJsonSchemaOutputTypeDecision:
+	case EvaluatorResponseJsonSchemaOutputTypeCategorical:
 		return true
 	case EvaluatorResponseJsonSchemaOutputTypeNumber:
 		return true
@@ -895,13 +874,13 @@ func (e EvaluatorResponseLlmGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponseLlmGuardrailConfig1Type.
 const (
-	EvaluatorResponseLlmGuardrailConfig1TypeDecision EvaluatorResponseLlmGuardrailConfig1Type = "decision"
+	EvaluatorResponseLlmGuardrailConfig1TypeCategorical EvaluatorResponseLlmGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseLlmGuardrailConfig1Type enum.
 func (e EvaluatorResponseLlmGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponseLlmGuardrailConfig1TypeDecision:
+	case EvaluatorResponseLlmGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -988,10 +967,10 @@ func (e EvaluatorResponseLlmMode) Valid() bool {
 
 // Defines values for EvaluatorResponseLlmOutputType.
 const (
-	EvaluatorResponseLlmOutputTypeBoolean  EvaluatorResponseLlmOutputType = "boolean"
-	EvaluatorResponseLlmOutputTypeDecision EvaluatorResponseLlmOutputType = "decision"
-	EvaluatorResponseLlmOutputTypeNumber   EvaluatorResponseLlmOutputType = "number"
-	EvaluatorResponseLlmOutputTypeString   EvaluatorResponseLlmOutputType = "string"
+	EvaluatorResponseLlmOutputTypeBoolean     EvaluatorResponseLlmOutputType = "boolean"
+	EvaluatorResponseLlmOutputTypeCategorical EvaluatorResponseLlmOutputType = "categorical"
+	EvaluatorResponseLlmOutputTypeNumber      EvaluatorResponseLlmOutputType = "number"
+	EvaluatorResponseLlmOutputTypeString      EvaluatorResponseLlmOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseLlmOutputType enum.
@@ -999,7 +978,7 @@ func (e EvaluatorResponseLlmOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponseLlmOutputTypeBoolean:
 		return true
-	case EvaluatorResponseLlmOutputTypeDecision:
+	case EvaluatorResponseLlmOutputTypeCategorical:
 		return true
 	case EvaluatorResponseLlmOutputTypeNumber:
 		return true
@@ -1042,13 +1021,13 @@ func (e EvaluatorResponsePythonGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponsePythonGuardrailConfig1Type.
 const (
-	EvaluatorResponsePythonGuardrailConfig1TypeDecision EvaluatorResponsePythonGuardrailConfig1Type = "decision"
+	EvaluatorResponsePythonGuardrailConfig1TypeCategorical EvaluatorResponsePythonGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponsePythonGuardrailConfig1Type enum.
 func (e EvaluatorResponsePythonGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponsePythonGuardrailConfig1TypeDecision:
+	case EvaluatorResponsePythonGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1102,10 +1081,10 @@ func (e EvaluatorResponsePythonGuardrailConfig2Type) Valid() bool {
 
 // Defines values for EvaluatorResponsePythonOutputType.
 const (
-	EvaluatorResponsePythonOutputTypeBoolean  EvaluatorResponsePythonOutputType = "boolean"
-	EvaluatorResponsePythonOutputTypeDecision EvaluatorResponsePythonOutputType = "decision"
-	EvaluatorResponsePythonOutputTypeNumber   EvaluatorResponsePythonOutputType = "number"
-	EvaluatorResponsePythonOutputTypeString   EvaluatorResponsePythonOutputType = "string"
+	EvaluatorResponsePythonOutputTypeBoolean     EvaluatorResponsePythonOutputType = "boolean"
+	EvaluatorResponsePythonOutputTypeCategorical EvaluatorResponsePythonOutputType = "categorical"
+	EvaluatorResponsePythonOutputTypeNumber      EvaluatorResponsePythonOutputType = "number"
+	EvaluatorResponsePythonOutputTypeString      EvaluatorResponsePythonOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponsePythonOutputType enum.
@@ -1113,7 +1092,7 @@ func (e EvaluatorResponsePythonOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponsePythonOutputTypeBoolean:
 		return true
-	case EvaluatorResponsePythonOutputTypeDecision:
+	case EvaluatorResponsePythonOutputTypeCategorical:
 		return true
 	case EvaluatorResponsePythonOutputTypeNumber:
 		return true
@@ -1156,13 +1135,13 @@ func (e EvaluatorResponseRagasGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponseRagasGuardrailConfig1Type.
 const (
-	EvaluatorResponseRagasGuardrailConfig1TypeDecision EvaluatorResponseRagasGuardrailConfig1Type = "decision"
+	EvaluatorResponseRagasGuardrailConfig1TypeCategorical EvaluatorResponseRagasGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseRagasGuardrailConfig1Type enum.
 func (e EvaluatorResponseRagasGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponseRagasGuardrailConfig1TypeDecision:
+	case EvaluatorResponseRagasGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1216,10 +1195,10 @@ func (e EvaluatorResponseRagasGuardrailConfig2Type) Valid() bool {
 
 // Defines values for EvaluatorResponseRagasOutputType.
 const (
-	EvaluatorResponseRagasOutputTypeBoolean  EvaluatorResponseRagasOutputType = "boolean"
-	EvaluatorResponseRagasOutputTypeDecision EvaluatorResponseRagasOutputType = "decision"
-	EvaluatorResponseRagasOutputTypeNumber   EvaluatorResponseRagasOutputType = "number"
-	EvaluatorResponseRagasOutputTypeString   EvaluatorResponseRagasOutputType = "string"
+	EvaluatorResponseRagasOutputTypeBoolean     EvaluatorResponseRagasOutputType = "boolean"
+	EvaluatorResponseRagasOutputTypeCategorical EvaluatorResponseRagasOutputType = "categorical"
+	EvaluatorResponseRagasOutputTypeNumber      EvaluatorResponseRagasOutputType = "number"
+	EvaluatorResponseRagasOutputTypeString      EvaluatorResponseRagasOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseRagasOutputType enum.
@@ -1227,7 +1206,7 @@ func (e EvaluatorResponseRagasOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponseRagasOutputTypeBoolean:
 		return true
-	case EvaluatorResponseRagasOutputTypeDecision:
+	case EvaluatorResponseRagasOutputTypeCategorical:
 		return true
 	case EvaluatorResponseRagasOutputTypeNumber:
 		return true
@@ -1318,13 +1297,13 @@ func (e EvaluatorResponseTypescriptGuardrailConfig0Type) Valid() bool {
 
 // Defines values for EvaluatorResponseTypescriptGuardrailConfig1Type.
 const (
-	EvaluatorResponseTypescriptGuardrailConfig1TypeDecision EvaluatorResponseTypescriptGuardrailConfig1Type = "decision"
+	EvaluatorResponseTypescriptGuardrailConfig1TypeCategorical EvaluatorResponseTypescriptGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseTypescriptGuardrailConfig1Type enum.
 func (e EvaluatorResponseTypescriptGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case EvaluatorResponseTypescriptGuardrailConfig1TypeDecision:
+	case EvaluatorResponseTypescriptGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1378,10 +1357,10 @@ func (e EvaluatorResponseTypescriptGuardrailConfig2Type) Valid() bool {
 
 // Defines values for EvaluatorResponseTypescriptOutputType.
 const (
-	EvaluatorResponseTypescriptOutputTypeBoolean  EvaluatorResponseTypescriptOutputType = "boolean"
-	EvaluatorResponseTypescriptOutputTypeDecision EvaluatorResponseTypescriptOutputType = "decision"
-	EvaluatorResponseTypescriptOutputTypeNumber   EvaluatorResponseTypescriptOutputType = "number"
-	EvaluatorResponseTypescriptOutputTypeString   EvaluatorResponseTypescriptOutputType = "string"
+	EvaluatorResponseTypescriptOutputTypeBoolean     EvaluatorResponseTypescriptOutputType = "boolean"
+	EvaluatorResponseTypescriptOutputTypeCategorical EvaluatorResponseTypescriptOutputType = "categorical"
+	EvaluatorResponseTypescriptOutputTypeNumber      EvaluatorResponseTypescriptOutputType = "number"
+	EvaluatorResponseTypescriptOutputTypeString      EvaluatorResponseTypescriptOutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the EvaluatorResponseTypescriptOutputType enum.
@@ -1389,7 +1368,7 @@ func (e EvaluatorResponseTypescriptOutputType) Valid() bool {
 	switch e {
 	case EvaluatorResponseTypescriptOutputTypeBoolean:
 		return true
-	case EvaluatorResponseTypescriptOutputTypeDecision:
+	case EvaluatorResponseTypescriptOutputTypeCategorical:
 		return true
 	case EvaluatorResponseTypescriptOutputTypeNumber:
 		return true
@@ -1432,13 +1411,13 @@ func (e CreateEvalJSONBody00GuardrailConfig0Type) Valid() bool {
 
 // Defines values for CreateEvalJSONBody00GuardrailConfig1Type.
 const (
-	CreateEvalJSONBody00GuardrailConfig1TypeDecision CreateEvalJSONBody00GuardrailConfig1Type = "decision"
+	CreateEvalJSONBody00GuardrailConfig1TypeCategorical CreateEvalJSONBody00GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the CreateEvalJSONBody00GuardrailConfig1Type enum.
 func (e CreateEvalJSONBody00GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case CreateEvalJSONBody00GuardrailConfig1TypeDecision:
+	case CreateEvalJSONBody00GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1507,10 +1486,10 @@ func (e CreateEvalJSONBody00Mode) Valid() bool {
 
 // Defines values for CreateEvalJSONBody00OutputType.
 const (
-	CreateEvalJSONBody00OutputTypeBoolean  CreateEvalJSONBody00OutputType = "boolean"
-	CreateEvalJSONBody00OutputTypeDecision CreateEvalJSONBody00OutputType = "decision"
-	CreateEvalJSONBody00OutputTypeNumber   CreateEvalJSONBody00OutputType = "number"
-	CreateEvalJSONBody00OutputTypeString   CreateEvalJSONBody00OutputType = "string"
+	CreateEvalJSONBody00OutputTypeBoolean     CreateEvalJSONBody00OutputType = "boolean"
+	CreateEvalJSONBody00OutputTypeCategorical CreateEvalJSONBody00OutputType = "categorical"
+	CreateEvalJSONBody00OutputTypeNumber      CreateEvalJSONBody00OutputType = "number"
+	CreateEvalJSONBody00OutputTypeString      CreateEvalJSONBody00OutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the CreateEvalJSONBody00OutputType enum.
@@ -1518,7 +1497,7 @@ func (e CreateEvalJSONBody00OutputType) Valid() bool {
 	switch e {
 	case CreateEvalJSONBody00OutputTypeBoolean:
 		return true
-	case CreateEvalJSONBody00OutputTypeDecision:
+	case CreateEvalJSONBody00OutputTypeCategorical:
 		return true
 	case CreateEvalJSONBody00OutputTypeNumber:
 		return true
@@ -1561,13 +1540,13 @@ func (e CreateEvalJSONBody01GuardrailConfig0Type) Valid() bool {
 
 // Defines values for CreateEvalJSONBody01GuardrailConfig1Type.
 const (
-	CreateEvalJSONBody01GuardrailConfig1TypeDecision CreateEvalJSONBody01GuardrailConfig1Type = "decision"
+	CreateEvalJSONBody01GuardrailConfig1TypeCategorical CreateEvalJSONBody01GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the CreateEvalJSONBody01GuardrailConfig1Type enum.
 func (e CreateEvalJSONBody01GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case CreateEvalJSONBody01GuardrailConfig1TypeDecision:
+	case CreateEvalJSONBody01GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1651,10 +1630,10 @@ func (e CreateEvalJSONBody01Mode) Valid() bool {
 
 // Defines values for CreateEvalJSONBody01OutputType.
 const (
-	CreateEvalJSONBody01OutputTypeBoolean  CreateEvalJSONBody01OutputType = "boolean"
-	CreateEvalJSONBody01OutputTypeDecision CreateEvalJSONBody01OutputType = "decision"
-	CreateEvalJSONBody01OutputTypeNumber   CreateEvalJSONBody01OutputType = "number"
-	CreateEvalJSONBody01OutputTypeString   CreateEvalJSONBody01OutputType = "string"
+	CreateEvalJSONBody01OutputTypeBoolean     CreateEvalJSONBody01OutputType = "boolean"
+	CreateEvalJSONBody01OutputTypeCategorical CreateEvalJSONBody01OutputType = "categorical"
+	CreateEvalJSONBody01OutputTypeNumber      CreateEvalJSONBody01OutputType = "number"
+	CreateEvalJSONBody01OutputTypeString      CreateEvalJSONBody01OutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the CreateEvalJSONBody01OutputType enum.
@@ -1662,7 +1641,7 @@ func (e CreateEvalJSONBody01OutputType) Valid() bool {
 	switch e {
 	case CreateEvalJSONBody01OutputTypeBoolean:
 		return true
-	case CreateEvalJSONBody01OutputTypeDecision:
+	case CreateEvalJSONBody01OutputTypeCategorical:
 		return true
 	case CreateEvalJSONBody01OutputTypeNumber:
 		return true
@@ -1705,13 +1684,13 @@ func (e CreateEvalJSONBody1GuardrailConfig0Type) Valid() bool {
 
 // Defines values for CreateEvalJSONBody1GuardrailConfig1Type.
 const (
-	CreateEvalJSONBody1GuardrailConfig1TypeDecision CreateEvalJSONBody1GuardrailConfig1Type = "decision"
+	CreateEvalJSONBody1GuardrailConfig1TypeCategorical CreateEvalJSONBody1GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the CreateEvalJSONBody1GuardrailConfig1Type enum.
 func (e CreateEvalJSONBody1GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case CreateEvalJSONBody1GuardrailConfig1TypeDecision:
+	case CreateEvalJSONBody1GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1813,13 +1792,13 @@ func (e GetEval200JSONResponseBody0GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody0GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody0GuardrailConfig1TypeDecision GetEval200JSONResponseBody0GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody0GuardrailConfig1TypeCategorical GetEval200JSONResponseBody0GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody0GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody0GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody0GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody0GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -1909,10 +1888,10 @@ func (e GetEval200JSONResponseBody0Mode) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody0OutputType.
 const (
-	GetEval200JSONResponseBody0OutputTypeBoolean  GetEval200JSONResponseBody0OutputType = "boolean"
-	GetEval200JSONResponseBody0OutputTypeDecision GetEval200JSONResponseBody0OutputType = "decision"
-	GetEval200JSONResponseBody0OutputTypeNumber   GetEval200JSONResponseBody0OutputType = "number"
-	GetEval200JSONResponseBody0OutputTypeString   GetEval200JSONResponseBody0OutputType = "string"
+	GetEval200JSONResponseBody0OutputTypeBoolean     GetEval200JSONResponseBody0OutputType = "boolean"
+	GetEval200JSONResponseBody0OutputTypeCategorical GetEval200JSONResponseBody0OutputType = "categorical"
+	GetEval200JSONResponseBody0OutputTypeNumber      GetEval200JSONResponseBody0OutputType = "number"
+	GetEval200JSONResponseBody0OutputTypeString      GetEval200JSONResponseBody0OutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody0OutputType enum.
@@ -1920,7 +1899,7 @@ func (e GetEval200JSONResponseBody0OutputType) Valid() bool {
 	switch e {
 	case GetEval200JSONResponseBody0OutputTypeBoolean:
 		return true
-	case GetEval200JSONResponseBody0OutputTypeDecision:
+	case GetEval200JSONResponseBody0OutputTypeCategorical:
 		return true
 	case GetEval200JSONResponseBody0OutputTypeNumber:
 		return true
@@ -2443,13 +2422,13 @@ func (e GetEval200JSONResponseBody1GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody1GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody1GuardrailConfig1TypeDecision GetEval200JSONResponseBody1GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody1GuardrailConfig1TypeCategorical GetEval200JSONResponseBody1GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody1GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody1GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody1GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody1GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -2503,10 +2482,10 @@ func (e GetEval200JSONResponseBody1GuardrailConfig2Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody1OutputType.
 const (
-	GetEval200JSONResponseBody1OutputTypeBoolean  GetEval200JSONResponseBody1OutputType = "boolean"
-	GetEval200JSONResponseBody1OutputTypeDecision GetEval200JSONResponseBody1OutputType = "decision"
-	GetEval200JSONResponseBody1OutputTypeNumber   GetEval200JSONResponseBody1OutputType = "number"
-	GetEval200JSONResponseBody1OutputTypeString   GetEval200JSONResponseBody1OutputType = "string"
+	GetEval200JSONResponseBody1OutputTypeBoolean     GetEval200JSONResponseBody1OutputType = "boolean"
+	GetEval200JSONResponseBody1OutputTypeCategorical GetEval200JSONResponseBody1OutputType = "categorical"
+	GetEval200JSONResponseBody1OutputTypeNumber      GetEval200JSONResponseBody1OutputType = "number"
+	GetEval200JSONResponseBody1OutputTypeString      GetEval200JSONResponseBody1OutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody1OutputType enum.
@@ -2514,7 +2493,7 @@ func (e GetEval200JSONResponseBody1OutputType) Valid() bool {
 	switch e {
 	case GetEval200JSONResponseBody1OutputTypeBoolean:
 		return true
-	case GetEval200JSONResponseBody1OutputTypeDecision:
+	case GetEval200JSONResponseBody1OutputTypeCategorical:
 		return true
 	case GetEval200JSONResponseBody1OutputTypeNumber:
 		return true
@@ -2557,13 +2536,13 @@ func (e GetEval200JSONResponseBody2GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody2GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody2GuardrailConfig1TypeDecision GetEval200JSONResponseBody2GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody2GuardrailConfig1TypeCategorical GetEval200JSONResponseBody2GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody2GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody2GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody2GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody2GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -2710,13 +2689,13 @@ func (e GetEval200JSONResponseBody3GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody3GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody3GuardrailConfig1TypeDecision GetEval200JSONResponseBody3GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody3GuardrailConfig1TypeCategorical GetEval200JSONResponseBody3GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody3GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody3GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody3GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody3GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -2815,13 +2794,13 @@ func (e GetEval200JSONResponseBody4GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody4GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody4GuardrailConfig1TypeDecision GetEval200JSONResponseBody4GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody4GuardrailConfig1TypeCategorical GetEval200JSONResponseBody4GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody4GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody4GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody4GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody4GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -2893,10 +2872,10 @@ func (e GetEval200JSONResponseBody4Method) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody4OutputType.
 const (
-	GetEval200JSONResponseBody4OutputTypeBoolean  GetEval200JSONResponseBody4OutputType = "boolean"
-	GetEval200JSONResponseBody4OutputTypeDecision GetEval200JSONResponseBody4OutputType = "decision"
-	GetEval200JSONResponseBody4OutputTypeNumber   GetEval200JSONResponseBody4OutputType = "number"
-	GetEval200JSONResponseBody4OutputTypeString   GetEval200JSONResponseBody4OutputType = "string"
+	GetEval200JSONResponseBody4OutputTypeBoolean     GetEval200JSONResponseBody4OutputType = "boolean"
+	GetEval200JSONResponseBody4OutputTypeCategorical GetEval200JSONResponseBody4OutputType = "categorical"
+	GetEval200JSONResponseBody4OutputTypeNumber      GetEval200JSONResponseBody4OutputType = "number"
+	GetEval200JSONResponseBody4OutputTypeString      GetEval200JSONResponseBody4OutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody4OutputType enum.
@@ -2904,7 +2883,7 @@ func (e GetEval200JSONResponseBody4OutputType) Valid() bool {
 	switch e {
 	case GetEval200JSONResponseBody4OutputTypeBoolean:
 		return true
-	case GetEval200JSONResponseBody4OutputTypeDecision:
+	case GetEval200JSONResponseBody4OutputTypeCategorical:
 		return true
 	case GetEval200JSONResponseBody4OutputTypeNumber:
 		return true
@@ -2947,13 +2926,13 @@ func (e GetEval200JSONResponseBody5GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody5GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody5GuardrailConfig1TypeDecision GetEval200JSONResponseBody5GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody5GuardrailConfig1TypeCategorical GetEval200JSONResponseBody5GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody5GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody5GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody5GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody5GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -3055,13 +3034,13 @@ func (e GetEval200JSONResponseBody6GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody6GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody6GuardrailConfig1TypeDecision GetEval200JSONResponseBody6GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody6GuardrailConfig1TypeCategorical GetEval200JSONResponseBody6GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody6GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody6GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody6GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody6GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -3115,10 +3094,10 @@ func (e GetEval200JSONResponseBody6GuardrailConfig2Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody6OutputType.
 const (
-	GetEval200JSONResponseBody6OutputTypeBoolean  GetEval200JSONResponseBody6OutputType = "boolean"
-	GetEval200JSONResponseBody6OutputTypeDecision GetEval200JSONResponseBody6OutputType = "decision"
-	GetEval200JSONResponseBody6OutputTypeNumber   GetEval200JSONResponseBody6OutputType = "number"
-	GetEval200JSONResponseBody6OutputTypeString   GetEval200JSONResponseBody6OutputType = "string"
+	GetEval200JSONResponseBody6OutputTypeBoolean     GetEval200JSONResponseBody6OutputType = "boolean"
+	GetEval200JSONResponseBody6OutputTypeCategorical GetEval200JSONResponseBody6OutputType = "categorical"
+	GetEval200JSONResponseBody6OutputTypeNumber      GetEval200JSONResponseBody6OutputType = "number"
+	GetEval200JSONResponseBody6OutputTypeString      GetEval200JSONResponseBody6OutputType = "string"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody6OutputType enum.
@@ -3126,7 +3105,7 @@ func (e GetEval200JSONResponseBody6OutputType) Valid() bool {
 	switch e {
 	case GetEval200JSONResponseBody6OutputTypeBoolean:
 		return true
-	case GetEval200JSONResponseBody6OutputTypeDecision:
+	case GetEval200JSONResponseBody6OutputTypeCategorical:
 		return true
 	case GetEval200JSONResponseBody6OutputTypeNumber:
 		return true
@@ -3169,13 +3148,13 @@ func (e GetEval200JSONResponseBody7GuardrailConfig0Type) Valid() bool {
 
 // Defines values for GetEval200JSONResponseBody7GuardrailConfig1Type.
 const (
-	GetEval200JSONResponseBody7GuardrailConfig1TypeDecision GetEval200JSONResponseBody7GuardrailConfig1Type = "decision"
+	GetEval200JSONResponseBody7GuardrailConfig1TypeCategorical GetEval200JSONResponseBody7GuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the GetEval200JSONResponseBody7GuardrailConfig1Type enum.
 func (e GetEval200JSONResponseBody7GuardrailConfig1Type) Valid() bool {
 	switch e {
-	case GetEval200JSONResponseBody7GuardrailConfig1TypeDecision:
+	case GetEval200JSONResponseBody7GuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -3274,13 +3253,13 @@ func (e UpdateEvalJSONBodyGuardrailConfig0Type) Valid() bool {
 
 // Defines values for UpdateEvalJSONBodyGuardrailConfig1Type.
 const (
-	UpdateEvalJSONBodyGuardrailConfig1TypeDecision UpdateEvalJSONBodyGuardrailConfig1Type = "decision"
+	UpdateEvalJSONBodyGuardrailConfig1TypeCategorical UpdateEvalJSONBodyGuardrailConfig1Type = "categorical"
 )
 
 // Valid indicates whether the value is a known member of the UpdateEvalJSONBodyGuardrailConfig1Type enum.
 func (e UpdateEvalJSONBodyGuardrailConfig1Type) Valid() bool {
 	switch e {
-	case UpdateEvalJSONBodyGuardrailConfig1TypeDecision:
+	case UpdateEvalJSONBodyGuardrailConfig1TypeCategorical:
 		return true
 	default:
 		return false
@@ -3574,32 +3553,6 @@ type EmbeddingDimensionSupport struct {
 	Min     *int64   `json:"min,omitempty"`
 	Options *[]int64 `json:"options,omitempty"`
 }
-
-// EvaluatorDecisionQuestion A question the evaluator answers, in the same shape as a Decisions API question. Its pass condition lives in the decision guardrail (`guardrail_config.pass_criteria`), under the same question name.
-type EvaluatorDecisionQuestion struct {
-	// Criteria For `noul`, optional descriptions of the `true` and `false` answers. For `choice`, each option mapped to a description or null (at least 2). For `score`, the level descriptions from lowest to highest (at least 2).
-	Criteria *EvaluatorDecisionQuestion_Criteria `json:"criteria,omitempty"`
-
-	// Instructions What the question asks. `{{path}}` names a field of the evaluated state, such as `{{output.response}}`.
-	Instructions string `json:"instructions"`
-
-	// Type `noul` answers true or false, `choice` picks one option and `score` picks one ordered level.
-	Type EvaluatorDecisionQuestionType `json:"type"`
-}
-
-// EvaluatorDecisionQuestionCriteria0 defines model for EvaluatorDecisionQuestion.Criteria.0.
-type EvaluatorDecisionQuestionCriteria0 map[string]*string
-
-// EvaluatorDecisionQuestionCriteria1 defines model for EvaluatorDecisionQuestion.Criteria.1.
-type EvaluatorDecisionQuestionCriteria1 = []string
-
-// EvaluatorDecisionQuestion_Criteria For `noul`, optional descriptions of the `true` and `false` answers. For `choice`, each option mapped to a description or null (at least 2). For `score`, the level descriptions from lowest to highest (at least 2).
-type EvaluatorDecisionQuestion_Criteria struct {
-	union json.RawMessage
-}
-
-// EvaluatorDecisionQuestionType `noul` answers true or false, `choice` picks one option and `score` picks one ordered level.
-type EvaluatorDecisionQuestionType string
 
 // EvaluatorResponseFunction defines model for EvaluatorResponseFunction.
 type EvaluatorResponseFunction struct {
@@ -3909,16 +3862,10 @@ type EvaluatorResponseFunctionGuardrailConfig0Type string
 
 // EvaluatorResponseFunctionGuardrailConfig1 defines model for EvaluatorResponseFunction.GuardrailConfig.1.
 type EvaluatorResponseFunctionGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponseFunctionGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                         `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                         `json:"enabled,omitempty"`
+	Type           EvaluatorResponseFunctionGuardrailConfig1Type `json:"type"`
+	Values         []string                                      `json:"values"`
 }
 
 // EvaluatorResponseFunctionGuardrailConfig1Type defines model for EvaluatorResponseFunction.GuardrailConfig.1.Type.
@@ -3988,16 +3935,10 @@ type EvaluatorResponseHttpGuardrailConfig0Type string
 
 // EvaluatorResponseHttpGuardrailConfig1 defines model for EvaluatorResponseHttp.GuardrailConfig.1.
 type EvaluatorResponseHttpGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponseHttpGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                     `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                     `json:"enabled,omitempty"`
+	Type           EvaluatorResponseHttpGuardrailConfig1Type `json:"type"`
+	Values         []string                                  `json:"values"`
 }
 
 // EvaluatorResponseHttpGuardrailConfig1Type defines model for EvaluatorResponseHttp.GuardrailConfig.1.Type.
@@ -4067,16 +4008,10 @@ type EvaluatorResponseJsonSchemaGuardrailConfig0Type string
 
 // EvaluatorResponseJsonSchemaGuardrailConfig1 defines model for EvaluatorResponseJsonSchema.GuardrailConfig.1.
 type EvaluatorResponseJsonSchemaGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponseJsonSchemaGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           EvaluatorResponseJsonSchemaGuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // EvaluatorResponseJsonSchemaGuardrailConfig1Type defines model for EvaluatorResponseJsonSchema.GuardrailConfig.1.Type.
@@ -4110,18 +4045,14 @@ type EvaluatorResponseJsonSchemaType string
 
 // EvaluatorResponseLlm defines model for EvaluatorResponseLlm.
 type EvaluatorResponseLlm struct {
-	UnderscoreId string  `json:"_id"`
-	Created      *string `json:"created,omitempty"`
-	DatasetId    *string `json:"dataset_id,omitempty"`
-
-	// DecisionQuestions Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
-	DecisionQuestions *struct {
-		// Order Question names in the order the user arranged them, since `questions` is a map and keeps no order. Lists every question exactly once.
-		Order []string `json:"order"`
-
-		// Questions Questions keyed by name, in the same shape as `questions` in a Decisions request.
-		Questions map[string]EvaluatorDecisionQuestion `json:"questions"`
-	} `json:"decision_questions,omitempty"`
+	UnderscoreId      string `json:"_id"`
+	CategoricalLabels *[]struct {
+		Description *string `json:"description,omitempty"`
+		Value       string  `json:"value"`
+	} `json:"categorical_labels,omitempty"`
+	Categories      *[]string                             `json:"categories,omitempty"`
+	Created         *string                               `json:"created,omitempty"`
+	DatasetId       *string                               `json:"dataset_id,omitempty"`
 	Description     string                                `json:"description"`
 	GuardrailConfig *EvaluatorResponseLlm_GuardrailConfig `json:"guardrail_config,omitempty"`
 	Jury            *struct {
@@ -4156,10 +4087,8 @@ type EvaluatorResponseLlm struct {
 	OutputType EvaluatorResponseLlmOutputType `json:"output_type"`
 
 	// ProjectId Unique identifier of the project owning this evaluator.
-	ProjectId *string `json:"project_id,omitempty"`
-
-	// Prompt The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
-	Prompt      *string `json:"prompt,omitempty"`
+	ProjectId   *string `json:"project_id,omitempty"`
+	Prompt      string  `json:"prompt"`
 	Repetitions *int    `json:"repetitions,omitempty"`
 
 	// Timeout Maximum time in milliseconds the evaluator may run. A request can shorten it but not extend it. Defaults to 60000.
@@ -4182,16 +4111,10 @@ type EvaluatorResponseLlmGuardrailConfig0Type string
 
 // EvaluatorResponseLlmGuardrailConfig1 defines model for EvaluatorResponseLlm.GuardrailConfig.1.
 type EvaluatorResponseLlmGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponseLlmGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                    `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                    `json:"enabled,omitempty"`
+	Type           EvaluatorResponseLlmGuardrailConfig1Type `json:"type"`
+	Values         []string                                 `json:"values"`
 }
 
 // EvaluatorResponseLlmGuardrailConfig1Type defines model for EvaluatorResponseLlm.GuardrailConfig.1.Type.
@@ -4264,16 +4187,10 @@ type EvaluatorResponsePythonGuardrailConfig0Type string
 
 // EvaluatorResponsePythonGuardrailConfig1 defines model for EvaluatorResponsePython.GuardrailConfig.1.
 type EvaluatorResponsePythonGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponsePythonGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                       `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                       `json:"enabled,omitempty"`
+	Type           EvaluatorResponsePythonGuardrailConfig1Type `json:"type"`
+	Values         []string                                    `json:"values"`
 }
 
 // EvaluatorResponsePythonGuardrailConfig1Type defines model for EvaluatorResponsePython.GuardrailConfig.1.Type.
@@ -4341,16 +4258,10 @@ type EvaluatorResponseRagasGuardrailConfig0Type string
 
 // EvaluatorResponseRagasGuardrailConfig1 defines model for EvaluatorResponseRagas.GuardrailConfig.1.
 type EvaluatorResponseRagasGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponseRagasGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                      `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                      `json:"enabled,omitempty"`
+	Type           EvaluatorResponseRagasGuardrailConfig1Type `json:"type"`
+	Values         []string                                   `json:"values"`
 }
 
 // EvaluatorResponseRagasGuardrailConfig1Type defines model for EvaluatorResponseRagas.GuardrailConfig.1.Type.
@@ -4420,16 +4331,10 @@ type EvaluatorResponseTypescriptGuardrailConfig0Type string
 
 // EvaluatorResponseTypescriptGuardrailConfig1 defines model for EvaluatorResponseTypescript.GuardrailConfig.1.
 type EvaluatorResponseTypescriptGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type EvaluatorResponseTypescriptGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           EvaluatorResponseTypescriptGuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // EvaluatorResponseTypescriptGuardrailConfig1Type defines model for EvaluatorResponseTypescript.GuardrailConfig.1.Type.
@@ -4867,16 +4772,12 @@ type CreateEvalJSONBody0 struct {
 
 // CreateEvalJSONBody00 defines parameters for CreateEval.
 type CreateEvalJSONBody00 struct {
-	DatasetId *string `json:"dataset_id,omitempty"`
-
-	// DecisionQuestions Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
-	DecisionQuestions *struct {
-		// Order Question names in the order the user arranged them, since `questions` is a map and keeps no order. Lists every question exactly once.
-		Order []string `json:"order"`
-
-		// Questions Questions keyed by name, in the same shape as `questions` in a Decisions request.
-		Questions map[string]EvaluatorDecisionQuestion `json:"questions"`
-	} `json:"decision_questions,omitempty"`
+	CategoricalLabels *[]struct {
+		Description *string `json:"description,omitempty"`
+		Value       string  `json:"value"`
+	} `json:"categorical_labels,omitempty"`
+	Categories      *[]string                               `json:"categories,omitempty"`
+	DatasetId       *string                                 `json:"dataset_id,omitempty"`
 	Description     *string                                 `json:"description,omitempty"`
 	GuardrailConfig *CreateEvalJSONBody_0_0_GuardrailConfig `json:"guardrail_config,omitempty"`
 	Key             string                                  `json:"key"`
@@ -4890,10 +4791,8 @@ type CreateEvalJSONBody00 struct {
 	Path *string `json:"path,omitempty"`
 
 	// ProjectId Unique identifier of the project that owns the evaluator, as returned by `GET /v2/projects`. Mutually exclusive with `path`.
-	ProjectId *string `json:"project_id,omitempty"`
-
-	// Prompt The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
-	Prompt      *string `json:"prompt,omitempty"`
+	ProjectId   *string `json:"project_id,omitempty"`
+	Prompt      string  `json:"prompt"`
 	Repetitions *int    `json:"repetitions,omitempty"`
 
 	// Timeout Maximum time in milliseconds the evaluator may run. A request can shorten it but not extend it. Defaults to 60000.
@@ -4914,16 +4813,10 @@ type CreateEvalJSONBody00GuardrailConfig0Type string
 
 // CreateEvalJSONBody00GuardrailConfig1 defines parameters for CreateEval.
 type CreateEvalJSONBody00GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type CreateEvalJSONBody00GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                    `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                    `json:"enabled,omitempty"`
+	Type           CreateEvalJSONBody00GuardrailConfig1Type `json:"type"`
+	Values         []string                                 `json:"values"`
 }
 
 // CreateEvalJSONBody00GuardrailConfig1Type defines parameters for CreateEval.
@@ -4960,16 +4853,12 @@ type CreateEvalJSONBody00Type string
 
 // CreateEvalJSONBody01 defines parameters for CreateEval.
 type CreateEvalJSONBody01 struct {
-	DatasetId *string `json:"dataset_id,omitempty"`
-
-	// DecisionQuestions Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
-	DecisionQuestions *struct {
-		// Order Question names in the order the user arranged them, since `questions` is a map and keeps no order. Lists every question exactly once.
-		Order []string `json:"order"`
-
-		// Questions Questions keyed by name, in the same shape as `questions` in a Decisions request.
-		Questions map[string]EvaluatorDecisionQuestion `json:"questions"`
-	} `json:"decision_questions,omitempty"`
+	CategoricalLabels *[]struct {
+		Description *string `json:"description,omitempty"`
+		Value       string  `json:"value"`
+	} `json:"categorical_labels,omitempty"`
+	Categories      *[]string                               `json:"categories,omitempty"`
+	DatasetId       *string                                 `json:"dataset_id,omitempty"`
 	Description     *string                                 `json:"description,omitempty"`
 	GuardrailConfig *CreateEvalJSONBody_0_1_GuardrailConfig `json:"guardrail_config,omitempty"`
 	Jury            struct {
@@ -5006,10 +4895,8 @@ type CreateEvalJSONBody01 struct {
 	Path *string `json:"path,omitempty"`
 
 	// ProjectId Unique identifier of the project that owns the evaluator, as returned by `GET /v2/projects`. Mutually exclusive with `path`.
-	ProjectId *string `json:"project_id,omitempty"`
-
-	// Prompt The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
-	Prompt      *string `json:"prompt,omitempty"`
+	ProjectId   *string `json:"project_id,omitempty"`
+	Prompt      string  `json:"prompt"`
 	Repetitions *int    `json:"repetitions,omitempty"`
 
 	// Timeout Maximum time in milliseconds the evaluator may run. A request can shorten it but not extend it. Defaults to 60000.
@@ -5030,16 +4917,10 @@ type CreateEvalJSONBody01GuardrailConfig0Type string
 
 // CreateEvalJSONBody01GuardrailConfig1 defines parameters for CreateEval.
 type CreateEvalJSONBody01GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type CreateEvalJSONBody01GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                    `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                    `json:"enabled,omitempty"`
+	Type           CreateEvalJSONBody01GuardrailConfig1Type `json:"type"`
+	Values         []string                                 `json:"values"`
 }
 
 // CreateEvalJSONBody01GuardrailConfig1Type defines parameters for CreateEval.
@@ -5109,16 +4990,10 @@ type CreateEvalJSONBody1GuardrailConfig0Type string
 
 // CreateEvalJSONBody1GuardrailConfig1 defines parameters for CreateEval.
 type CreateEvalJSONBody1GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type CreateEvalJSONBody1GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                   `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                   `json:"enabled,omitempty"`
+	Type           CreateEvalJSONBody1GuardrailConfig1Type `json:"type"`
+	Values         []string                                `json:"values"`
 }
 
 // CreateEvalJSONBody1GuardrailConfig1Type defines parameters for CreateEval.
@@ -5157,19 +5032,15 @@ type CreateEval200JSONResponseBody struct {
 
 // GetEval200JSONResponseBody0 defines parameters for GetEval.
 type GetEval200JSONResponseBody0 struct {
-	UnderscoreId string  `json:"_id"`
-	Created      *string `json:"created,omitempty"`
-	CreatedById  *string `json:"created_by_id,omitempty"`
-	DatasetId    *string `json:"dataset_id,omitempty"`
-
-	// DecisionQuestions Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
-	DecisionQuestions *struct {
-		// Order Question names in the order the user arranged them, since `questions` is a map and keeps no order. Lists every question exactly once.
-		Order []string `json:"order"`
-
-		// Questions Questions keyed by name, in the same shape as `questions` in a Decisions request.
-		Questions map[string]EvaluatorDecisionQuestion `json:"questions"`
-	} `json:"decision_questions,omitempty"`
+	UnderscoreId      string `json:"_id"`
+	CategoricalLabels *[]struct {
+		Description *string `json:"description,omitempty"`
+		Value       string  `json:"value"`
+	} `json:"categorical_labels,omitempty"`
+	Categories      *[]string                                     `json:"categories,omitempty"`
+	Created         *string                                       `json:"created,omitempty"`
+	CreatedById     *string                                       `json:"created_by_id,omitempty"`
+	DatasetId       *string                                       `json:"dataset_id,omitempty"`
 	Description     string                                        `json:"description"`
 	DisplayName     string                                        `json:"display_name"`
 	DomainId        string                                        `json:"domain_id"`
@@ -5280,10 +5151,8 @@ type GetEval200JSONResponseBody0 struct {
 	Owner      string                                 `json:"owner"`
 
 	// ProjectId Unique identifier of the project owning this evaluator.
-	ProjectId *string `json:"project_id,omitempty"`
-
-	// Prompt The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
-	Prompt      *string `json:"prompt,omitempty"`
+	ProjectId   *string `json:"project_id,omitempty"`
+	Prompt      string  `json:"prompt"`
 	Repetitions *int    `json:"repetitions,omitempty"`
 
 	// Timeout Maximum time in milliseconds the evaluator may run. A request can shorten it but not extend it. Defaults to 60000.
@@ -5306,16 +5175,10 @@ type GetEval200JSONResponseBody0GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody0GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody0GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody0GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody0GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody0GuardrailConfig1Type defines parameters for GetEval.
@@ -5671,16 +5534,10 @@ type GetEval200JSONResponseBody1GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody1GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody1GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody1GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody1GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody1GuardrailConfig1Type defines parameters for GetEval.
@@ -5761,16 +5618,10 @@ type GetEval200JSONResponseBody2GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody2GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody2GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody2GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody2GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody2GuardrailConfig1Type defines parameters for GetEval.
@@ -5850,16 +5701,10 @@ type GetEval200JSONResponseBody3GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody3GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody3GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody3GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody3GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody3GuardrailConfig1Type defines parameters for GetEval.
@@ -5941,16 +5786,10 @@ type GetEval200JSONResponseBody4GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody4GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody4GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody4GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody4GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody4GuardrailConfig1Type defines parameters for GetEval.
@@ -6030,16 +5869,10 @@ type GetEval200JSONResponseBody5GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody5GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody5GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody5GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody5GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody5GuardrailConfig1Type defines parameters for GetEval.
@@ -6118,16 +5951,10 @@ type GetEval200JSONResponseBody6GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody6GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody6GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody6GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody6GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody6GuardrailConfig1Type defines parameters for GetEval.
@@ -6207,16 +6034,10 @@ type GetEval200JSONResponseBody7GuardrailConfig0Type string
 
 // GetEval200JSONResponseBody7GuardrailConfig1 defines parameters for GetEval.
 type GetEval200JSONResponseBody7GuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type GetEval200JSONResponseBody7GuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                           `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                           `json:"enabled,omitempty"`
+	Type           GetEval200JSONResponseBody7GuardrailConfig1Type `json:"type"`
+	Values         []string                                        `json:"values"`
 }
 
 // GetEval200JSONResponseBody7GuardrailConfig1Type defines parameters for GetEval.
@@ -6255,17 +6076,13 @@ type GetEval200JSONResponseBody struct {
 
 // UpdateEvalJSONBody defines parameters for UpdateEval.
 type UpdateEvalJSONBody struct {
-	Code      *string `json:"code,omitempty"`
-	DatasetId *string `json:"dataset_id,omitempty"`
-
-	// DecisionQuestions Questions a decision LLM evaluator asks in place of a prompt. Required when `output_type` is `decision`.
-	DecisionQuestions *struct {
-		// Order Question names in the order the user arranged them, since `questions` is a map and keeps no order. Lists every question exactly once.
-		Order []string `json:"order"`
-
-		// Questions Questions keyed by name, in the same shape as `questions` in a Decisions request.
-		Questions map[string]EvaluatorDecisionQuestion `json:"questions"`
-	} `json:"decision_questions,omitempty"`
+	CategoricalLabels *[]struct {
+		Description *string `json:"description,omitempty"`
+		Value       string  `json:"value"`
+	} `json:"categorical_labels,omitempty"`
+	Categories      *[]string                           `json:"categories,omitempty"`
+	Code            *string                             `json:"code,omitempty"`
+	DatasetId       *string                             `json:"dataset_id,omitempty"`
 	Description     *string                             `json:"description,omitempty"`
 	GuardrailConfig *UpdateEvalJSONBody_GuardrailConfig `json:"guardrail_config,omitempty"`
 	Headers         *map[string]string                  `json:"headers,omitempty"`
@@ -6304,9 +6121,7 @@ type UpdateEvalJSONBody struct {
 	Payload *map[string]interface{} `json:"payload,omitempty"`
 
 	// ProjectId Unique identifier of the project that owns the evaluator, as returned by `GET /v2/projects`. Optional on update — the evaluator keeps its current project when omitted; supplying a different id moves it. Mutually exclusive with `path`.
-	ProjectId *string `json:"project_id,omitempty"`
-
-	// Prompt The judge prompt. Required unless `output_type` is `decision`, where each decision question carries its own instructions.
+	ProjectId   *string  `json:"project_id,omitempty"`
 	Prompt      *string  `json:"prompt,omitempty"`
 	Repetitions *float32 `json:"repetitions,omitempty"`
 	Schema      *string  `json:"schema,omitempty"`
@@ -6334,16 +6149,10 @@ type UpdateEvalJSONBodyGuardrailConfig0Type string
 
 // UpdateEvalJSONBodyGuardrailConfig1 defines parameters for UpdateEval.
 type UpdateEvalJSONBodyGuardrailConfig1 struct {
-	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
-	Enabled        *bool `json:"enabled,omitempty"`
-
-	// PassCriteria Pass condition for each decision question, keyed by question name. Use `noul` (expected boolean) for a noul question, `choice` (options that pass) for a choice question and `score` (lowest level index that passes) for a score question. Every question needs a condition.
-	PassCriteria map[string]struct {
-		Choice *[]string `json:"choice,omitempty"`
-		Noul   *bool     `json:"noul,omitempty"`
-		Score  *int      `json:"score,omitempty"`
-	} `json:"pass_criteria"`
-	Type UpdateEvalJSONBodyGuardrailConfig1Type `json:"type"`
+	AlertOnFailure *bool                                  `json:"alert_on_failure,omitempty"`
+	Enabled        *bool                                  `json:"enabled,omitempty"`
+	Type           UpdateEvalJSONBodyGuardrailConfig1Type `json:"type"`
+	Values         []string                               `json:"values"`
 }
 
 // UpdateEvalJSONBodyGuardrailConfig1Type defines parameters for UpdateEval.
@@ -6650,68 +6459,6 @@ type ModelUpdateJSONRequestBody ModelUpdateJSONBody
 
 // ModelEnableJSONRequestBody defines body for ModelEnable for application/json ContentType.
 type ModelEnableJSONRequestBody ModelEnableJSONBody
-
-// AsEvaluatorDecisionQuestionCriteria0 returns the union data inside the EvaluatorDecisionQuestion_Criteria as a EvaluatorDecisionQuestionCriteria0
-func (t EvaluatorDecisionQuestion_Criteria) AsEvaluatorDecisionQuestionCriteria0() (EvaluatorDecisionQuestionCriteria0, error) {
-	var body EvaluatorDecisionQuestionCriteria0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEvaluatorDecisionQuestionCriteria0 overwrites any union data inside the EvaluatorDecisionQuestion_Criteria as the provided EvaluatorDecisionQuestionCriteria0
-func (t *EvaluatorDecisionQuestion_Criteria) FromEvaluatorDecisionQuestionCriteria0(v EvaluatorDecisionQuestionCriteria0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeEvaluatorDecisionQuestionCriteria0 performs a merge with any union data inside the EvaluatorDecisionQuestion_Criteria, using the provided EvaluatorDecisionQuestionCriteria0
-func (t *EvaluatorDecisionQuestion_Criteria) MergeEvaluatorDecisionQuestionCriteria0(v EvaluatorDecisionQuestionCriteria0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsEvaluatorDecisionQuestionCriteria1 returns the union data inside the EvaluatorDecisionQuestion_Criteria as a EvaluatorDecisionQuestionCriteria1
-func (t EvaluatorDecisionQuestion_Criteria) AsEvaluatorDecisionQuestionCriteria1() (EvaluatorDecisionQuestionCriteria1, error) {
-	var body EvaluatorDecisionQuestionCriteria1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEvaluatorDecisionQuestionCriteria1 overwrites any union data inside the EvaluatorDecisionQuestion_Criteria as the provided EvaluatorDecisionQuestionCriteria1
-func (t *EvaluatorDecisionQuestion_Criteria) FromEvaluatorDecisionQuestionCriteria1(v EvaluatorDecisionQuestionCriteria1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeEvaluatorDecisionQuestionCriteria1 performs a merge with any union data inside the EvaluatorDecisionQuestion_Criteria, using the provided EvaluatorDecisionQuestionCriteria1
-func (t *EvaluatorDecisionQuestion_Criteria) MergeEvaluatorDecisionQuestionCriteria1(v EvaluatorDecisionQuestionCriteria1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t EvaluatorDecisionQuestion_Criteria) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *EvaluatorDecisionQuestion_Criteria) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
 
 // AsEvaluatorResponseFunctionFunctionParams0 returns the union data inside the EvaluatorResponseFunction_FunctionParams as a EvaluatorResponseFunctionFunctionParams0
 func (t EvaluatorResponseFunction_FunctionParams) AsEvaluatorResponseFunctionFunctionParams0() (EvaluatorResponseFunctionFunctionParams0, error) {

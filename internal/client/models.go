@@ -25,15 +25,21 @@ type Model struct {
 	ID          string
 	RefID       string // human-readable ref: provider/model_id (workspaceKey@provider/model_id for private models)
 	DisplayName string
-	ModelID     string
-	ModelType   string
-	Region      string // from metadata.region (configuration.region fallback)
-	BaseURL     string // from configuration.base_url
-	Description string // "" when the server omits it
-	Provider    string // configuration/provider discriminator (e.g. "openailike")
-	Owner       string // "system" for system models; workspace id for custom ones
-	Created     string // RFC 3339 (UTC)
-	Updated     string // RFC 3339 (UTC)
+	// ModelID is the document's top-level model_id. For a custom model it is
+	// the immutable slug that forms RefID, which the server takes from the
+	// display name at creation, not the identifier sent to the endpoint.
+	ModelID string
+	// UpstreamModelID is the identifier sent to the model's endpoint:
+	// configuration.model_id, or ModelID for a document that has none.
+	UpstreamModelID string
+	ModelType       string
+	Region          string // from metadata.region (configuration.region fallback)
+	BaseURL         string // from configuration.base_url
+	Description     string // "" when the server omits it
+	Provider        string // configuration/provider discriminator (e.g. "openailike")
+	Owner           string // "system" for system models; workspace id for custom ones
+	Created         string // RFC 3339 (UTC)
+	Updated         string // RFC 3339 (UTC)
 
 	// Nil distinguishes "the server omitted this for this model_type" from a value.
 	InputCost           *float64
@@ -124,6 +130,7 @@ type modelWire struct {
 	Configuration struct {
 		BaseURL *string `json:"base_url"`
 		Region  *string `json:"region"`
+		ModelID *string `json:"model_id"`
 	} `json:"configuration"`
 	Metadata struct {
 		// metadata.region is where an openai-like model's region actually lives;
@@ -164,6 +171,7 @@ func (w *modelWire) toModel() Model {
 	if w.Configuration.BaseURL != nil {
 		m.BaseURL = *w.Configuration.BaseURL
 	}
+	m.UpstreamModelID = firstNonEmpty(w.Configuration.ModelID, &w.ModelID)
 	m.Region = firstNonEmpty(w.Metadata.Region, w.Configuration.Region)
 	return m
 }
@@ -212,6 +220,7 @@ func modelFromDocument(d *restgen.ModelDocument) Model {
 	if d.Configuration.BaseUrl != nil {
 		m.BaseURL = *d.Configuration.BaseUrl
 	}
+	m.UpstreamModelID = firstNonEmpty(d.Configuration.ModelId, &d.ModelId)
 	m.Region = firstNonEmpty(d.Metadata.Region, d.Configuration.Region)
 	return m
 }
@@ -309,7 +318,7 @@ func (r *restModels) Resolve(ctx context.Context, ref string) (*Model, error) {
 			Code: CodeNotFound,
 			Message: "no model in the workspace catalog matches the reference " + ref + ": it was tried " +
 				"both as a model document id and as a model ref_id, and neither matched. Look the model up " +
-				"in GET /v2/models and use its `ref_id` (for example openai/gpt-4o, or " +
+				"in GET /v2/models and use its `ref_id` (for example openai/gpt-5.4, or " +
 				"workspaceKey@openailike/my-model for a workspace-custom model) or its document id.",
 		}
 	default:
@@ -354,13 +363,15 @@ func (r *restModels) Create(ctx context.Context, in ModelCreateInput) (*Model, e
 
 func (r *restModels) Update(ctx context.Context, in ModelUpdateInput) (*Model, error) {
 	baseURL := in.BaseURL
-	modelID := in.ModelID
+	// The top-level model_id is the model's immutable slug and the server
+	// rejects any other value, so it is left out. The identifier sent to the
+	// endpoint travels in configuration.model_id.
 	body := restgen.ModelUpdateOpenAILikeJSONRequestBody{
 		DisplayName:         in.DisplayName,
 		ModelType:           in.ModelType,
 		Region:              in.Region,
 		BaseUrl:             &baseURL,
-		ModelId:             &modelID,
+		Configuration:       &restgen.PrivateModelConfiguration{ModelId: in.ModelID},
 		Description:         in.Description,
 		InputCost:           in.InputCost,
 		OutputCost:          in.OutputCost,
